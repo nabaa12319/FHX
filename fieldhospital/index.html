@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Hospital Visits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, fast to use on an iPad at the door
+   IDEA: a field-hospital intake card — the blue X brand, pink for the safe unit
+   PICTURE: the working tool itself — queue keypad, numbers, timer, three lamps
+   COLOUR and TYPE: blue #0046BE, pink #FB9ACB, white; DIN 2014 / DIN Arabic (fallback Barlow / Noto Kufi Arabic)
+   LAYOUT: visit info in the top part (under half), SAFE UNIT band below */
+:root{
+  --blue:#0046BE; --blue-d:#00338C; --light:#8FD0FF; --pink:#FB9ACB; --pink-d:#E2609F;
+  --white:#fff; --ink:#0B1A3A; --line:#D6E0F2; --red:#E3242B;
+  --en:'DIN 2014','DIN Pro','D-DIN','Barlow',system-ui,sans-serif;
+  --ar:'DIN Next LT Arabic','DIN Arabic','Noto Kufi Arabic',sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--white);color:var(--ink);font:16px/1.45 var(--en);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+[lang=ar]{font-family:var(--ar)}
+button{font:inherit;cursor:pointer;border:0;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.page{display:none;min-height:100vh}
+.page.on{display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:.6em;color:var(--blue);font-weight:700;line-height:.92;letter-spacing:.01em}
+.logo svg{height:1.95em;width:auto;flex:none}
+.logo b{font-family:var(--en);font-weight:700;text-align:left}
+
+/* HOME */
+#home{background:var(--white);align-items:center;justify-content:center;padding:32px 20px;gap:clamp(28px,6vh,56px);text-align:center}
+#home .logo{font-size:clamp(30px,6vw,56px)}
+.newbtn{display:flex;flex-direction:column;align-items:center;gap:18px;background:none;color:var(--blue)}
+.plus{width:clamp(150px,26vw,220px);aspect-ratio:1;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 14px 34px #0046be40;transition:transform .15s}
+.newbtn:active .plus{transform:scale(.94)}
+.plus svg{width:46%}
+.newbtn .t{font-size:clamp(26px,4vw,36px);font-weight:700;text-transform:uppercase}
+.newbtn .ta{font-size:20px;color:var(--blue-d)}
+.date{font-size:20px;font-weight:600;color:var(--ink)}
+.date span{color:var(--pink-d)}
+
+/* VISIT */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(3vw,14px);background:var(--blue);color:#fff}
+header .logo{color:#fff;font-size:20px}
+header .hd{font-weight:600;font-size:15px;text-align:end}
+.ghost{background:#ffffff22;color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px}
+.top{padding:16px max(3vw,14px) 14px;display:grid;gap:14px;border-bottom:4px solid var(--blue)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-items:center;padding-top:6px}
+.mcol{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.count{background:var(--blue);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+.count [lang=ar]{margin-inline-start:6px;font-weight:600}
+.gear{background:none;color:var(--blue);font-weight:600;font-size:14px;min-height:40px;padding:0 8px;text-decoration:underline}
+/* ticket machine */
+.machine{width:200px;display:flex;flex-direction:column;align-items:center}
+.body{width:100%;background:var(--blue);border-radius:18px 18px 10px 10px;padding:12px 14px 0;box-shadow:inset 0 -6px 0 #0003,0 8px 18px #0046be33;position:relative}
+.body::before{content:'';position:absolute;left:14px;right:14px;top:0;height:6px;background:var(--pink);border-radius:0 0 4px 4px}
+.mhead{display:flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;line-height:1;margin-top:4px}
+.mhead svg{width:16px;height:16px;fill:#fff}
+.disp{margin:10px 0;background:#061230;border-radius:8px;padding:6px 10px;color:var(--light);display:flex;justify-content:space-between;align-items:baseline}
+.disp small{font-size:11px;font-weight:600;color:#8fd0ffaa;text-transform:uppercase}
+.disp b{font:700 30px/1 var(--en);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.slot{height:12px;background:#061230;border-radius:6px;margin:0 6px}
+.paper{margin-top:-6px;width:120px;padding:14px 0 10px;background:#fff;color:var(--blue);border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;box-shadow:0 6px 12px #0b1a3a22;text-align:center;font-weight:700;position:relative;z-index:0;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x}
+.paper .pn{font-size:30px;line-height:1;display:block}
+.paper .pt{font-size:11px;color:var(--pink-d);text-transform:uppercase}
+.paper:active{transform:translateY(3px)}
+.paper.out{animation:tear .35s ease-in}
+@keyframes tear{to{transform:translateY(40px);opacity:0}}
+.qside{display:grid;gap:10px;align-content:start;width:100%}
+.timer .clock{min-width:0}
+label{display:block;font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase}
+label [lang=ar]{text-transform:none;margin-inline-start:6px;font-weight:600}
+input[type=text]{width:100%;font:500 17px var(--en);padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:46px;color:var(--ink);background:#fff}
+input[type=text]:focus{border-color:var(--blue);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;align-content:flex-start}
+.chips .empty{color:#7A88A6;font-size:15px;align-self:center}
+.chip{position:relative;width:84px;padding:10px 0 12px;background:#fff;color:var(--blue);border:1px solid var(--line);border-radius:3px;box-shadow:0 4px 10px #0b1a3a1f;text-align:center;font-weight:700;transition:opacity .25s;
+  -webkit-mask:linear-gradient(#000 0 0) center/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/10px 5px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/10px 5px repeat-x}
+.chip .cn{display:block;font-size:26px;line-height:1.05}
+.chip .ct{display:block;font-size:10px;color:var(--pink-d);text-transform:uppercase}
+.chip.new{animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px) rotate(-6deg);opacity:0}}
+.chip.called{opacity:.3}
+.chip.late{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1s infinite alternate}
+.chip.late .ct{color:#fff}
+.chip .x{position:absolute;top:6px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;line-height:22px;display:none}
+.editing .chip .x{display:block}
+@keyframes pulse{to{filter:drop-shadow(0 0 6px #e3242baa)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.start{background:var(--pink);color:var(--ink);font-weight:700;font-size:18px;text-transform:uppercase;padding:0 22px;height:52px;border-radius:12px}
+.start:disabled{opacity:.4;cursor:default}
+.small{background:none;color:var(--blue);font-weight:600;font-size:14px;text-decoration:underline;min-height:44px;padding:0 6px}
+.timer{display:none;align-items:baseline;gap:14px;flex-wrap:wrap}
+.timer.on{display:flex}
+.timer .clock{font:700 clamp(34px,5vw,46px)/1 var(--en);color:var(--blue);font-variant-numeric:tabular-nums}
+.timer .meta{font-size:14px;color:#55617C}
+.alert{display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:18px}
+.alert.on{display:block}
+.alert [lang=ar]{display:block;font-size:15px;font-weight:600}
+.next{font-size:14px;color:#55617C}
+
+/* SAFE UNIT */
+.safe{flex:1;padding:clamp(22px,4vh,44px) max(3vw,14px) 40px;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,4vh,36px)}
+.shead{display:flex;align-items:center;gap:clamp(14px,2.5vw,24px)}
+.shead svg{height:clamp(56px,9vw,92px);width:auto;flex:none;fill:var(--blue)}
+.safe h2{margin:0;color:var(--pink);font:700 clamp(40px,7vw,72px)/1 'DIN 2014','Barlow Condensed',var(--en);letter-spacing:.02em;text-align:center}
+.safe h2 small{display:block;font:600 18px var(--ar);color:var(--pink-d);margin-top:6px}
+.lamps{display:flex;gap:clamp(20px,6vw,72px);justify-content:center;flex-wrap:wrap}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:10px;background:none}
+.lamp .n{font-size:30px;font-weight:700;color:var(--blue)}
+.lamp .c{width:clamp(96px,17vw,150px);aspect-ratio:1;border-radius:50%;background:var(--blue);box-shadow:inset 0 -8px 0 #0003;transition:background .25s,box-shadow .25s}
+.lamp .s{font-size:14px;font-weight:700;color:#7A88A6;text-transform:uppercase;letter-spacing:.04em}
+.lamp[aria-pressed=true] .c{background:var(--light);box-shadow:0 0 0 8px #8fd0ff55,0 0 44px 10px #8fd0ffaa,inset 0 -8px 0 #0001}
+.lamp[aria-pressed=true] .s{color:var(--blue)}
+
+/* dialog */
+.dlg{position:fixed;inset:0;background:#0b1a3a99;display:none;place-items:center;padding:20px;z-index:9}
+.dlg.on{display:grid}
+.dlg div{background:#fff;border-radius:16px;padding:22px;max-width:380px;width:100%;text-align:center}
+.dlg p{margin:0 0 16px;font-size:18px;font-weight:600}
+.dlg .set{text-align:start;display:grid;gap:12px;margin-bottom:16px}
+.dlg .set input{font-size:16px}
+.dlg .hint{font-size:13px;color:#55617C;margin:0}
+.sync{font-size:13px;color:#55617C;text-align:center}
+.sync.err{color:var(--red);font-weight:600}
+.dlg .row{justify-content:center}
+.dlg button{height:48px;padding:0 20px;border-radius:10px;font-weight:700}
+.yes{background:var(--blue);color:#fff}.no{background:#EEF3FC;color:var(--blue)}
+
+@media(max-width:760px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .queue{grid-template-columns:minmax(0,1fr)}
+  header .hd{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="x" viewBox="0 0 100 100"><polygon points="0,25 25,0 50,25 75,0 100,25 75,50 100,75 75,100 50,75 25,100 0,75 25,50"/></symbol>
+</svg>
+
+<!-- PAGE 1 -->
+<section class="page on" id="home">
+  <div class="logo"><svg viewBox="0 0 100 100" fill="currentColor"><use href="#x"/></svg><b>FIELD<br>HOSPITAL</b></div>
+  <button class="newbtn" id="newVisit">
+    <span class="plus"><svg viewBox="0 0 100 100"><rect x="40" y="8" width="20" height="84" rx="3" fill="#fff"/><rect x="8" y="40" width="84" height="20" rx="3" fill="#fff"/></svg></span>
+    <span class="t">New visit</span>
+    <span class="ta" lang="ar" dir="rtl">زيارة جديدة</span>
+  </button>
+  <div class="date" id="homeDate"></div>
+  <button class="small" id="resume" hidden>Back to current visit →</button>
+  <button class="small" id="setBtn2">Settings · Google Sheet</button>
+  <div class="sync" id="sync"></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="visit">
+  <header>
+    <div class="logo"><svg viewBox="0 0 100 100" fill="#fff"><use href="#x"/></svg><b>FIELD<br>HOSPITAL</b></div>
+    <div class="hd" id="visitDate"></div>
+    <button class="ghost" id="endVisit">End visit</button>
+  </header>
+
+  <div class="top">
+    <div class="fields">
+      <div><label for="group">Group name <span lang="ar">اسم المجموعة</span></label>
+        <input type="text" id="group" autocomplete="off"></div>
+      <div><label for="contact">Contact person <span lang="he">איש קשר</span> <span lang="ar">شخص الاتصال</span></label>
+        <input type="text" id="contact" autocomplete="off"></div>
+    </div>
+
+    <div class="queue">
+      <div class="mcol">
+      <div class="machine">
+        <div class="body">
+          <div class="mhead"><svg viewBox="0 0 100 100"><use href="#x"/></svg>TAKE A NUMBER</div>
+          <div class="disp"><small>Next</small><b id="nextNum">211</b></div>
+          <div class="slot"></div>
+        </div>
+        <button class="paper" id="paper" aria-label="Take next queue number"><span class="pn" id="paperNum">211</span><span class="pt">press</span></button>
+      </div>
+      <button class="gear" id="setBtn">Change start number</button>
+      </div>
+      <div class="qside">
+        <div class="qhead"><label>Queue numbers <span lang="ar">أرقام الدور</span></label><div class="count" id="count" hidden></div></div>
+        <div class="chips" id="chips"></div>
+        <div class="alert" id="alert" role="alert"></div>
+        <div class="row">
+          <button class="start" id="startBtn" disabled>Start visit</button>
+          <div class="timer" id="timer">
+            <span class="clock" id="clock">00:00</span>
+            <span class="meta" id="startedAt"></span>
+          </div>
+          <button class="small" id="editBtn">Edit numbers</button>
+        </div>
+        <div class="next" id="next"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="safe">
+    <div class="shead">
+      <svg viewBox="0 0 932 1000" aria-hidden="true"><polygon points="0,138 302,3 302,993 0,803"/><path fill-rule="evenodd" d="M314,0 L745,66 L745,150 L659,150 L659,860 L745,868 L745,905 L314,998 Z M431,123 L647,146 L647,848 L431,781 Z M431,796 L637,863 L431,905 Z"/><polygon points="670,160 932,160 932,873 670,851"/></svg>
+      <h2>SAFE UNIT<small lang="ar" dir="rtl">الوحدة الآمنة</small></h2>
+    </div>
+    <div class="lamps" id="lamps"></div>
+  </div>
+</section>
+
+<div class="dlg" id="setDlg"><div><p>Settings</p>
+  <div class="set">
+    <div><label for="startIn">Next queue number <span lang="ar">الرقم التالي</span></label><input type="text" inputmode="numeric" id="startIn"></div>
+    <div><label for="urlIn">Google Sheet link (Apps Script URL)</label><input type="text" id="urlIn" placeholder="https://script.google.com/macros/s/…/exec"></div>
+    <p class="hint">When you press End visit, the group name, contact person, date, times and number of visitors are sent to this sheet.</p>
+  </div>
+  <div class="row"><button class="no" id="sNo">Cancel</button><button class="yes" id="sYes">Save</button></div></div></div>
+
+<div class="dlg" id="dlg"><div><p>End this visit and save it to the sheet?</p>
+  <div class="row"><button class="no" id="dNo">Cancel</button><button class="yes" id="dYes">End visit</button></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const LIMIT=5*60*1000;           // 5 minutes
+const KEY='fh-visit-v1';
+const blank=()=>({page:'home',group:'',contact:'',nums:[],start:null,lastCall:null,lamps:[false,false,false],created:null});
+let S=blank(), editing=false;
+// G = settings kept across visits: next ticket number, sheet link, rows not yet sent
+let G={next:211,url:'',pending:[]};
+
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(blank(),v)}catch(e){}
+try{const g=JSON.parse(localStorage.getItem('fh-global-v1')||'null');if(g)G=Object.assign(G,g)}catch(e){}
+try{if(S.next&&!localStorage.getItem('fh-global-v1'))G.next=S.next}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('fh-global-v1',JSON.stringify(G))}catch(e){}};
+
+/* Google Sheet: send a row to an Apps Script web app; keep it and retry if sending fails */
+let syncMsg='',syncErr=false;
+async function flush(){
+  if(!G.pending.length){return}
+  if(!G.url){syncMsg=`${G.pending.length} visit(s) waiting — add the Google Sheet link in Settings.`;syncErr=true;render();return}
+  while(G.pending.length){
+    try{await fetch(G.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(G.pending[0])});
+      G.pending.shift();save();syncMsg='Saved to Google Sheet ✓';syncErr=false;}
+    catch(e){syncMsg=`Could not reach the sheet — ${G.pending.length} visit(s) will be sent later.`;syncErr=true;break}
+  }
+  render();
+}
+function record(){
+  if(!S.created||!S.nums.length&&!S.group&&!S.contact)return;
+  const d=new Date(S.created),end=Date.now();
+  G.pending.push({
+    date:d.toLocaleDateString('en-GB'),
+    group:S.group,contact:S.contact,
+    visitors:S.nums.length,
+    firstNumber:S.nums[0]?S.nums[0].n:'',lastNumber:S.nums.length?S.nums[S.nums.length-1].n:'',
+    start:S.start?fmtTime(new Date(S.start)):'',end:fmtTime(new Date(end)),
+    duration:S.start?dur(end-S.start):''
+  });
+  save();flush();
+}
+
+const fmtDate=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtTime=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const dur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  const p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):p(m))+':'+p(x)};
+
+function show(p){S.page=p;save();
+  document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));
+  $('resume').hidden=!(p==='home'&&S.created);render();}
+
+/* ticket machine: numbers start at 211 */
+let fresh=-1, busy=false;
+$('paper').onclick=()=>{if(busy)return;busy=true;
+  const p=$('paper');p.classList.add('out');
+  setTimeout(()=>{p.classList.remove('out');
+    S.nums.push({n:String(G.next),called:null});G.next++;fresh=S.nums.length-1;
+    save();render();fresh=-1;busy=false;},330);};
+
+/* chips */
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;
+  if(e.target.classList.contains('x')||editing){if(editing){S.nums.splice(i,1);save();render()}return}
+  if(!S.start)return;                       // calling only after the visit starts
+  const it=S.nums[i];
+  if(it.called){it.called=null}else{it.called=Date.now();S.lastCall=it.called}
+  save();render();});
+$('editBtn').onclick=()=>{editing=!editing;render()};
+
+$('startBtn').onclick=()=>{if(!S.nums.length)return;S.start=Date.now();S.lastCall=S.start;save();render()};
+
+/* lamps */
+$('lamps').innerHTML=[1,2,3].map((n,i)=>`<button class="lamp" data-i="${i}" aria-pressed="false"><span class="n">${n}</span><span class="c"></span><span class="s">off</span></button>`).join('');
+$('lamps').addEventListener('click',e=>{const b=e.target.closest('.lamp');if(!b)return;const i=+b.dataset.i;S.lamps[i]=!S.lamps[i];save();render()});
+
+/* inputs */
+$('group').oninput=e=>{S.group=e.target.value;save()};
+$('contact').oninput=e=>{S.contact=e.target.value;save()};
+
+/* navigation */
+$('newVisit').onclick=()=>{if(S.created){show('visit');return}
+  const lamps=S.lamps;S=blank();S.lamps=lamps;S.created=Date.now();editing=false;show('visit');$('group').focus()};
+$('resume').onclick=()=>show('visit');
+$('endVisit').onclick=()=>$('dlg').classList.add('on');
+$('dNo').onclick=()=>$('dlg').classList.remove('on');
+const openSet=()=>{$('startIn').value=G.next;$('urlIn').value=G.url;$('setDlg').classList.add('on')};
+$('setBtn').onclick=openSet;$('setBtn2').onclick=openSet;
+$('sNo').onclick=()=>$('setDlg').classList.remove('on');
+$('sYes').onclick=()=>{const n=parseInt($('startIn').value,10);if(n>=0)G.next=n;
+  G.url=$('urlIn').value.trim();save();$('setDlg').classList.remove('on');render();flush()};
+$('dYes').onclick=()=>{$('dlg').classList.remove('on');record();const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home')};
+
+function render(){
+  const now=new Date();
+  $('homeDate').innerHTML=`+ <span>${fmtDate(now)}</span>`;
+  $('visitDate').textContent=S.created?fmtDate(new Date(S.created)):'';
+  if(document.activeElement!==$('group'))$('group').value=S.group;
+  if(document.activeElement!==$('contact'))$('contact').value=S.contact;
+
+  // 5-minute rule: first uncalled number turns red
+  const firstOpen=S.nums.findIndex(x=>!x.called);
+  const late=S.start&&firstOpen>-1&&Date.now()-S.lastCall>=LIMIT;
+
+  $('chips').classList.toggle('editing',editing);
+  $('chips').innerHTML=S.nums.length?S.nums.map((x,i)=>
+    `<button class="chip${x.called?' called':''}${late&&i===firstOpen?' late':''}${i===fresh?' new':''}" data-i="${i}" aria-pressed="${!!x.called}"><span class="ct">Queue</span><span class="cn">${x.n}</span><span class="x" aria-label="Remove">×</span></button>`).join('')
+    :'<span class="empty">Press the paper on the machine to take a number.</span>';
+  $('nextNum').textContent=G.next;$('paperNum').textContent=G.next;
+  $('sync').textContent=syncMsg;$('sync').classList.toggle('err',syncErr);
+  $('editBtn').textContent=editing?'Done':'Edit numbers';
+  $('editBtn').hidden=!S.nums.length;
+  $('count').hidden=!S.nums.length;
+  $('count').innerHTML=`${S.nums.length} visitors <span lang="ar">${S.nums.length} زوار</span>`;
+
+  $('startBtn').hidden=!!S.start;
+  $('startBtn').disabled=!S.nums.length;
+  $('timer').classList.toggle('on',!!S.start);
+  if(S.start){
+    $('clock').textContent=dur(Date.now()-S.start);
+    $('startedAt').textContent='Visit started '+fmtTime(new Date(S.start));
+  }
+  const al=$('alert');
+  if(late){al.classList.add('on');al.innerHTML=`Call queue number ${S.nums[firstOpen].n}<span lang="ar" dir="rtl">نادِ على الرقم ${S.nums[firstOpen].n}</span>`}
+  else al.classList.remove('on');
+  const called=S.nums.filter(x=>x.called).length;
+  $('next').textContent=S.start?(firstOpen>-1&&!late?`Called ${called} of ${S.nums.length} · next call due in ${dur(LIMIT-(Date.now()-S.lastCall))}`:`Called ${called} of ${S.nums.length}`):(S.nums.length?'Press Start visit to begin the timer.':'');
+
+  document.querySelectorAll('.lamp').forEach((b,i)=>{b.setAttribute('aria-pressed',S.lamps[i]);b.querySelector('.s').textContent=S.lamps[i]?'on':'off'});
+}
+
+setInterval(()=>{if(S.page==='visit'&&S.start)render()},1000);
+setInterval(()=>{if(S.page==='home')render()},60000);
+show(S.page==='visit'&&S.created?'visit':'home');
+flush();
+}
+</script>
+</body>
+</html>
