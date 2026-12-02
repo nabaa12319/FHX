@@ -74,6 +74,9 @@ function setup() {
     SpreadsheetApp.newDataValidation().requireCheckbox('כן', 'לא').build());
   v.getRange(2, COL_PRICE, rows, 1).setNumberFormat('₪#,##0');
 
+  // move any visits that landed far down (row 1001…) up under the header
+  tidy_(v);
+
   // remove the empty default sheet
   ss.getSheets().forEach(s => {
     if (s.getName() !== VISITS && s.getName() !== SETTINGS && s.getLastRow() === 0 && ss.getSheets().length > 2) ss.deleteSheet(s);
@@ -109,11 +112,10 @@ function doPost(e) {
       LANG_HE[d.lang] || d.lang || '',
       d.group || '', d.contact || '', d.operators || ''
     ];
-    v.appendRow(row);
-    const r = v.getLastRow();
-    // price = visitors × ticket + conversation (only the total shows)
-    v.getRange(r, COL_PRICE).setFormula(
-      `=G${r}*'${SETTINGS}'!$B$2+IF(H${r}="כן",'${SETTINGS}'!$B$3,0)`);
+    // first empty row under the last date (the checkboxes in column H would push appendRow to row 1001)
+    const r = nextRow_(v);
+    v.getRange(r, 1, 1, row.length).setValues([row]);
+    v.getRange(r, COL_PRICE).setFormula(priceFormula_(r));
     return ContentService.createTextOutput('ok');
   } catch (err) {
     console.error(err);
@@ -147,6 +149,39 @@ function doGet(e) {
   } catch (err) {
     return out('❌ Error: ' + err.message);
   }
+}
+
+// price = visitors × ticket + conversation (only the total shows)
+function priceFormula_(r) {
+  return `=G${r}*'${SETTINGS}'!$B$2+IF(H${r}="כן",'${SETTINGS}'!$B$3,0)`;
+}
+
+// row after the last filled date in column A
+function nextRow_(v) {
+  const a = v.getRange(2, 1, Math.max(1, v.getMaxRows() - 1), 1).getDisplayValues();
+  let i = a.length;
+  while (i > 0 && a[i - 1][0] === '') i--;
+  return i + 2;
+}
+
+// collect every visit row (column A filled) and write them one after another from row 2
+function tidy_(v) {
+  const n = v.getMaxRows() - 1;
+  if (n < 1) return;
+  const rng = v.getRange(2, 1, n, HEAD.length);
+  const vals = rng.getValues(), disp = rng.getDisplayValues();
+  const keep = [];
+  vals.forEach((row, i) => {
+    if (disp[i][0] === '') return;
+    const out = row.slice();
+    [0, 1, 2, 9, 10].forEach(c => { out[c] = disp[i][c] ? "'" + disp[i][c] : ''; }); // date, times, duration, numbers stay text
+    out[COL_PRICE - 1] = '';
+    keep.push(out);
+  });
+  rng.clearContent();
+  if (!keep.length) return;
+  v.getRange(2, 1, keep.length, HEAD.length).setValues(keep);
+  keep.forEach((_, k) => v.getRange(k + 2, COL_PRICE).setFormula(priceFormula_(k + 2)));
 }
 
 // keep dates and times exactly as sent (no day/month swap)
