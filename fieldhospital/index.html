@@ -241,31 +241,45 @@ body.demo-on #talk .top{top:42px}
 .pmore{display:flex;gap:10px;justify-content:center;margin-top:10px}
 .feel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .fe{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 12px;border-radius:10px;border:.5px solid var(--card);background:#fff;color:var(--blue);transition:background .2s}
-.fe svg{width:76px;height:86px}
+.fe svg{width:70px;height:86px}
 .fe span{font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.2}
 [lang=he] .fe span,[lang=ar] .fe span{letter-spacing:0}
-.fe.hit{animation:hit .45s ease}
-@keyframes hit{from{background:color-mix(in srgb,var(--blue) 18%,#fff)}}
+.fe.hit use{filter:url(#pinkF)}
+.fe.hit span{color:#e0679f}.fe.hit .fc{background:var(--pink);color:#111}
+.fe span,.fe .fc{transition:color .2s,background .2s}
 .fc{position:absolute;top:6px;inset-inline-end:6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;line-height:24px;text-align:center;font-variant-numeric:tabular-nums}
 .fi{color:var(--blue)}
 .log{margin-top:18px;border-top:1px solid var(--line)}
 .lg{display:grid;grid-template-columns:60px 40px minmax(0,150px) 44px minmax(0,1fr) 32px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f0f0f0}
 .lg .tm{font-variant-numeric:tabular-nums;color:var(--blue);font-size:17px}
-.lg svg{width:40px;height:45px}
+.lg svg{width:37px;height:45px}
 .lg .nm{font-size:17px}
 .lg .gd svg{width:40px;height:46px}
 .lg input[type=text]{padding:6px 10px;font-size:16px}
 .lg .rm{font-size:20px;color:#8b8b8b;height:40px}
 .lg .nt{font-size:16px}
 .log .note{padding:12px 0}
-.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:28px;align-items:start}
+.boxes .fld>label{margin-bottom:10px}
+.arr{width:48px;padding:0}
+.arr svg{width:20px;height:14px}
+[dir=rtl] .arr svg{transform:scaleX(-1)}
+.qlist{display:grid;gap:8px;margin-bottom:10px}
+.qbox{display:flex;align-items:flex-start;gap:10px;border:.5px solid var(--card);border-radius:6px;padding:10px 12px;font-size:17px}
+.qbox span{flex:1;white-space:pre-wrap}
+.qbox button,.cc b{color:#8b8b8b;font-weight:300}
+.qbox button{font-size:20px;line-height:1}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.crow .addrow{margin:0;flex:0 1 300px}
+.cc{display:inline-flex;align-items:center;gap:8px;border:.5px solid #000;border-radius:3px;padding:6px 10px 6px 14px;font-size:20px;line-height:1.3;color:var(--blue);background:#fff}
+.cc b{font-size:18px}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font:inherit;font-size:17px;color:var(--ink);background:#fff;outline:none;resize:vertical;transition:border-color .2s}
 textarea:focus{border-color:var(--card)}
 .tfoot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 .btn.pinkb{background:var(--pink);border-color:var(--pink);color:#111}
 .sumgrid{display:flex;flex-wrap:wrap;gap:10px}
 .sf{display:flex;align-items:center;gap:8px;border:.5px solid var(--card);border-radius:8px;padding:4px 14px 4px 6px;color:var(--blue)}
-.sf svg{width:44px;height:50px}
+.sf svg{width:41px;height:50px}
 .sf b{font-weight:400;font-size:17px}
 .sf span{font-size:15px;color:var(--ink)}
 .stext{margin-top:24px;display:grid;gap:16px}
@@ -282,6 +296,22 @@ textarea:focus{border-color:var(--card)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="xm" viewBox="0 0 100 100"><polygon points="0,25 25,0 50,25 75,0 100,25 75,50 100,75 75,100 50,75 25,100 0,75 25,50"/></symbol>
+  <!-- feelings faces: shapes copied unchanged from Asset_1.svg (labels left out, names come from the language) -->
+  <style>.cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9{fill: none;}.cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9{stroke: #0045bd;
+        stroke-miterlimit: 10;}.cls-2, .cls-4{stroke-width: 2.62px;}.cls-3{stroke-width: 2.52px;}.cls-3, .cls-4, .cls-5{stroke-linecap: round;}.cls-5{stroke-width: 2.28px;}.cls-62{fill: #0045bd;}.cls-6{stroke-width: 2.27px;}.cls-7{stroke-width: 2.35px;}.cls-8{stroke-width: 2.2px;}.cls-9{stroke-width: 2.26px;}</style>
+  <filter id="pinkF" color-interpolation-filters="sRGB"><feFlood flood-color="#ff99cc"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <symbol id="fe-happy" viewBox="112.99 348.42 130 160"><path class="cls-62" d="M167.98,460.97c.08,5.62,4.76,10.39,10.47,10.31,5.7-.08,10.26-4.7,10.18-10.31h-20.65Z"></path><path class="cls-2" d="M167.98,460.97c.08,5.62,4.76,10.39,10.47,10.31,5.7-.08,10.26-4.7,10.18-10.31h-20.65Z"></path><path class="cls-62" d="M201.11,428.28c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M167.06,428.28c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M220.27,424.75l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M175.52,486.57c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M222.89,464.59c7.32-2.32,13.32-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="225.58 416 216.71 415.04 212.02 464.14 220.9 465.1 225.58 416"></polygon><path class="cls-62" d="M133.09,464.59c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="130.4 416 139.28 415.04 143.96 464.14 135.08 465.1 130.4 416"></polygon><path class="cls-62" d="M216.27,370.32c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.37-19.5,2.57-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><polyline class="cls-2" points="173.49 427.88 173.49 451.88 185.36 451.88"></polyline></symbol>
+  <symbol id="fe-nervous" viewBox="376.79 348.42 130 160"><path class="cls-62" d="M464.4,402.19c0-.81.69-2.55,1.42-4.16.81-1.79,1.67-3.42,1.67-3.42,0,0,3.1,5.86,3.1,7.57s-1.39,3.1-3.1,3.1-3.1-1.39-3.1-3.1"></path><path class="cls-62" d="M466.67,427.69c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M432.61,427.69c0,2.81-2.3,5.1-5.13,5.1s-5.14-2.28-5.14-5.1,2.3-5.1,5.14-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M484.07,424.75l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M439.32,486.57c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M486.69,464.59c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="489.39 416 480.51 415.04 475.82 464.14 484.7 465.1 489.39 416"></polygon><path class="cls-62" d="M396.89,464.59c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="394.2 416 403.08 415.04 407.76 464.14 398.88 465.1 394.2 416"></polygon><path class="cls-62" d="M480.07,370.32c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.37-19.5,2.57-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.96-1.2,26.92,6.6,32.42,19.12,2,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><path class="cls-2" d="M427.41,463.31h17.27M437.29,427.88v24.01h11.87"></path></symbol>
+  <symbol id="fe-pleased" viewBox="631.31 348.42 130 160"><path class="cls-62" d="M719.43,428.28c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M685.37,428.28c0,2.81-2.3,5.1-5.13,5.1s-5.14-2.28-5.14-5.1,2.3-5.1,5.14-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M738.59,424.75l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M693.84,486.57c-5.75,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M741.21,464.59c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="743.9 416 735.03 415.04 730.34 464.14 739.22 465.1 743.9 416"></polygon><path class="cls-62" d="M651.41,464.59c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="648.72 416 657.59 415.04 662.28 464.14 653.4 465.1 648.72 416"></polygon><path class="cls-62" d="M734.59,370.32c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.38-19.5,2.56-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><path class="cls-2" d="M680.58,460.52s3.24,4.54,10,6.97c6.76,2.42,11.51.75,11.51.75M691.81,427.88v24.01h11.87"></path></symbol>
+  <symbol id="fe-afraid" viewBox="112.99 633.00 130 160"><path class="cls-62" d="M201.11,716.37c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M167.06,716.37c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M220.27,709.34l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M175.52,771.15c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M222.89,749.18c7.32-2.32,13.32-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="225.58 700.59 216.71 699.63 212.02 748.72 220.9 749.68 225.58 700.59"></polygon><path class="cls-62" d="M133.09,749.18c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="130.4 700.59 139.28 699.63 143.96 748.72 135.08 749.68 130.4 700.59"></polygon><path class="cls-62" d="M216.27,654.91c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.37-19.5,2.57-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><polyline class="cls-2" points="173.49 712.46 173.49 736.47 185.36 736.47"></polyline><path class="cls-62" d="M191.63,749.06c0,1.72-6.19,3.11-13.82,3.11s-13.82-1.39-13.82-3.11,6.19-3.11,13.82-3.11,13.82,1.39,13.82,3.11"></path><ellipse class="cls-2" cx="177.81" cy="749.06" rx="13.82" ry="3.11"></ellipse></symbol>
+  <symbol id="fe-calm" viewBox="372.11 633.00 130 160"><path class="cls-4" d="M479.39,715.45l-12.9-3.55c-.76,5.82-5.58,10.33-11.49,10.33s-10.73-4.51-11.49-10.33h-10.97c-.76,5.82-5.58,10.33-11.49,10.33s-10.73-4.51-11.49-10.33l-16.36,4.62"></path><path class="cls-62" d="M434.64,771.15c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M482.01,749.18c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="484.7 700.59 475.83 699.63 471.14 748.72 480.02 749.68 484.7 700.59"></polygon><path class="cls-62" d="M392.21,749.18c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="389.52 700.59 398.39 699.63 403.08 748.72 394.2 749.68 389.52 700.59"></polygon><path class="cls-62" d="M475.39,654.91c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.38-19.5,2.56-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.96-1.2,26.92,6.6,32.42,19.12,2,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><path class="cls-2" d="M428.55,749.6s1.98,2.34,8.21,2.47c6.23.13,9.31-2.47,9.31-2.47M432.61,712.46v24.01h11.87"></path></symbol>
+  <symbol id="fe-angry" viewBox="631.31 633.00 130 160"><path class="cls-62" d="M718.8,713.25c0,2.33-1.9,4.22-4.25,4.22s-4.25-1.89-4.25-4.22,1.9-4.22,4.25-4.22,4.25,1.89,4.25,4.22"></path><path class="cls-62" d="M684.57,713.25c0,2.33-1.9,4.22-4.25,4.22s-4.25-1.89-4.25-4.22,1.9-4.22,4.25-4.22,4.25,1.89,4.25,4.22"></path><polyline class="cls-3" points="738.59 709.6 725.69 712.89 714.2 703.33 702.71 712.89 691.75 712.89 680.26 703.33 668.77 712.89 652.41 708.62"></polyline><path class="cls-62" d="M693.84,771.15c-5.75,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M741.21,749.18c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="743.9 700.59 735.03 699.63 730.34 748.72 739.22 749.68 743.9 700.59"></polygon><path class="cls-62" d="M651.41,749.18c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="648.72 700.59 657.59 699.63 662.28 748.72 653.4 749.68 648.72 700.59"></polygon><path class="cls-62" d="M734.59,654.91c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.38-19.5,2.56-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><path class="cls-2" d="M685.98,753c0-3.68,4.79-6.66,10.7-6.66s10.7,2.98,10.7,6.66M703.68,737.19h-11.87v-24.01"></path></symbol>
+  <symbol id="fe-excited" viewBox="112.99 924.83 130 160"><path class="cls-62" d="M184.67,1043.51c-2.58,4.73-9.18,6.12-14.73,3.09-5.56-3.03-7.97-9.32-5.39-14.05"></path><path class="cls-6" d="M184.67,1043.51c-2.58,4.73-9.18,6.12-14.73,3.09-5.56-3.03-7.97-9.32-5.39-14.05"></path><path class="cls-62" d="M201.11,1004.69c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M167.06,1004.69c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M220.27,1001.17l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M175.52,1062.98c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M222.89,1041.01c7.32-2.32,13.32-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="225.58 992.42 216.71 991.46 212.02 1040.55 220.9 1041.51 225.58 992.42"></polygon><path class="cls-62" d="M133.09,1041.01c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="130.4 992.42 139.28 991.46 143.96 1040.55 135.08 1041.51 130.4 992.42"></polygon><path class="cls-62" d="M216.27,946.74c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.37-19.5,2.57-5.64,6.46-1.62,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.86"></path><polyline class="cls-2" points="173.49 1004.29 173.49 1028.3 185.36 1028.3"></polyline></symbol>
+  <symbol id="fe-depressed" viewBox="372.11 924.83 130 160"><path class="cls-62" d="M460.23,1004.01c0,2.81-2.3,5.1-5.13,5.1s-5.14-2.28-5.14-5.1,2.3-5.1,5.14-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M426.17,1004.01c0,2.81-2.3,5.1-5.13,5.1s-5.14-2.28-5.14-5.1,2.3-5.1,5.14-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M479.39,1007.28l-12.9-3.55c-.76,5.82-5.58,10.33-11.49,10.33s-10.73-4.51-11.49-10.33h-10.97c-.76,5.82-5.58,10.33-11.49,10.33s-10.73-4.51-11.49-10.33l-16.36,4.62"></path><path class="cls-62" d="M434.64,1062.98c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M482.01,1041.01c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="484.7 992.42 475.83 991.46 471.14 1040.55 480.02 1041.51 484.7 992.42"></polygon><path class="cls-62" d="M392.21,1041.01c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="389.52 992.42 398.39 991.46 403.08 1040.55 394.2 1041.51 389.52 992.42"></polygon><path class="cls-62" d="M475.39,946.74c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.38-19.5,2.56-5.64,6.46-1.62,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.96-1.2,26.92,6.6,32.42,19.12,2,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.86"></path><path class="cls-2" d="M426.23,1045.42c0-3.68,4.79-6.66,10.7-6.66s10.7,2.98,10.7,6.66M432.61,1004.29v24.01h11.87"></path></symbol>
+  <symbol id="fe-satisfied" viewBox="630.72 924.83 130 160"><path class="cls-62" d="M718.85,1004.7c0,1.96-2.3,3.54-5.13,3.54s-5.14-1.58-5.14-3.54,2.3-3.54,5.14-3.54,5.13,1.58,5.13,3.54"></path><path class="cls-62" d="M684.79,1004.7c0,1.96-2.3,3.54-5.13,3.54s-5.13-1.58-5.13-3.54,2.3-3.54,5.13-3.54,5.13,1.58,5.13,3.54"></path><path class="cls-4" d="M738.01,1001.17l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M693.26,1062.98c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M740.62,1041.01c7.32-2.32,13.32-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="743.32 992.42 734.44 991.46 729.76 1040.55 738.63 1041.51 743.32 992.42"></polygon><path class="cls-62" d="M650.82,1041.01c-7.32-2.32-13.32-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="648.13 992.42 657.01 991.46 661.69 1040.55 652.82 1041.51 648.13 992.42"></polygon><path class="cls-62" d="M734,946.74c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.78,2.1-14.5,4.38-19.5,2.56-5.64,6.46-1.62,13.74-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.86"></path><path class="cls-2" d="M687.07,1038.57c.04,3.18,4.18,5.86,9.23,5.79,5.05-.07,9.12-2.7,9.07-5.88l-18.3.09ZM691.23,1004.29v24.01h11.87"></path></symbol>
+  <symbol id="fe-sad" viewBox="112.99 1215.58 130 160"><path class="cls-62" d="M192.82,1311.88c0-.81.69-2.55,1.42-4.16.81-1.79,1.67-3.42,1.67-3.42,0,0,3.1,5.86,3.1,7.57s-1.39,3.1-3.1,3.1-3.1-1.39-3.1-3.1"></path><path class="cls-62" d="M188.74,1335.65c-.06-4.19-4.73-7.74-10.43-7.66-5.7.08-10.28,3.54-10.22,7.74l20.65-.07Z"></path><path class="cls-9" d="M188.74,1335.65c-.06-4.19-4.73-7.74-10.43-7.66-5.7.08-10.28,3.54-10.22,7.74l20.65-.07Z"></path><path class="cls-62" d="M201.11,1295.44c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M167.06,1295.44c0,2.81-2.3,5.1-5.13,5.1s-5.13-2.28-5.13-5.1,2.3-5.1,5.13-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-4" d="M220.27,1291.91l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M175.52,1353.73c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M222.89,1331.75c7.32-2.32,13.32-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="225.58 1283.16 216.71 1282.21 212.02 1331.3 220.9 1332.26 225.58 1283.16"></polygon><path class="cls-62" d="M133.09,1331.75c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="130.4 1283.16 139.28 1282.21 143.96 1331.3 135.08 1332.26 130.4 1283.16"></polygon><path class="cls-62" d="M216.27,1237.48c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.77,2.1-14.49,4.37-19.5,2.57-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.97-1.2,26.92,6.6,32.42,19.12,1.99,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><polyline class="cls-2" points="173.49 1295.04 173.49 1319.05 185.36 1319.05"></polyline></symbol>
+  <symbol id="fe-disappointed" viewBox="373.22 1215.58 130 160"><path class="cls-62" d="M461.34,1290.17c0,2.81-2.3,5.1-5.13,5.1s-5.14-2.28-5.14-5.1,2.3-5.1,5.14-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-62" d="M427.28,1290.17c0,2.81-2.3,5.1-5.13,5.1s-5.14-2.28-5.14-5.1,2.3-5.1,5.14-5.1,5.13,2.28,5.13,5.1"></path><path class="cls-5" d="M480.5,1291.91l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M435.75,1353.73c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M483.12,1331.75c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="485.81 1283.16 476.94 1282.21 472.25 1331.3 481.13 1332.26 485.81 1283.16"></polygon><path class="cls-62" d="M393.32,1331.75c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="390.63 1283.16 399.5 1282.21 404.19 1331.3 395.31 1332.26 390.63 1283.16"></polygon><path class="cls-62" d="M476.5,1237.48c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.77,2.1-14.49,4.37-19.5,2.57-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.96-1.2,26.92,6.6,32.42,19.12,2,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><polyline class="cls-7" points="433.72 1295.04 433.72 1319.05 445.59 1319.05"></polyline><path class="cls-8" d="M425.85,1327.82s5.33-1.67,12.18.47c6.85,2.14,9.63,6.35,9.63,6.35"></path></symbol>
+  <symbol id="fe-relaxed" viewBox="631.30 1215.58 130 160"><path class="cls-4" d="M738.58,1291.91l-12.9,3.55c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33h-10.97c-.76-5.82-5.58-10.33-11.49-10.33s-10.73,4.51-11.49,10.33l-16.36-4.62"></path><path class="cls-62" d="M693.83,1353.73c-5.76,0-14.46-4.22-21.45-13.58v30.27h46.52v-30.27c-7.69,12.03-19.02,13.58-25.06,13.58"></path><path class="cls-62" d="M741.2,1331.75c7.32-2.32,13.33-11.11,14.39-22.17,1.07-11.05-3.14-20.96-9.86-24.81l-4.53,46.98Z"></path><polygon class="cls-62" points="743.9 1283.16 735.02 1282.21 730.33 1331.3 739.21 1332.26 743.9 1283.16"></polygon><path class="cls-62" d="M651.4,1331.75c-7.32-2.32-13.33-11.11-14.39-22.17-1.07-11.05,3.14-20.96,9.86-24.81l4.53,46.98Z"></path><polygon class="cls-62" points="648.71 1283.16 657.59 1282.21 662.27 1331.3 653.39 1332.26 648.71 1283.16"></polygon><path class="cls-62" d="M734.58,1237.48c-6.22-6.75-12.84-8.97-20.51-9.7-2.42-.23-6.97-7.05-16.55-7.05s-14.09,6.82-16.63,7.17c-6.66.93-12.42,3.36-18.22,9.58-13.19,14.15-15.22,40.88-15.22,40.88h12.26c.76-6.77,2.1-14.49,4.38-19.5,2.56-5.64,6.46-1.63,13.75-6.06,11.54-7.02,10.95-12.1,18.75-12.77,13.96-1.2,26.92,6.6,32.42,19.12,2,4.54,3.2,12.39,3.93,19.18h12.37s1.25-27.85-10.73-40.85"></path><polyline class="cls-2" points="691.8 1295.04 691.8 1319.05 703.67 1319.05"></polyline><path class="cls-62" d="M671.85,1296.51c.67,3.72,3.94,6.54,7.88,6.54s7.21-2.82,7.88-6.54h-15.76Z"></path><path class="cls-62" d="M706.3,1296.51c.67,3.72,3.94,6.54,7.88,6.54s7.21-2.82,7.88-6.54h-15.75Z"></path><path class="cls-2" d="M686.83,1331.09s4.65,2.63,9.08,2.85c5.19.26,10.9-2.85,10.9-2.85"></path></symbol>
 </svg>
 
 <div class="gbar">
@@ -394,8 +424,11 @@ textarea:focus{border-color:var(--card)}
       <div class="feel" id="feel"></div>
       <div class="log" id="flog"></div>
       <div class="boxes">
-        <div class="fld"><label for="tq" data-t="questions"></label><textarea id="tq"></textarea></div>
-        <div class="fld"><label for="tterms" data-t="terms"></label><textarea id="tterms"></textarea></div>
+        <div class="fld"><label for="qIn" data-t="questions"></label>
+          <div class="qlist" id="qList"></div>
+          <div class="addrow"><input type="text" id="qIn" autocomplete="off"><button class="btn arr" id="qAdd" data-ta="add"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
+        <div class="fld"><label for="cIn" data-t="terms"></label>
+          <div class="crow" id="cRow"><div class="addrow"><input type="text" id="cIn" autocomplete="off"><button class="btn arr" id="cAdd" data-ta="add"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div></div>
       </div>
       <div class="fld gap"><label for="tnotes" data-t="notes"></label><textarea id="tnotes"></textarea></div>
       <div class="tfoot"><button class="btn pinkb" id="endTalk" data-t="endTalk"></button></div>
@@ -412,7 +445,7 @@ textarea:focus{border-color:var(--card)}
 </section>
 
 <div class="dlg" id="tdlg"><div class="card" role="dialog" aria-modal="true">
-  <p data-t="tdlgQ"></p>
+  <p id="tdlgP"></p>
   <div class="acts"><button class="btn" id="tNo" data-t="later"></button><button class="btn main" id="tYes" data-t="goTalk"></button></div>
 </div></div>
 
@@ -498,7 +531,7 @@ en:{app:'Field Hospital',newVisit:'New visit',cont:'Continue visit',settings:'Se
  later:'Not now',goTalk:'Go to conversation',tdlgQ:'The visit is saved. Go to the experience processing conversation?',contTalk:'Continue conversation',
  people:'Participants',peopleHint:'Tap once for a girl, again for a boy, again to clear.',gb:(g,b)=>`${g} girls · ${b} boys`,
  startTalk:'Start conversation',feelings:'Feelings',feelHint:'Tap a feeling every time it comes up.',noFeel:'No feelings yet.',notePh:'Note',
- girl:'Girl',boy:'Boy',questions:'Questions from the visitors',terms:'Terms that came up',notes:'Personal notes',
+ girl:'Girl',boy:'Boy',questions:'Questions from the visitors',terms:'Concepts',qPh:'Write a question',cPh:'Write a concept',tdlgQ2:'The visit is saved. Was there an experience processing conversation? You can start it now.',notes:'Personal notes',
  endTalk:'End conversation',endTalkQ:'End the conversation and save it to the sheet?',sum:'Feelings in the conversation',backHome:'Back to start',talkSaved:'Conversation saved',lasted:d=>`Lasted ${d}`,
  fe:{happy:'Happy',nervous:'Nervous',pleased:'Pleased',afraid:'Afraid',calm:'Calm',angry:'Angry',excited:'Excited',depressed:'Depressed',satisfied:'Satisfied',sad:'Sad',disappointed:'Disappointed',relaxed:'Relaxed'}},
 he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך ביקור',settings:'הגדרות',visit:'ביקור חדש',endVisit:'סיום ביקור',back:'חזרה',
@@ -517,7 +550,7 @@ he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך �
  later:'לא עכשיו',goTalk:'מעבר לשיחה',tdlgQ:'הביקור נשמר. לעבור לשיחת עיבוד חוויה?',contTalk:'המשך שיחה',
  people:'משתתפים',peopleHint:'לחיצה אחת – בת, לחיצה נוספת – בן, ועוד לחיצה – ניקוי.',gb:(g,b)=>`${g} בנות · ${b} בנים`,
  startTalk:'התחלת שיחה',feelings:'רגשות',feelHint:'לוחצים על רגש בכל פעם שהוא עולה.',noFeel:'עדיין אין רגשות.',notePh:'הערה',
- girl:'בת',boy:'בן',questions:'שאלות של המבקרים',terms:'מונחים שעלו בשיחה',notes:'הערות אישיות',
+ girl:'בת',boy:'בן',questions:'שאלות של המבקרים',terms:'מושגים',qPh:'כתיבת שאלה',cPh:'כתיבת מושג',tdlgQ2:'הביקור נשמר. הייתה שיחת עיבוד חוויה? אפשר להתחיל אותה עכשיו.',notes:'הערות אישיות',
  endTalk:'סיום שיחה',endTalkQ:'לסיים את השיחה ולשמור אותה בגיליון?',sum:'הרגשות בשיחה',backHome:'חזרה להתחלה',talkSaved:'השיחה נשמרה',lasted:d=>`נמשכה ${d}`,
  fe:{happy:'שמח/ה',nervous:'לחוץ/ה',pleased:'מרוצה',afraid:'מפחד/ת',calm:'רגוע/ה',angry:'כועס/ת',excited:'נרגש/ת',depressed:'מדוכא/ת',satisfied:'שבע/ת רצון',sad:'עצוב/ה',disappointed:'מאוכזב/ת',relaxed:'נינוח/ה'}},
 ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',cont:'متابعة الزيارة',settings:'الإعدادات',visit:'زيارة جديدة',endVisit:'إنهاء الزيارة',back:'رجوع',
@@ -536,7 +569,7 @@ ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',con
  later:'ليس الآن',goTalk:'الانتقال إلى المحادثة',tdlgQ:'تم حفظ الزيارة. الانتقال إلى محادثة معالجة التجربة؟',contTalk:'متابعة المحادثة',
  people:'المشاركون',peopleHint:'اضغط مرة لفتاة، ومرة أخرى لشاب، ومرة ثالثة للمسح.',gb:(g,b)=>`${g} فتيات · ${b} شبان`,
  startTalk:'بدء المحادثة',feelings:'المشاعر',feelHint:'اضغط على الشعور كلما ظهر.',noFeel:'لا توجد مشاعر بعد.',notePh:'ملاحظة',
- girl:'فتاة',boy:'شاب',questions:'أسئلة الزوار',terms:'مصطلحات تم الحديث عنها',notes:'ملاحظات شخصية',
+ girl:'فتاة',boy:'شاب',questions:'أسئلة الزوار',terms:'مفاهيم',qPh:'اكتب سؤالًا',cPh:'اكتب مفهومًا',tdlgQ2:'تم حفظ الزيارة. هل كانت هناك محادثة معالجة تجربة؟ يمكنك بدؤها الآن.',notes:'ملاحظات شخصية',
  endTalk:'إنهاء المحادثة',endTalkQ:'إنهاء المحادثة وحفظها في الجدول؟',sum:'المشاعر في المحادثة',backHome:'العودة إلى البداية',talkSaved:'تم حفظ المحادثة',lasted:d=>`استمرت ${d}`,
  fe:{happy:'سعيد',nervous:'متوتر',pleased:'مسرور',afraid:'خائف',calm:'هادئ',angry:'غاضب',excited:'متحمس',depressed:'مكتئب',satisfied:'راضٍ',sad:'حزين',disappointed:'خائب الأمل',relaxed:'مرتاح'}}};
 const LOC={en:'en-GB',he:'he-IL',ar:'ar-u-nu-latn'};
@@ -548,7 +581,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   document.querySelectorAll('#langs .tab').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
-  $('opIn').placeholder=t('addName');
+  $('opIn').placeholder=t('addName');$('qIn').placeholder=t('qPh');$('cIn').placeholder=t('cPh');
   renderOps();render();
 }
 
@@ -570,7 +603,7 @@ function record(){
   if(!S.created||!S.nums.length&&!S.group&&!S.contact)return;
   const d=new Date(S.created),end=Date.now();
   const ops=(S.ops||[]).map(opById).filter(Boolean);
-  const row={id:end,date:d.toLocaleDateString('en-GB'),group:S.group,contact:S.contact,visitors:S.nums.length,
+  const row={id:end,visitId:end,date:d.toLocaleDateString('en-GB'),group:S.group,contact:S.contact,visitors:S.nums.length,
     operators:ops.map(o=>opName(o)).join(', '),operatorsHe:ops.map(o=>opName(o,'he')).join(', '),
     conversation:!!S.talk,lang:G.lang,numbers:S.nums.map(x=>x.n).join(', '),
     firstNumber:S.nums[0]?S.nums[0].n:'',lastNumber:S.nums.length?S.nums[S.nums.length-1].n:'',
@@ -578,7 +611,7 @@ function record(){
   G.pending.push(row);
   G.history.unshift(Object.assign({sent:false},row));
   if(G.history.length>300)G.history.length=300;
-  save();flush();
+  save();flush();return end;
 }
 
 const fmtDate=d=>d.toLocaleDateString(LOC[G.lang]||'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -661,10 +694,11 @@ $('sYes').onclick=()=>{const n=parseInt($('startIn').value,10);if(n>=0)G.next=n;
   G.url=$('urlIn').value.trim();save();$('setDlg').classList.remove('on');render();flush()};
 let talkInfo=null;
 $('dYes').onclick=()=>{$('dlg').classList.remove('on');const had=S.created;
-  talkInfo=had&&S.talk?{group:S.group,contact:S.contact,created:S.created,visitors:S.nums.length}:null;
-  record();
+  const info=had?{group:S.group,contact:S.contact,created:S.created,visitors:S.nums.length,hadTalk:!!S.talk}:null;
+  const vid=record();talkInfo=info&&vid?Object.assign(info,{visitId:vid}):null;
   const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home');
-  if(talkInfo&&!demo)$('tdlg').classList.add('on');else if(had&&G.url)toast(t('saved'))};
+  /* always offer the conversation, also when it was not ticked (in case it was forgotten) */
+  if(talkInfo&&!demo){$('tdlgP').textContent=t(talkInfo.hadTalk?'tdlgQ':'tdlgQ2');$('tdlg').classList.add('on')}else if(had&&G.url)toast(t('saved'))};
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('on')}));
 
 /* cancel the active visit: nothing saved, its numbers go back */
@@ -707,26 +741,8 @@ $('demoExit').onclick=exitDemo;
 
 /* ===== experience processing conversation ===== */
 const FE=['happy','nervous','pleased','afraid','calm','angry','excited','depressed','satisfied','sad','disappointed','relaxed'];
-/* feelings faces: hair, headphones, round glasses, dot eyes, L nose; each feeling changes eyes / mouth */
-const FV={
- happy:{m:'<path d="M43 70h14a7 7 0 0 1-14 0z"/>'},
- nervous:{m:'<path d="M45 74h10" fill="none"/>',x:'<path d="M58 41c2 3 3 4.6 3 6a3 3 0 0 1-6 0c0-1.4 1-3 3-6z"/>'},
- pleased:{m:'<path d="M44 73q7 5 12-3" fill="none"/>'},
- afraid:{m:'<ellipse cx="50" cy="74" rx="7.5" ry="2.8"/>'},
- calm:{e:'<path d="M37 54q4 4 8 0M55 54q4 4 8 0" fill="none"/>',m:'<path d="M46 73q4 3 8 0" fill="none"/>'},
- angry:{e:'<circle cx="42" cy="56" r="2.3"/><circle cx="58" cy="56" r="2.3"/><path d="M35 49l8 3M65 49l-8 3" fill="none"/>',m:'<path d="M45 76q5-6 10 0" fill="none"/>'},
- excited:{m:'<path d="M43 69q1 10 9 10q6-1 5-10z"/>'},
- depressed:{e:'<circle cx="41" cy="57" r="2.3"/><circle cx="59" cy="57" r="2.3"/><path d="M36 54h10M54 54h10" fill="none"/>',m:'<path d="M45 76q5-6 10 0" fill="none"/>'},
- satisfied:{e:'<circle cx="41" cy="56" r="2.3"/><circle cx="59" cy="56" r="2.3"/><path d="M36 54h10M54 54h10" fill="none"/>',m:'<path d="M45 72h10q-5 6-10 0z"/>'},
- sad:{m:'<path d="M46 77a4 4 0 0 1 8 0z"/>',x:'<path d="M43 60c1.6 2.6 2.5 4 2.5 5.2a2.5 2.5 0 0 1-5 0c0-1.2.9-2.6 2.5-5.2z"/>'},
- disappointed:{e:'<circle cx="41" cy="52.5" r="2.3"/><circle cx="59" cy="52.5" r="2.3"/>',m:'<path d="M44 75q6-5 12 1" fill="none"/>'},
- relaxed:{e:'<path d="M37 55h8" fill="none"/><circle cx="59" cy="55" r="2.3"/>',m:'<path d="M45 72q5 4 10 0" fill="none"/>'}};
-function feelSVG(k){const v=FV[k]||{};
-  return `<svg class="fi" viewBox="0 0 100 112" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round">`+
-  `<path d="M50 7c-18 0-27 12-27 31v8h54v-8c0-20-9-31-27-31z"/><path d="M27 41v17c0 15 10 26 23 26s23-11 23-26V41z" fill="#fff"/>`+
-  `<rect x="40" y="83" width="20" height="22"/><rect x="15" y="45" width="12" height="29" rx="6"/><rect x="73" y="45" width="12" height="29" rx="6"/>`+
-  `<g fill="none" stroke-width="2"><circle cx="41" cy="55" r="6.5"/><circle cx="59" cy="55" r="6.5"/><path d="M47.5 55h5M34.5 55H27M65.5 55H73M50 55v11h5"/></g>`+
-  `<g stroke-width="2.2">${v.e||'<circle cx="41" cy="55" r="2.3" stroke-width="0"/><circle cx="59" cy="55" r="2.3" stroke-width="0"/>'}${v.m||''}${v.x?'<g stroke-width="0">'+v.x+'</g>':''}</g></svg>`}
+/* feelings faces: the 12 faces from Asset_1.svg, exactly as drawn */
+function feelSVG(k){return `<svg class="fi" viewBox="0 0 130 160" aria-hidden="true"><use href="#fe-${k}" width="130" height="160"/></svg>`}
 /* participants: minimal face; 0 not set, 1 girl (pink + ribbon), 2 boy (blue + bow tie) */
 function personSVG(st){
   const fill=st===1?'var(--pink)':st===2?'var(--blue)':'#fff',ln=st===2?'#fff':st===1?'#161616':'#8b8b8b';
@@ -740,8 +756,8 @@ const tName=(k,l)=>((T[l||G.lang]||T.en).fe||T.en.fe)[k];
 
 $('tNo').onclick=()=>{$('tdlg').classList.remove('on');talkInfo=null;toast(t('saved'))};
 $('tYes').onclick=()=>{$('tdlg').classList.remove('on');if(!talkInfo)return;const i=talkInfo;talkInfo=null;
-  C={id:Date.now(),group:i.group,contact:i.contact,created:i.created,visitors:i.visitors,people:Array(Math.max(0,i.visitors)).fill(0),
-     stage:'people',start:null,end:null,log:[],q:'',terms:'',notes:'',lastG:''};
+  C={id:Date.now(),visitId:i.visitId,hadTalk:i.hadTalk,group:i.group,contact:i.contact,created:i.created,visitors:i.visitors,people:Array(Math.max(0,i.visitors)).fill(0),
+     stage:'people',start:null,end:null,log:[],qs:[],cs:[],notes:'',lastG:''};
   save();show('talk')};
 $('tback').onclick=()=>show('home');
 $('people').addEventListener('click',e=>{const b=e.target.closest('.pp');if(!b||!C)return;const i=+b.dataset.i;C.people[i]=(C.people[i]+1)%3;save();renderTalk()});
@@ -750,13 +766,23 @@ $('pMinus').onclick=()=>{if(!C||!C.people.length)return;C.people.pop();save();re
 $('startTalk').onclick=()=>{if(!C)return;C.stage='live';C.start=Date.now();save();renderTalk()};
 let hitK=null;
 $('feel').addEventListener('click',e=>{const b=e.target.closest('.fe');if(!b||!C)return;
-  C.log.push({e:b.dataset.k,t:Date.now()-C.start,g:C.lastG||'',note:''});hitK=b.dataset.k;save();renderTalk();hitK=null});
+  C.log.push({e:b.dataset.k,t:Date.now()-C.start,g:C.lastG||'',note:''});hitK=b.dataset.k;save();renderTalk();hitK=null;
+  /* turns pink to show it was added, then back to blue */
+  const k=b.dataset.k;setTimeout(()=>{const el=document.querySelector(`.fe[data-k="${k}"]`);if(el)el.classList.remove('hit')},650)});
 $('flog').addEventListener('click',e=>{if(!C)return;const r=e.target.closest('.lg');if(!r)return;const i=+r.dataset.i;
   if(e.target.closest('.gd')){const g=C.log[i].g,n=g===''?'f':g==='f'?'m':'';C.log[i].g=n;C.lastG=n;save();renderTalk()}
   else if(e.target.closest('.rm')){C.log.splice(i,1);save();renderTalk()}});
 $('flog').addEventListener('input',e=>{if(!C||!e.target.matches('input'))return;const i=+e.target.closest('.lg').dataset.i;C.log[i].note=e.target.value;save()});
-$('tq').oninput=e=>{if(C){C.q=e.target.value;save()}};
-$('tterms').oninput=e=>{if(C){C.terms=e.target.value;save()}};
+/* questions: each one in its own box; concepts: chips beside the field (like the operators) */
+const lists=()=>{if(!C)return;if(!Array.isArray(C.qs))C.qs=String(C.q||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!Array.isArray(C.cs))C.cs=String(C.terms||'').split(/[\n,]/).map(x=>x.trim()).filter(Boolean)};
+function addTo(listKey,inId){if(!C)return;lists();const v=$(inId).value.trim();if(!v)return;
+  if(!C[listKey].includes(v))C[listKey].push(v);$(inId).value='';save();renderTalk();$(inId).focus()}
+$('qAdd').onclick=()=>addTo('qs','qIn');$('cAdd').onclick=()=>addTo('cs','cIn');
+$('qIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('qs','qIn')}});
+$('cIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTo('cs','cIn')}});
+$('qList').addEventListener('click',e=>{const b=e.target.closest('[data-qi]');if(!b||!C)return;C.qs.splice(+b.dataset.qi,1);save();renderTalk()});
+$('cRow').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b||!C)return;C.cs.splice(+b.dataset.ci,1);save();renderTalk()});
 $('tnotes').oninput=e=>{if(C){C.notes=e.target.value;save()}};
 $('endTalk').onclick=()=>$('edlg').classList.add('on');
 $('eNo').onclick=()=>$('edlg').classList.remove('on');
@@ -765,6 +791,7 @@ $('talkDone').onclick=()=>{C=null;save();show('home')};
 
 function counts(){const c={};(C?C.log:[]).forEach(x=>c[x.e]=(c[x.e]||0)+1);return c}
 function recordTalk(){
+  lists();
   const c=counts(),log=[...C.log].sort((a,b)=>a.t-b.t),[g,b]=gbOf(),d=new Date(C.created);
   const gHe=x=>x==='f'?'בת':x==='m'?'בן':'';
   const row={type:'talk',id:C.id,date:d.toLocaleDateString('en-GB'),group:C.group,contact:C.contact,visitors:C.visitors,girls:g,boys:b,participants:C.people.length,
@@ -772,7 +799,7 @@ function recordTalk(){
     feelings:FE.filter(k=>c[k]).map(k=>`${tName(k,'he')} ×${c[k]}`).join(', '),
     timeline:log.map(x=>`${dur(x.t)} ${tName(x.e,'he')}${x.g?' ('+gHe(x.g)+')':''}${x.note?' – '+x.note:''}`).join('\n'),
     feelingsOrig:FE.filter(k=>c[k]).map(k=>`${tName(k)} ×${c[k]}`).join(', '),
-    questions:C.q,terms:C.terms,notes:C.notes,lang:G.lang};
+    questions:C.qs.join('\n'),terms:C.cs.join(', '),notes:C.notes,lang:G.lang,visitId:C.visitId||''};
   G.pending.push(row);save();flush();
 }
 function logRow(x,i,edit){
@@ -796,7 +823,11 @@ function renderTalk(){
     $('feel').innerHTML=FE.map(k=>`<button class="fe${k===hitK?' hit':''}" data-k="${k}">${c[k]?`<b class="fc">${c[k]}</b>`:''}${feelSVG(k)}<span>${esc(tName(k))}</span></button>`).join('');
     const rows=C.log.map((x,i)=>[x,i]).reverse();
     $('flog').innerHTML=rows.length?rows.map(([x,i])=>logRow(x,i,true)).join(''):`<div class="note">${esc(t('noFeel'))}</div>`;
-    for(const [id,k] of [['tq','q'],['tterms','terms'],['tnotes','notes']])if(document.activeElement!==$(id))$(id).value=C[k]||'';
+    lists();
+    $('qList').innerHTML=C.qs.map((q,i)=>`<div class="qbox"><span>${esc(q)}</span><button data-qi="${i}" aria-label="×">×</button></div>`).join('');
+    $('cRow').querySelectorAll('.cc').forEach(x=>x.remove());
+    $('cRow').insertAdjacentHTML('beforeend',C.cs.map((c,i)=>`<span class="cc">${esc(c)}<button data-ci="${i}" aria-label="×"><b>×</b></button></span>`).join(''));
+    if(document.activeElement!==$('tnotes'))$('tnotes').value=C.notes||'';
     $('tclock').textContent=dur(Date.now()-C.start);
   }
   if(C.stage==='sum'){
@@ -805,7 +836,8 @@ function renderTalk(){
     const felt=FE.filter(k=>c[k]).sort((a,b)=>c[b]-c[a]);
     $('sumFeel').innerHTML=felt.length?felt.map(k=>`<div class="sf">${feelSVG(k)}<b>${esc(tName(k))}</b><span>×${c[k]}</span></div>`).join(''):`<div class="note">${esc(t('noFeel'))}</div>`;
     $('sumLog').innerHTML=[...C.log].map((x,i)=>[x,i]).sort((a,b)=>a[0].t-b[0].t).map(([x,i])=>logRow(x,i,false)).join('');
-    $('sumText').innerHTML=[['questions',C.q],['terms',C.terms],['notes',C.notes]].filter(x=>(x[1]||'').trim())
+    lists();
+    $('sumText').innerHTML=[['questions',C.qs.join('\n')],['terms',C.cs.join(' · ')],['notes',C.notes]].filter(x=>(x[1]||'').trim())
       .map(([k,v])=>`<div><h3>${esc(t(k))}</h3><p>${esc(v)}</p></div>`).join('');
   }
 }

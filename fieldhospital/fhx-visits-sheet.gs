@@ -30,7 +30,8 @@ const HEAD = [
   'שפת הרישום',            // L
   'שם הקבוצה (מקור)',       // M  original text
   'איש קשר (מקור)',         // N  original text
-  'מפעילות (מקור)'          // O  original text
+  'מפעילות (מקור)',         // O  original text
+  'מזהה ביקור'              // P  links a conversation to its visit
 ];
 const COL_OPS = 6, COL_TALK = 8, COL_PRICE = 9;
 
@@ -49,11 +50,11 @@ const TALK_HEAD = [
   'רגשות שעלו',               // J  e.g. שמח/ה ×2, רגוע/ה ×1
   'רגשות לפי זמן',            // K  time, feeling, girl/boy, note
   'שאלות של המבקרים',         // L  (Hebrew)
-  'מונחים שעלו בשיחה',        // M  (Hebrew)
+  'מושגים',                   // M  (Hebrew)
   'הערות אישיות',             // N  (Hebrew)
   'שם הקבוצה (מקור)',          // O  original text
   'שאלות (מקור)',             // P
-  'מונחים (מקור)',            // Q
+  'מושגים (מקור)',            // Q
   'הערות (מקור)',             // R
   'שפת הרישום'                // S
 ];
@@ -82,7 +83,7 @@ function setup() {
   let v = ss.getSheetByName(VISITS);
   if (!v) v = ss.insertSheet(VISITS, 0);
   v.setRightToLeft(true);
-  if (v.getLastRow() === 0) v.appendRow(HEAD);
+  v.getRange(1, 1, 1, HEAD.length).setValues([HEAD]); // (re)write the header row
   v.setFrozenRows(1);
   v.getRange(1, 1, 1, HEAD.length).setFontWeight('bold').setFontColor('#ffffff').setBackground(BLUE).setWrap(true);
   v.getRange(1, 13, 1, 3).setBackground('#ff99cc').setFontColor('#161616'); // original-text columns
@@ -137,7 +138,8 @@ function doPost(e) {
       txt(d.duration),
       txt(d.numbers || [d.firstNumber, d.lastNumber].filter(String).join('–')),
       LANG_HE[d.lang] || d.lang || '',
-      d.group || '', d.contact || '', d.operators || ''
+      d.group || '', d.contact || '', d.operators || '',
+      txt(d.visitId)
     ];
     // first empty row under the last date (the checkboxes in column H would push appendRow to row 1001)
     const r = nextRow_(v);
@@ -183,7 +185,7 @@ function setupTalks_(ss) {
   let t = ss.getSheetByName(TALKS);
   if (!t) t = ss.insertSheet(TALKS, 1);
   t.setRightToLeft(true);
-  if (t.getLastRow() === 0) t.appendRow(TALK_HEAD);
+  t.getRange(1, 1, 1, TALK_HEAD.length).setValues([TALK_HEAD]); // (re)write the header row
   t.setFrozenRows(1);
   t.getRange(1, 1, 1, TALK_HEAD.length).setFontWeight('bold').setFontColor('#ffffff').setBackground(BLUE).setWrap(true);
   t.getRange(1, 15, 1, 5).setBackground('#ff99cc').setFontColor('#161616'); // original-text columns
@@ -206,6 +208,17 @@ function writeTalk_(ss, d) {
   ];
   const r = nextRow_(t);
   t.getRange(r, 1, 1, row.length).setValues([row]);
+
+  // the visit had a conversation after all → tick it there, so its price adds the conversation
+  if (d.visitId) {
+    const v = ss.getSheetByName(VISITS);
+    const n = v ? v.getLastRow() - 1 : 0;
+    if (n > 0) {
+      const ids = v.getRange(2, 16, n, 1).getDisplayValues();
+      const i = ids.findIndex(x => x[0] === String(d.visitId));
+      if (i >= 0) v.getRange(i + 2, COL_TALK).setValue('כן');
+    }
+  }
 }
 
 // price = visitors × ticket + conversation (only the total shows)
