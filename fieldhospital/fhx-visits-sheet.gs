@@ -115,8 +115,37 @@ function doPost(e) {
     v.getRange(r, COL_PRICE).setFormula(
       `=G${r}*'${SETTINGS}'!$B$2+IF(H${r}="כן",'${SETTINGS}'!$B$3,0)`);
     return ContentService.createTextOutput('ok');
+  } catch (err) {
+    console.error(err);
+    return ContentService.createTextOutput('error: ' + err.message);
   } finally {
     lock.releaseLock();
+  }
+}
+
+/**
+ * Check the link: open the /exec link in Safari.
+ *   …/exec          → says which sheet it is connected to and how many visits it has
+ *   …/exec?test=1   → also adds one test row (delete it afterwards)
+ */
+function doGet(e) {
+  const out = t => ContentService.createTextOutput(t);
+  let ss;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (err) {}
+  if (!ss) return out('❌ This script is not inside a Google Sheet. Open the sheet → Extensions → Apps Script, and paste the code there.');
+  try {
+    if (e && e.parameter && e.parameter.test) {
+      doPost({ postData: { contents: JSON.stringify({
+        date: Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy'),
+        start: '10:00', end: '11:00', group: 'בדיקה', contact: 'בדיקה',
+        operators: 'Areen', operatorsHe: 'ערין', conversation: true, visitors: 2, lang: 'he', numbers: '211, 212', duration: '60:00'
+      }) } });
+    }
+    const v = ss.getSheetByName(VISITS);
+    return out('✅ Connected to "' + ss.getName() + '" · sheet "' + VISITS + '" · visits: ' + (v ? Math.max(0, v.getLastRow() - 1) : 0) +
+      (e && e.parameter && e.parameter.test ? ' · test row added' : ''));
+  } catch (err) {
+    return out('❌ Error: ' + err.message);
   }
 }
 
