@@ -745,14 +745,14 @@ const FE=['happy','nervous','pleased','afraid','calm','angry','excited','depress
 /* feelings faces: the 12 faces from Asset_1.svg, exactly as drawn */
 function feelSVG(k){return `<svg class="fi" viewBox="0 0 130 160" aria-hidden="true"><use href="#fe-${k}" width="130" height="160"/></svg>`}
 /* participants: the face from the attached SVG (dot eyes, L nose, mouth), no frame; its colour shows the gender:
-   0 not set (grey), 1 girl (pink + small ribbon), 2 boy (blue), 3 other (half blue, half pink) */
+   0 not set (grey), 1 girl (pink), 2 boy (blue), 3 other (half blue, half pink) */
 const pFeat=c=>`<path fill="${c}" d="M23.28,2.68c0,1.48-1.21,2.68-2.7,2.68s-2.7-1.2-2.7-2.68,1.21-2.68,2.7-2.68,2.7,1.2,2.7,2.68"/>`+
   `<path fill="${c}" d="M5.39,2.68c0,1.48-1.21,2.68-2.7,2.68S0,4.15,0,2.68,1.21,0,2.7,0s2.7,1.2,2.7,2.68"/>`+
   `<path fill="none" stroke="${c}" stroke-miterlimit="10" stroke-width="1.23" d="M2.87,19.61s1.7,2.39,5.25,3.66c3.55,1.27,6.04.39,6.04.39M8.78,2.47v12.61h6.24"/>`;
 function personSVG(st){
   let b='';
   if(st===0)b=pFeat('#b8b8b8');
-  if(st===1)b=pFeat('var(--pink)')+'<path d="M17.5-7.5l4.5 2.5-4.5 2.5zM26.5-7.5l-4.5 2.5 4.5 2.5z" fill="#fff" stroke="var(--pink)" stroke-width=".9" stroke-linejoin="round"/>';
+  if(st===1)b=pFeat('var(--pink)');
   if(st===2)b=pFeat('var(--blue)');
   if(st===3)b=`<g clip-path="url(#pL)">${pFeat('var(--blue)')}</g><g clip-path="url(#pR)">${pFeat('var(--pink)')}</g>`;
   return `<svg viewBox="-6 -9 35.28 44" aria-hidden="true">${b}</svg>`}
