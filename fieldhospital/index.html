@@ -1,302 +1,492 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field Hospital Visits</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<title>FHX Visits</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Noto+Sans+Hebrew:wght@300;400&family=Noto+Kufi+Arabic:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinical, calm, fast to use on an iPad at the door
-   IDEA: a field-hospital intake card — the blue X brand, pink for the safe unit
-   PICTURE: the working tool itself — queue keypad, numbers, timer, three lamps
-   COLOUR and TYPE: blue #0046BE, pink #FB9ACB, white; DIN 2014 / DIN Arabic (fallback Barlow / Noto Kufi Arabic)
-   LAYOUT: visit info in the top part (under half), SAFE UNIT band below */
-:root{
-  --blue:#0046BE; --blue-d:#00338C; --light:#8FD0FF; --pink:#FB9ACB; --pink-d:#E2609F;
-  --white:#fff; --ink:#0B1A3A; --line:#D6E0F2; --red:#E3242B;
-  --en:'DIN 2014','DIN Pro','D-DIN','Barlow',system-ui,sans-serif;
-  --ar:'DIN Next LT Arabic','DIN Arabic','Noto Kufi Arabic',sans-serif;
-}
+/* Witness rules (rulebook 2 Dec 2026) applied to Field Hospital, with Aya's iPad changes:
+   all text black, larger working sizes (labels 17px, section titles 20px, chips 20px, buttons 40px/16px).
+   Area colour: blue #0045bd. Safe unit: pink #ff99cc. Alert: red #E3242B.
+   One type scale for EN / HE / AR: Barlow, Noto Sans Hebrew, Noto Kufi Arabic, all 300. */
+:root{--blue:#0045bd;--pink:#ff99cc;--red:#E3242B;--ink:#161616;--line:#ececec;--card:#cfcfcf;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:var(--white);color:var(--ink);font:16px/1.45 var(--en);overflow-x:clip;-webkit-tap-highlight-color:transparent}
-[lang=ar]{font-family:var(--ar)}
-button{font:inherit;cursor:pointer;border:0;-webkit-user-select:none;user-select:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.page{display:none;min-height:100vh}
-.page.on{display:flex;flex-direction:column}
-.logo{display:flex;align-items:center;gap:.6em;color:var(--blue);font-weight:700;line-height:.92;letter-spacing:.01em}
-.logo svg{height:1.95em;width:auto;flex:none}
-.logo b{font-family:var(--en);font-weight:700;text-align:left}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:300 17px/1.45 Barlow,'Noto Sans Hebrew','Noto Kufi Arabic',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:1px solid var(--blue);outline-offset:2px}
+button:active{opacity:.8}
+[hidden]{display:none!important}
 
-/* HOME */
-#home{background:var(--white);align-items:center;justify-content:center;padding:32px 20px;gap:clamp(28px,6vh,56px);text-align:center}
-#home .logo{font-size:clamp(30px,6vw,56px)}
-.newbtn{display:flex;flex-direction:column;align-items:center;gap:18px;background:none;color:var(--blue)}
-.plus{width:clamp(150px,26vw,220px);aspect-ratio:1;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 14px 34px #0046be40;transition:transform .15s}
-.newbtn:active .plus{transform:scale(.94)}
-.plus svg{width:46%}
-.newbtn .t{font-size:clamp(26px,4vw,36px);font-weight:700;text-transform:uppercase}
-.newbtn .ta{font-size:20px;color:var(--blue-d)}
-.date{font-size:20px;font-weight:600;color:var(--ink)}
-.date span{color:var(--pink-d)}
+/* page */
+.page{display:none;max-width:640px;margin:0 auto;padding:12px 22px 40px}
+.page.on{display:block;animation:vin .2s ease}
+@keyframes vin{from{opacity:0}}
+.top{display:flex;align-items:center;gap:12px;min-height:40px}
+.top h1{margin:0;font-size:18px;font-weight:300;line-height:1.3;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .x{width:18px;height:18px;fill:var(--blue);flex:none}
+.bk{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 4px;font-size:17px;color:var(--blue)}
+.bk svg{width:14px;height:16px;fill:var(--blue);flex:none}
+[dir=rtl] .bk svg{transform:scaleX(-1)}
+.top .sp{flex:1}
+.sub{font-size:16px;margin-top:2px}
+.body{margin-top:25px}
 
-/* VISIT */
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(3vw,14px);background:var(--blue);color:#fff}
-header .logo{color:#fff;font-size:20px}
-header .hd{font-weight:600;font-size:15px;text-align:end}
-.ghost{background:#ffffff22;color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px}
-.top{padding:16px max(3vw,14px) 14px;display:grid;gap:14px;border-bottom:4px solid var(--blue)}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
-.queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-items:center;padding-top:6px}
-.mcol{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0}
-.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.count{background:var(--blue);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px;white-space:nowrap}
-.count [lang=ar]{margin-inline-start:6px;font-weight:600}
-.gear{background:none;color:var(--blue);font-weight:600;font-size:14px;min-height:40px;padding:0 8px;text-decoration:underline}
-/* ticket machine */
-.machine{width:200px;display:flex;flex-direction:column;align-items:center}
-.body{width:100%;background:var(--blue);border-radius:18px 18px 10px 10px;padding:12px 14px 0;box-shadow:inset 0 -6px 0 #0003,0 8px 18px #0046be33;position:relative}
-.body::before{content:'';position:absolute;left:14px;right:14px;top:0;height:6px;background:var(--pink);border-radius:0 0 4px 4px}
-.mhead{display:flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;line-height:1;margin-top:4px}
-.mhead svg{width:16px;height:16px;fill:#fff}
-.disp{margin:10px 0;background:#061230;border-radius:8px;padding:6px 10px;color:var(--light);display:flex;justify-content:space-between;align-items:baseline}
-.disp small{font-size:11px;font-weight:600;color:#8fd0ffaa;text-transform:uppercase}
-.disp b{font:700 30px/1 var(--en);font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.slot{height:12px;background:#061230;border-radius:6px;margin:0 6px}
-.paper{margin-top:-6px;width:120px;padding:14px 0 10px;background:#fff;color:var(--blue);border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;box-shadow:0 6px 12px #0b1a3a22;text-align:center;font-weight:700;position:relative;z-index:0;
-  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 6px repeat-x}
-.paper .pn{font-size:30px;line-height:1;display:block}
-.paper .pt{font-size:11px;color:var(--pink-d);text-transform:uppercase}
-.paper:active{transform:translateY(3px)}
-.paper.out{animation:tear .35s ease-in}
-@keyframes tear{to{transform:translateY(40px);opacity:0}}
-.qside{display:grid;gap:10px;align-content:start;width:100%}
-.timer .clock{min-width:0}
-label{display:block;font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase}
-label [lang=ar]{text-transform:none;margin-inline-start:6px;font-weight:600}
-input[type=text]{width:100%;font:500 17px var(--en);padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:46px;color:var(--ink);background:#fff}
-input[type=text]:focus{border-color:var(--blue);outline:none}
-.chips{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;align-content:flex-start}
-.chips .empty{color:#7A88A6;font-size:15px;align-self:center}
-.chip{position:relative;width:84px;padding:10px 0 12px;background:#fff;color:var(--blue);border:1px solid var(--line);border-radius:3px;box-shadow:0 4px 10px #0b1a3a1f;text-align:center;font-weight:700;transition:opacity .25s;
-  -webkit-mask:linear-gradient(#000 0 0) center/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/10px 5px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/10px 5px repeat-x}
-.chip .cn{display:block;font-size:26px;line-height:1.05}
-.chip .ct{display:block;font-size:10px;color:var(--pink-d);text-transform:uppercase}
-.chip.new{animation:drop .35s ease-out}
-@keyframes drop{from{transform:translateY(-30px) rotate(-6deg);opacity:0}}
-.chip.called{opacity:.3}
-.chip.late{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1s infinite alternate}
-.chip.late .ct{color:#fff}
-.chip .x{position:absolute;top:6px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;line-height:22px;display:none}
-.editing .chip .x{display:block}
-@keyframes pulse{to{filter:drop-shadow(0 0 6px #e3242baa)}}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.start{background:var(--pink);color:var(--ink);font-weight:700;font-size:18px;text-transform:uppercase;padding:0 22px;height:52px;border-radius:12px}
-.start:disabled{opacity:.4;cursor:default}
-.small{background:none;color:var(--blue);font-weight:600;font-size:14px;text-decoration:underline;min-height:44px;padding:0 6px}
-.timer{display:none;align-items:baseline;gap:14px;flex-wrap:wrap}
-.timer.on{display:flex}
-.timer .clock{font:700 clamp(34px,5vw,46px)/1 var(--en);color:var(--blue);font-variant-numeric:tabular-nums}
-.timer .meta{font-size:14px;color:#55617C}
-.alert{display:none;background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:18px}
-.alert.on{display:block}
-.alert [lang=ar]{display:block;font-size:15px;font-weight:600}
-.next{font-size:14px;color:#55617C}
+/* type */
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 12px}
+.sec h2{margin:0;font-size:20px;font-weight:300;text-transform:uppercase;letter-spacing:.06em}
+[lang=he] .sec h2,[lang=ar] .sec h2{letter-spacing:0}
+.sec .r{display:flex;align-items:baseline;gap:16px;font-size:17px}
+.note{font-size:17px}
+.note.err{color:var(--red)}
+.gap{margin-top:32px}
 
-/* SAFE UNIT */
-.safe{flex:1;padding:clamp(22px,4vh,44px) max(3vw,14px) 40px;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,4vh,36px)}
-.shead{display:flex;align-items:center;gap:clamp(14px,2.5vw,24px)}
-.shead svg{height:clamp(56px,9vw,92px);width:auto;flex:none;fill:var(--blue)}
-.safe h2{margin:0;color:var(--pink);font:700 clamp(40px,7vw,72px)/1 'DIN 2014','Barlow Condensed',var(--en);letter-spacing:.02em;text-align:center}
-.safe h2 small{display:block;font:600 18px var(--ar);color:var(--pink-d);margin-top:6px}
-.lamps{display:flex;gap:clamp(20px,6vw,72px);justify-content:center;flex-wrap:wrap}
-.lamp{display:flex;flex-direction:column;align-items:center;gap:10px;background:none}
-.lamp .n{font-size:30px;font-weight:700;color:var(--blue)}
-.lamp .c{width:clamp(96px,17vw,150px);aspect-ratio:1;border-radius:50%;background:var(--blue);box-shadow:inset 0 -8px 0 #0003;transition:background .25s,box-shadow .25s}
-.lamp .s{font-size:14px;font-weight:700;color:#7A88A6;text-transform:uppercase;letter-spacing:.04em}
-.lamp[aria-pressed=true] .c{background:var(--light);box-shadow:0 0 0 8px #8fd0ff55,0 0 44px 10px #8fd0ffaa,inset 0 -8px 0 #0001}
-.lamp[aria-pressed=true] .s{color:var(--blue)}
+/* controls */
+.btn{height:40px;padding:0 18px;font-size:16px;font-weight:300;border-radius:3px;border:.5px solid #000;background:#fff;color:#000;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--blue);border-color:transparent;color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.lnk{font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.tabs{display:flex;gap:16px}
+.tab{font-size:16px;opacity:.35;padding-bottom:2px;border-bottom:1.5px solid transparent}
+.tab.on{opacity:1;border-bottom-color:var(--blue)}
+.fld label{display:block;font-size:17px;margin-bottom:6px}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font:inherit;font-size:18px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s}
+input[type=text]:focus{border-color:var(--card)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:.5px solid var(--card);border-radius:6px;padding:12px 14px}
 
-/* dialog */
-.dlg{position:fixed;inset:0;background:#0b1a3a99;display:none;place-items:center;padding:20px;z-index:9}
-.dlg.on{display:grid}
-.dlg div{background:#fff;border-radius:16px;padding:22px;max-width:380px;width:100%;text-align:center}
-.dlg p{margin:0 0 16px;font-size:18px;font-weight:600}
-.dlg .set{text-align:start;display:grid;gap:12px;margin-bottom:16px}
-.dlg .set input{font-size:16px}
-.dlg .hint{font-size:13px;color:#55617C;margin:0}
-.sync{font-size:13px;color:#55617C;text-align:center}
-.sync.err{color:var(--red);font-weight:600}
-.dlg .row{justify-content:center}
-.dlg button{height:48px;padding:0 20px;border-radius:10px;font-weight:700}
-.yes{background:var(--blue);color:#fff}.no{background:#EEF3FC;color:var(--blue)}
+/* home */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{height:170px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px}
+.tile.go{background:var(--blue);color:#fff}
+.tile.set{border:1.5px solid #e0e0e0}
+.tile svg{width:30px;height:30px}
+.tile .t{font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+[lang=he] .tile .t,[lang=ar] .tile .t{letter-spacing:0}
+.tile .m{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sync{margin-top:16px;font-size:14px}
+.langrow{display:flex;justify-content:flex-end;align-items:center;min-height:40px}
+.logo{display:block;width:min(100%,380px);height:auto;margin:16px auto 0}
+.hdate{text-align:center;margin-top:8px}
 
-@media(max-width:760px){
-  .fields{grid-template-columns:minmax(0,1fr)}
-  .queue{grid-template-columns:minmax(0,1fr)}
-  header .hd{display:none}
+/* past visits */
+.past{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.past summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 0;font-size:17px;cursor:pointer}
+.past summary::-webkit-details-marker{display:none}
+.past summary .c{flex:1}
+.past summary::after{content:'+';font-size:22px;line-height:1;width:20px;text-align:center}
+.past[open] summary::after{content:'–'}
+.pv{padding:12px 0;border-top:1px solid #f0f0f0}
+.past[open] #pastList{animation:vin .2s ease}
+.pv .l1{display:flex;justify-content:space-between;gap:12px;font-size:17px}
+.pv .l2{font-size:15px;margin-top:2px}
+.pv .l3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px;font-size:14px}
+.pv .wait{color:var(--red)}
+.pv .del{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.pv .del.sure{color:var(--red)}
+.lnk.red{color:var(--red)}
+.lnk.small{font-size:14px;color:#8b8b8b;margin-top:18px;display:inline-block}
+.lnk.red.small{color:var(--red);margin-top:0}
+.gbar{max-width:1280px;margin:0 auto;padding:6px 22px 0}
+.btn.danger{background:var(--red);border-color:transparent;color:#fff}
+.cancelrow{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cancelrow .btn{height:34px;padding:0 14px;font-size:15px}
+.cancelrow .danger{background:var(--pink);border-color:var(--pink);color:#111}
+.cancelrow .redo{background:transparent;border-color:var(--pink);color:#e0679f}
+body.demo-on{padding-top:42px}
+.demo{position:fixed;left:0;right:0;top:0;min-height:42px;z-index:8;background:var(--pink);color:#111;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 16px;font-size:16px}
+.demorow{margin-top:14px}
+
+/* visit page: layout 4, status strip */
+/* iPad 13": 1032px wide upright, 1376px on its side */
+#visit{max-width:1280px;padding-top:0;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+#home{max-width:760px}
+#visit.on{display:flex;flex-direction:column;min-height:calc(100vh - 46px);min-height:calc(100dvh - 46px)}
+body.demo-on #visit.on{min-height:calc(100dvh - 88px)}
+#visit .body{flex:1;display:flex;flex-direction:column}
+#visit .foot{margin-top:auto}
+#visit .q4{margin-bottom:36px}
+@media(min-width:1000px){
+  .tile{height:220px}.logo{width:min(100%,460px)}
+  #visit .strip{min-height:90px;grid-template-columns:200px minmax(0,1fr);column-gap:44px}#visit .clock{font-size:72px}#visit .call{font-size:21px;padding:10px 12px}
+  #visit input[type=text]{font-size:20px;padding:7px 14px}
+  #visit .q4{grid-template-columns:200px minmax(0,1fr);gap:44px;margin-top:40px}
+  #visit .machine{width:200px}#visit .disp b{font-size:44px}#visit .mhead{font-size:14px}#visit .disp small{font-size:14px}
+  #visit .paper{width:112px;padding:10px 0 12px}#visit .paper .pn{font-size:30px}#visit .paper .pt{font-size:15px}
+  #visit .chips{gap:12px}#visit .chip{font-size:24px;padding:8px 18px}
+  #visit .shead svg{height:83px}#visit .foot{grid-template-columns:200px minmax(0,1fr) 200px;column-gap:44px}#visit .foot .lamps{gap:38px}#visit .foot .lamp i{width:77px;height:77px;font-size:31px}
 }
+.strip{margin:0;padding:18px 0 0;display:grid;grid-template-columns:170px minmax(0,1fr);column-gap:28px;row-gap:10px;align-items:center;min-height:84px}
+.strip .cwrap{grid-column:1;justify-self:center}
+.strip .smeta,.strip .call{grid-column:2;justify-self:start}
+body.demo-on #visit .top{top:42px}
+.cwrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+#startedAt{font-size:14px;color:#8b8b8b}
+.smeta{flex:1;display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:2px;font-size:17px}
+#calledTxt{color:var(--blue);font-size:19px}
+#due{color:var(--pink);font-size:19px}
+.call{background:var(--red);color:#fff;border-radius:10px;padding:8px 10px;font-size:19px;line-height:1.25;text-align:center;animation:vin .2s ease}
+.machine .call{width:100%;margin-bottom:10px}
+.machine .start{margin-top:22px;background:transparent}
+.q4{display:grid;grid-template-columns:170px minmax(0,1fr);gap:28px;align-items:start;margin-top:32px}
+.q4 .sec{margin-top:0}
+.q4 .sec h2{color:var(--blue);font-size:18px;font-weight:400}
+.q4 .sec{justify-content:flex-start;gap:8px}
+.q4 .sec h2::after{content:':'}
+.q4 .sec .r{color:var(--blue)}
+.fpanel{background:color-mix(in srgb,var(--blue) 9%,#fff);margin:0 -22px;padding:10px 22px;min-height:64px;display:flex;align-items:center}
+.fpanel .fields{width:100%;column-gap:28px}
+.fpanel .fld{display:flex;align-items:center;gap:12px}
+.fpanel .fld label{margin:0;flex:none;width:min-content;font-size:14px;line-height:1.15}
+.fpanel input[type=text]{padding:7px 12px}
+.top .sp.sub{text-align:center;margin:0}
+#visit .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;margin:0 -22px;padding:10px 22px;min-height:64px}
+#visit .top{display:grid;grid-template-columns:1fr auto 1fr}
+#visit .top .bk{justify-self:start}
+#visit .bk{color:#fff}#visit .bk svg{fill:#fff}
+#visit #endVisit{background:transparent;border-color:#fff;color:#fff}
+.foot{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:170px minmax(0,1fr) 170px;column-gap:28px;row-gap:18px;align-items:center}
+.shead{grid-column:1;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--blue)}
+.shead svg{height:73px;width:auto;fill:var(--blue);flex:none}
+.shead span{font-size:26px;font-weight:400;letter-spacing:.04em}
+.foot .lamps{grid-column:2;justify-self:center;display:flex;gap:31px;padding:0}
+.foot .lamp i{width:67px;height:67px;font-size:26px}
+@media(max-width:560px){.strip{grid-template-columns:minmax(0,1fr)}.strip .cwrap,.strip .smeta,.strip .call{grid-column:auto;justify-self:center}.q4{grid-template-columns:minmax(0,1fr)}.q4 .machine{margin:0 auto}.foot{grid-template-columns:minmax(0,1fr);justify-items:center}.shead,.foot .lamps{grid-column:auto}}
+
+/* ticket machine */
+.queue{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start}
+.machine{width:170px;display:flex;flex-direction:column;align-items:center}
+.mbody{position:relative;width:100%;background:var(--blue);border-radius:14px;padding:16px 14px 0;color:#fff}
+.mhead{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+[lang=he] .mhead,[lang=ar] .mhead{letter-spacing:0}
+.mhead svg{width:12px;height:12px;fill:#fff;flex:none}
+.disp{margin:12px 0 16px;background:#fff;border-radius:8px;padding:10px 10px 8px;color:var(--blue);display:flex;flex-direction:column;align-items:center;gap:2px}
+.disp small{font-size:13px}
+.disp b{font-weight:300;font-size:36px;line-height:1.05;font-variant-numeric:tabular-nums}
+.slot{height:5px;margin:0 22px;background:#fff;border-radius:3px 3px 0 0}
+.paper{position:relative;width:96px;margin-top:0;padding:8px 0 10px;background:#fff;color:var(--blue);border:2px solid var(--blue);border-top:0;border-radius:0 0 6px 6px;text-align:center;transition:transform .2s,opacity .2s}
+.paper .pn{display:block;font-size:26px;line-height:1.05;color:var(--blue);font-variant-numeric:tabular-nums}
+.paper .pt{display:block;font-size:14px;margin-top:1px}
+.paper.out{transform:translateY(14px);opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;align-items:center;min-height:44px}
+.chip{position:relative;border:.5px solid #000;border-radius:3px;padding:6px 14px;font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums;background:#fff;color:var(--blue);transition:background .2s,color .2s,border-color .2s}
+.chip.on{background:var(--blue);border-color:transparent;color:#fff}
+.chip.late{background:var(--red);border-color:transparent;color:#fff}
+.chip.new{animation:ilin .25s ease}
+@keyframes ilin{from{opacity:0;transform:translateY(-4px)}}
+.chip .del{display:none;margin-inline-start:8px}
+.editing .chip .del{display:inline}
+.editing .chip{border-style:dashed}
+
+/* time */
+.clockrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.clock.paused{opacity:.4}
+.clock{font-size:56px;line-height:1.05;font-weight:300;font-variant-numeric:tabular-nums;color:var(--blue)}
+.alert{margin-top:14px;background:var(--red);color:#fff;border-radius:6px;padding:14px 16px;font-size:22px;animation:vin .2s ease}
+.lines{margin-top:10px;display:grid;gap:4px}
+
+/* safe unit */
+.lamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;justify-items:center;padding:6px 0}
+.lamp{display:flex;flex-direction:column;align-items:center;gap:10px}
+.lamp i{width:60px;height:60px;border-radius:50%;border:0;background:color-mix(in srgb,var(--blue) 10%,#fff);color:var(--blue);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;font-weight:600;box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--blue) 14%,transparent);transition:background .2s,box-shadow .2s,color .2s}
+.lamp[aria-pressed=true] i{background:var(--blue);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue) 18%,transparent),inset 0 -4px 0 #00000026}
+.lamp span{font-size:17px}
+
+/* windows */
+.dlg{position:fixed;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;padding:22px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.dlg.on{opacity:1;pointer-events:auto}
+.dlg .card{width:min(100%,460px);box-shadow:0 6px 20px rgba(0,0,0,.1);padding:16px 18px}
+.dlg h3{margin:0 0 16px;font-size:20px;font-weight:300}
+.dlg p{margin:0 0 16px;font-size:18px}
+.dlg .flds{display:grid;gap:14px;margin-bottom:14px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;border-radius:20px;padding:8px 20px;font-size:16px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:10}
+#toast.on{opacity:1}
+
+/* operator window + conversation check (same chip / button language as the queue) */
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.opt{border:.5px solid #000;border-radius:3px;padding:6px 14px;font-size:20px;line-height:1.3;background:#fff;color:var(--blue);transition:background .2s,color .2s,border-color .2s}
+.opt.on{background:var(--blue);border-color:transparent;color:#fff}
+.addrow{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.addrow input[type=text]{flex:1;padding:7px 12px}
+.ck{display:inline-flex;align-items:center;gap:12px;font-size:17px;text-align:start;min-height:40px}
+.ck i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;flex:none;background:#fff;transition:background .2s}
+.ck i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.ck[aria-pressed=true] i{background:var(--blue)}
+.ck[aria-pressed=true] i svg{opacity:1}
+#opErr{margin-top:10px}
+.fpanel{flex-wrap:wrap;row-gap:8px}
+.oprow{width:100%;display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:4px}
+.opl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.opl label{font-size:14px;line-height:1.15}
+#opNames{color:var(--blue);font-size:18px}
+.oprow .lnk.small{margin-top:0}
+.oprow .ck{font-size:15px}.oprow .ck i{width:26px;height:26px}
+
+@media(max-width:560px){.fields,.queue{grid-template-columns:minmax(0,1fr)}.machine{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="x" viewBox="0 0 100 100"><polygon points="0,25 25,0 50,25 75,0 100,25 75,50 100,75 75,100 50,75 25,100 0,75 25,50"/></symbol>
+  <symbol id="xm" viewBox="0 0 100 100"><polygon points="0,25 25,0 50,25 75,0 100,25 75,50 100,75 75,100 50,75 25,100 0,75 25,50"/></symbol>
 </svg>
 
-<!-- PAGE 1 -->
-<section class="page on" id="home">
-  <div class="logo"><svg viewBox="0 0 100 100" fill="currentColor"><use href="#x"/></svg><b>FIELD<br>HOSPITAL</b></div>
-  <button class="newbtn" id="newVisit">
-    <span class="plus"><svg viewBox="0 0 100 100"><rect x="40" y="8" width="20" height="84" rx="3" fill="#fff"/><rect x="8" y="40" width="84" height="20" rx="3" fill="#fff"/></svg></span>
-    <span class="t">New visit</span>
-    <span class="ta" lang="ar" dir="rtl">زيارة جديدة</span>
-  </button>
-  <div class="date" id="homeDate"></div>
-  <button class="small" id="resume" hidden>Back to current visit →</button>
-  <button class="small" id="setBtn2">Settings · Google Sheet</button>
-  <div class="sync" id="sync"></div>
+<div class="gbar">
+    <div class="langrow" dir="ltr">
+  <div class="tabs" id="langs">
+    <button class="tab" data-l="en">EN</button>
+    <button class="tab" data-l="he">עב</button>
+    <button class="tab" data-l="ar">عر</button>
+  </div>
+</div>
+</div>
+
+<!-- HOME -->
+<section class="page" id="home">
+  <svg class="logo" viewBox="0 0 900 341" direction="ltr" style="direction:ltr" role="img" aria-label="Field Hospital X"><g fill="#0045bd"><polygon transform="translate(40,60) scale(2.2)" points="0,25 25,0 50,25 75,0 100,25 75,50 100,75 75,100 50,75 25,100 0,75 25,50"/><text x="320" y="165" font-family="Barlow,sans-serif" font-weight="600" font-size="118">FIELD</text><text x="320" y="285" font-family="Barlow,sans-serif" font-weight="600" font-size="118">HOSPITAL</text></g></svg>
+  <div class="sub hdate" id="homeDate"></div>
+  <div class="body">
+    <div class="tiles">
+      <button class="tile go" id="newVisit">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3v22M3 14h22" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
+        <span class="t" id="goT"></span>
+        <span class="m" id="goM"></span>
+      </button>
+      <button class="tile set" id="setBtn">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20" stroke="#161616" stroke-width="1" fill="none"/><circle cx="10" cy="8" r="2.2" fill="#fff" stroke="#161616"/><circle cx="18" cy="14" r="2.2" fill="#fff" stroke="#161616"/><circle cx="12" cy="20" r="2.2" fill="#fff" stroke="#161616"/></svg>
+        <span class="t" data-t="settings"></span>
+        <span class="m" id="setM"></span>
+      </button>
+    </div>
+    <div class="note" id="sync"></div>
+    <details class="past" id="past">
+      <summary><span class="c" data-t="past"></span><span id="pastN"></span></summary>
+      <div id="pastList"></div>
+    </details>
+  </div>
 </section>
 
-<!-- PAGE 2 -->
+<!-- VISIT -->
 <section class="page" id="visit">
-  <header>
-    <div class="logo"><svg viewBox="0 0 100 100" fill="#fff"><use href="#x"/></svg><b>FIELD<br>HOSPITAL</b></div>
-    <div class="hd" id="visitDate"></div>
-    <button class="ghost" id="endVisit">End visit</button>
-  </header>
-
   <div class="top">
-    <div class="fields">
-      <div><label for="group">Group name <span lang="ar">اسم المجموعة</span></label>
-        <input type="text" id="group" autocomplete="off"></div>
-      <div><label for="contact">Contact person <span lang="he">איש קשר</span> <span lang="ar">شخص الاتصال</span></label>
-        <input type="text" id="contact" autocomplete="off"></div>
-    </div>
+    <button class="bk" id="back"><svg viewBox="0 0 14 16" aria-hidden="true"><polygon points="14,0 14,16 0,8"/></svg><span data-t="back"></span></button>
+    <span class="sp sub" id="visitDate"></span>
+  </div>
 
-    <div class="queue">
-      <div class="mcol">
+  <div class="fpanel">
+    <div class="fields">
+      <div class="fld"><label for="group" data-t="group"></label><input type="text" id="group" autocomplete="off"></div>
+      <div class="fld"><label for="contact" data-t="contact"></label><input type="text" id="contact" autocomplete="off"></div>
+    </div>
+    <div class="oprow">
+      <div class="opl"><label data-t="opsLabel"></label><span id="opNames"></span><button class="lnk small" id="opChange" data-t="change"></button></div>
+      <button class="ck" id="talkCk2" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i><span data-t="talk"></span></button>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="cwrap"><span class="clock" id="clock" hidden></span><span id="startedAt"></span></div>
+    <div class="smeta"><span id="calledTxt"></span><span id="due"></span></div>
+  </div>
+
+  <div class="body">
+    <div class="q4">
       <div class="machine">
-        <div class="body">
-          <div class="mhead"><svg viewBox="0 0 100 100"><use href="#x"/></svg>TAKE A NUMBER</div>
-          <div class="disp"><small>Next</small><b id="nextNum">211</b></div>
+        <div class="call" id="alert" role="alert" hidden></div>
+        <div class="mbody">
+          <div class="mhead"><span data-t="takeHead"></span></div>
+          <div class="disp"><small data-t="next"></small><b id="nextNum"></b></div>
           <div class="slot"></div>
         </div>
-        <button class="paper" id="paper" aria-label="Take next queue number"><span class="pn" id="paperNum">211</span><span class="pt">press</span></button>
+        <button class="paper" id="paper" data-ta="take"><span class="pn" id="paperNum"></span><span class="pt" data-t="press"></span></button>
+        <button class="btn start" id="startBtn" data-t="start"></button>
       </div>
-      <button class="gear" id="setBtn">Change start number</button>
-      </div>
-      <div class="qside">
-        <div class="qhead"><label>Queue numbers <span lang="ar">أرقام الدور</span></label><div class="count" id="count" hidden></div></div>
+      <div>
+        <div class="sec"><h2 data-t="queue"></h2>
+          <div class="r"><span id="count"></span></div></div>
         <div class="chips" id="chips"></div>
-        <div class="alert" id="alert" role="alert"></div>
-        <div class="row">
-          <button class="start" id="startBtn" disabled>Start visit</button>
-          <div class="timer" id="timer">
-            <span class="clock" id="clock">00:00</span>
-            <span class="meta" id="startedAt"></span>
-          </div>
-          <button class="small" id="editBtn">Edit numbers</button>
-        </div>
-        <div class="next" id="next"></div>
+        <button class="lnk small" id="editBtn"></button>
       </div>
     </div>
-  </div>
 
-  <div class="safe">
-    <div class="shead">
-      <svg viewBox="0 0 932 1000" aria-hidden="true"><polygon points="0,138 302,3 302,993 0,803"/><path fill-rule="evenodd" d="M314,0 L745,66 L745,150 L659,150 L659,860 L745,868 L745,905 L314,998 Z M431,123 L647,146 L647,848 L431,781 Z M431,796 L637,863 L431,905 Z"/><polygon points="670,160 932,160 932,873 670,851"/></svg>
-      <h2>SAFE UNIT<small lang="ar" dir="rtl">الوحدة الآمنة</small></h2>
+    <div class="foot">
+      <div class="shead"><svg viewBox="0 0 932 1000" aria-hidden="true"><polygon points="0,138 302,3 302,993 0,803"/><path fill-rule="evenodd" d="M314,0 L745,66 L745,150 L659,150 L659,860 L745,868 L745,905 L314,998 Z M431,123 L647,146 L647,848 L431,781 Z M431,796 L637,863 L431,905 Z"/><polygon points="670,160 932,160 932,873 670,851"/></svg></div>
+      <div class="lamps" id="lamps"></div>
     </div>
-    <div class="lamps" id="lamps"></div>
+
+    <div class="cancelrow"><button class="btn danger" id="endVisit2" data-t="endVisit"></button><button class="btn redo" id="stopBtn"></button></div>
   </div>
 </section>
 
-<div class="dlg" id="setDlg"><div><p>Settings</p>
-  <div class="set">
-    <div><label for="startIn">Next queue number <span lang="ar">الرقم التالي</span></label><input type="text" inputmode="numeric" id="startIn"></div>
-    <div><label for="urlIn">Google Sheet link (Apps Script URL)</label><input type="text" id="urlIn" placeholder="https://script.google.com/macros/s/…/exec"></div>
-    <p class="hint">When you press End visit, the group name, contact person, date, times and number of visitors are sent to this sheet.</p>
+<div class="dlg" id="setDlg"><div class="card" role="dialog" aria-modal="true">
+  <h3 data-t="settings"></h3>
+  <div class="flds">
+    <div class="fld"><label for="startIn" data-t="startNum"></label><input type="text" inputmode="numeric" id="startIn"></div>
+    <div class="fld"><label for="urlIn" data-t="sheet"></label><input type="text" id="urlIn" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec"></div>
   </div>
-  <div class="row"><button class="no" id="sNo">Cancel</button><button class="yes" id="sYes">Save</button></div></div></div>
+  <div class="note" data-t="hint"></div>
+  <div class="demorow"><button class="lnk" id="demoBtn" data-t="demo"></button></div>
+  <div class="acts"><button class="btn" id="sNo" data-t="cancel"></button><button class="btn main" id="sYes" data-t="save"></button></div>
+</div></div>
 
-<div class="dlg" id="dlg"><div><p>End this visit and save it to the sheet?</p>
-  <div class="row"><button class="no" id="dNo">Cancel</button><button class="yes" id="dYes">End visit</button></div></div></div>
+<div class="dlg" id="opDlg"><div class="card" role="dialog" aria-modal="true">
+  <h3 data-t="opTitle"></h3>
+  <div class="note" data-t="opHint"></div>
+  <div class="opts" id="opts"></div>
+  <div class="addrow"><input type="text" id="opIn" autocomplete="off"><button class="btn" id="opAdd" data-t="add"></button></div>
+  <button class="ck" id="talkCk" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i><span data-t="talk"></span></button>
+  <div class="note err" id="opErr" data-t="needOp" hidden></div>
+  <div class="acts"><button class="btn" id="oNo" data-t="cancel"></button><button class="btn main" id="oYes"></button></div>
+</div></div>
+
+<div class="dlg" id="cdlg"><div class="card" role="dialog" aria-modal="true">
+  <p data-t="cancelQ"></p>
+  <div class="acts"><button class="btn" id="cNo" data-t="keep"></button><button class="btn danger" id="cYes" data-t="cancelVisit"></button></div>
+</div></div>
+
+<div class="demo" id="demoBar" hidden><span data-t="demoOn"></span><button class="lnk" id="demoExit" data-t="demoExit"></button></div>
+
+<div class="dlg" id="dlg"><div class="card" role="dialog" aria-modal="true">
+  <p data-t="confirm"></p>
+  <div class="acts"><button class="btn" id="dNo" data-t="cancel"></button><button class="btn main" id="dYes" data-t="endVisit"></button></div>
+</div></div>
+
+<div id="toast"></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const LIMIT=5*60*1000;           // 5 minutes
-const KEY='fh-visit-v1';
-const blank=()=>({page:'home',group:'',contact:'',nums:[],start:null,lastCall:null,lamps:[false,false,false],created:null});
-let S=blank(), editing=false;
-// G = settings kept across visits: next ticket number, sheet link, rows not yet sent
-let G={next:211,url:'',pending:[]};
+const LIMIT=5*60*1000;
+const KEY='fh-visit-v1',GKEY='fh-global-v1';
+const blank=()=>({page:'home',group:'',contact:'',nums:[],start:null,lastCall:null,lamps:[false,false,false],created:null,paused:null,pausedMs:0,ops:[],talk:false});
+/* operators: name in each language; names added on the iPad keep what was typed */
+const DEF_OPS=[{id:'areen',en:'Areen',ar:'عرين',he:'ערין'},{id:'nabaa',en:'Nabaa',ar:'نبأ',he:'נבאא'}];
+let S,G,editing=false,demo=false;
+function load(){
+  S=blank();G={next:211,url:'',pending:[],history:[],lang:'en',ops:DEF_OPS.map(o=>({...o})),lastOps:[]};
+  try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(blank(),v)}catch(e){}
+  try{const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)G=Object.assign(G,g)}catch(e){}
+}
+load();
+const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(blank(),v)}catch(e){}
-try{const g=JSON.parse(localStorage.getItem('fh-global-v1')||'null');if(g)G=Object.assign(G,g)}catch(e){}
-try{if(S.next&&!localStorage.getItem('fh-global-v1'))G.next=S.next}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('fh-global-v1',JSON.stringify(G))}catch(e){}};
+/* words */
+const arCount=n=>n===1?'زائر واحد':n===2?'زائران':n<=10?`${n} زوار`:`${n} زائرًا`;
+const T={
+en:{app:'Field Hospital',newVisit:'New visit',cont:'Continue visit',settings:'Settings',visit:'New visit',endVisit:'End visit',back:'Back',
+ group:'Group name',contact:'Contact person',queue:'Queue',next:'Next',take:'Take next queue number',takeHead:'Take a number',press:'Press',
+ count:n=>n===1?'1 visitor':`${n} visitors`,edit:'Edit',done:'Done',empty:'Press the paper to take a number.',
+ start:'Start visit',started:t=>`Started ${t}`,called:(c,n)=>`Called ${c} of ${n}`,due:d=>`Next call in ${d}`,call:n=>`Call number ${n}`,pressStart:'The timer starts with Start visit.',
+ safe:'Safe-Unit',on:'On',off:'Off',startNum:'Next queue number',sheet:'Google Sheet link (Apps Script URL)',
+ hint:'On End visit, the date, times, group, contact person, operators, conversation and number of visitors are sent to this sheet, in Hebrew.',
+ cancel:'Cancel',save:'Save',confirm:'End this visit and save it to the sheet?',saved:'Saved to Google Sheet',
+ waiting:n=>`${n} visit(s) waiting. Add the Google Sheet link in Settings.`,failed:n=>`Could not reach the sheet. ${n} visit(s) will be sent later.`,
+ linked:'Sheet connected',nolink:'No sheet yet',
+ past:'Past visits',noPast:'No past visits yet.',sent:'Sent to sheet',notSent:'Not sent yet',del:'Delete',sure:'Tap again to delete',
+ stop:'Stop visit',resume:'Resume visit',cancelVisit:'Cancel visit',cancelQ:'Cancel this visit? Nothing will be saved, and its queue numbers go back.',keep:'Keep visit',canceled:'Visit cancelled',
+ demo:'Show demo',demoOn:'Demo: sample data, nothing is saved',demoExit:'Exit demo',
+ opTitle:'Operator',opHint:'Choose one or more.',addName:'Add a name',add:'Add',talk:'Experience processing conversation',opsLabel:'Operators',change:'Change',needOp:'Choose at least one operator.',cont2:'Continue'},
+he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך ביקור',settings:'הגדרות',visit:'ביקור חדש',endVisit:'סיום ביקור',back:'חזרה',
+ group:'שם הקבוצה',contact:'איש קשר',queue:'תור',next:'הבא',take:'לקחת את מספר התור הבא',takeHead:'קחו מספר',press:'לחיצה',
+ count:n=>n===1?'מבקר אחד':`${n} מבקרים`,edit:'עריכה',done:'סיום',empty:'לוחצים על הפתק כדי לקחת מספר.',
+ start:'התחלת ביקור',started:t=>`התחיל ב־${t}`,called:(c,n)=>`נקראו ${c} מתוך ${n}`,due:d=>`הקריאה הבאה בעוד ${d}`,call:n=>`לקרוא למספר ${n}`,pressStart:'הטיימר מתחיל בלחיצה על התחלת ביקור.',
+ safe:'היחידה הבטוחה',on:'דולק',off:'כבוי',startNum:'מספר התור הבא',sheet:'קישור ל־Google Sheet (כתובת Apps Script)',
+ hint:'בסיום ביקור נשלחים לגיליון, בעברית: התאריך, השעות, שם הקבוצה, איש הקשר, המפעילות, שיחת העיבוד ומספר המבקרים.',
+ cancel:'ביטול',save:'שמירה',confirm:'לסיים את הביקור ולשמור אותו בגיליון?',saved:'נשמר ב־Google Sheet',
+ waiting:n=>`${n} ביקורים ממתינים. צריך להוסיף קישור לגיליון בהגדרות.`,failed:n=>`אין חיבור לגיליון. ${n} ביקורים יישלחו אחר כך.`,
+ linked:'הגיליון מחובר',nolink:'עדיין אין גיליון',
+ past:'ביקורים קודמים',noPast:'עדיין אין ביקורים קודמים.',sent:'נשלח לגיליון',notSent:'עדיין לא נשלח',del:'מחיקה',sure:'לחיצה נוספת מוחקת',
+ stop:'עצירת ביקור',resume:'המשך ביקור',cancelVisit:'ביטול ביקור',cancelQ:'לבטל את הביקור? שום דבר לא יישמר, ומספרי התור שלו יחזרו.',keep:'להשאיר את הביקור',canceled:'הביקור בוטל',
+ demo:'תצוגת דוגמה',demoOn:'תצוגת דוגמה: נתונים לדוגמה, שום דבר לא נשמר',demoExit:'יציאה מהדוגמה',
+ opTitle:'מפעילה',opHint:'אפשר לבחור אחת או יותר.',addName:'הוספת שם',add:'הוספה',talk:'שיחת עיבוד חוויה',opsLabel:'מפעילות',change:'שינוי',needOp:'צריך לבחור לפחות מפעילה אחת.',cont2:'המשך'},
+ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',cont:'متابعة الزيارة',settings:'الإعدادات',visit:'زيارة جديدة',endVisit:'إنهاء الزيارة',back:'رجوع',
+ group:'اسم المجموعة',contact:'شخص الاتصال',queue:'الدور',next:'التالي',take:'خذ رقم الدور التالي',takeHead:'خذ رقمًا',press:'اضغط',
+ count:arCount,edit:'تعديل',done:'تم',empty:'اضغط على الورقة لأخذ رقم.',
+ start:'بدء الزيارة',started:t=>`بدأت ${t}`,called:(c,n)=>`تم النداء على ${c} من ${n}`,due:d=>`النداء التالي بعد ${d}`,call:n=>`نادِ على الرقم ${n}`,pressStart:'يبدأ المؤقت عند الضغط على بدء الزيارة.',
+ safe:'الوحدة الآمنة',on:'مضاء',off:'مطفأ',startNum:'رقم الدور التالي',sheet:'رابط Google Sheet (عنوان Apps Script)',
+ hint:'عند إنهاء الزيارة يُرسل إلى الجدول بالعبرية: التاريخ والأوقات واسم المجموعة وشخص الاتصال والمشغّلات ومحادثة المعالجة وعدد الزوار.',
+ cancel:'إلغاء',save:'حفظ',confirm:'إنهاء هذه الزيارة وحفظها في الجدول؟',saved:'تم الحفظ في Google Sheet',
+ waiting:n=>`${n} زيارات بانتظار الإرسال. أضف رابط الجدول في الإعدادات.`,failed:n=>`تعذّر الوصول إلى الجدول. ستُرسل ${n} زيارات لاحقًا.`,
+ linked:'الجدول متصل',nolink:'لا يوجد جدول بعد',
+ past:'الزيارات السابقة',noPast:'لا توجد زيارات سابقة بعد.',sent:'أُرسلت إلى الجدول',notSent:'لم تُرسل بعد',del:'حذف',sure:'اضغط مرة أخرى للحذف',
+ stop:'إيقاف الزيارة',resume:'استئناف الزيارة',cancelVisit:'إلغاء الزيارة',cancelQ:'إلغاء هذه الزيارة؟ لن يُحفظ شيء، وتعود أرقام الدور.',keep:'الإبقاء على الزيارة',canceled:'تم إلغاء الزيارة',
+ demo:'عرض تجريبي',demoOn:'عرض تجريبي: بيانات نموذجية، لا يُحفظ شيء',demoExit:'الخروج من العرض التجريبي',
+ opTitle:'المشغّلة',opHint:'يمكن اختيار واحدة أو أكثر.',addName:'إضافة اسم',add:'إضافة',talk:'محادثة معالجة التجربة',opsLabel:'المشغّلات',change:'تغيير',needOp:'اختر مشغّلة واحدة على الأقل.',cont2:'متابعة'}};
+const LOC={en:'en-GB',he:'he-IL',ar:'ar-u-nu-latn'};
+const t=k=>(T[G.lang]||T.en)[k];
 
-/* Google Sheet: send a row to an Apps Script web app; keep it and retry if sending fails */
-let syncMsg='',syncErr=false;
+function applyLang(){
+  const L=T[G.lang]?G.lang:'en';
+  document.documentElement.lang=L;document.documentElement.dir=L==='en'?'ltr':'rtl';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
+  document.querySelectorAll('#langs .tab').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  $('opIn').placeholder=t('addName');
+  renderOps();render();
+}
+
+/* Google Sheet */
+let sync=null,flushing=false;
 async function flush(){
-  if(!G.pending.length){return}
-  if(!G.url){syncMsg=`${G.pending.length} visit(s) waiting — add the Google Sheet link in Settings.`;syncErr=true;render();return}
+  if(demo||flushing||!G.pending.length)return;
+  if(!G.url){sync={k:'waiting',n:G.pending.length,err:true};render();return}
+  flushing=true;
   while(G.pending.length){
-    try{await fetch(G.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(G.pending[0])});
-      G.pending.shift();save();syncMsg='Saved to Google Sheet ✓';syncErr=false;}
-    catch(e){syncMsg=`Could not reach the sheet — ${G.pending.length} visit(s) will be sent later.`;syncErr=true;break}
+    const {id,...row}=G.pending[0];
+    try{await fetch(G.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});
+      G.pending.shift();const h=G.history.find(x=>x.id===id);if(h)h.sent=true;save();sync={k:'saved'};}
+    catch(e){sync={k:'failed',n:G.pending.length,err:true};break}
   }
-  render();
+  flushing=false;render();
 }
 function record(){
   if(!S.created||!S.nums.length&&!S.group&&!S.contact)return;
   const d=new Date(S.created),end=Date.now();
-  G.pending.push({
-    date:d.toLocaleDateString('en-GB'),
-    group:S.group,contact:S.contact,
-    visitors:S.nums.length,
+  const ops=(S.ops||[]).map(opById).filter(Boolean);
+  const row={id:end,date:d.toLocaleDateString('en-GB'),group:S.group,contact:S.contact,visitors:S.nums.length,
+    operators:ops.map(o=>opName(o)).join(', '),operatorsHe:ops.map(o=>opName(o,'he')).join(', '),
+    conversation:!!S.talk,lang:G.lang,numbers:S.nums.map(x=>x.n).join(', '),
     firstNumber:S.nums[0]?S.nums[0].n:'',lastNumber:S.nums.length?S.nums[S.nums.length-1].n:'',
-    start:S.start?fmtTime(new Date(S.start)):'',end:fmtTime(new Date(end)),
-    duration:S.start?dur(end-S.start):''
-  });
+    start:S.start?fmtTime(new Date(S.start),'en'):'',end:fmtTime(new Date(end),'en'),duration:S.start?dur((S.paused||end)-S.start-(S.pausedMs||0)):''};
+  G.pending.push(row);
+  G.history.unshift(Object.assign({sent:false},row));
+  if(G.history.length>300)G.history.length=300;
   save();flush();
 }
 
-const fmtDate=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const fmtTime=d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const fmtDate=d=>d.toLocaleDateString(LOC[G.lang]||'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fmtTime=(d,l)=>d.toLocaleTimeString(LOC[l||G.lang]||'en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
 const dur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
   const p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):p(m))+':'+p(x)};
 
+let toastT;
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)};
+
 function show(p){S.page=p;save();
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id===p));
-  $('resume').hidden=!(p==='home'&&S.created);render();}
+  window.scrollTo(0,0);render();}
 
-/* ticket machine: numbers start at 211 */
-let fresh=-1, busy=false;
-$('paper').onclick=()=>{if(busy)return;busy=true;
-  const p=$('paper');p.classList.add('out');
-  setTimeout(()=>{p.classList.remove('out');
-    S.nums.push({n:String(G.next),called:null});G.next++;fresh=S.nums.length-1;
-    save();render();fresh=-1;busy=false;},330);};
+/* ticket machine */
+let fresh=-1,busy=false;
+$('paper').onclick=()=>{if(busy)return;busy=true;const p=$('paper');p.classList.add('out');
+  setTimeout(()=>{S.nums.push({n:String(G.next),called:null});G.next++;fresh=S.nums.length-1;
+    save();render();fresh=-1;p.classList.remove('out');busy=false},220)};
 
 /* chips */
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;
-  if(e.target.classList.contains('x')||editing){if(editing){S.nums.splice(i,1);save();render()}return}
-  if(!S.start)return;                       // calling only after the visit starts
+  if(editing){S.nums.splice(i,1);if(!S.nums.length)editing=false;save();render();return}
+  if(!S.start)return;
   const it=S.nums[i];
-  if(it.called){it.called=null}else{it.called=Date.now();S.lastCall=it.called}
-  save();render();});
+  if(it.called)it.called=null;else{it.called=Date.now();S.lastCall=it.called}
+  save();render()});
 $('editBtn').onclick=()=>{editing=!editing;render()};
-
 $('startBtn').onclick=()=>{if(!S.nums.length)return;S.start=Date.now();S.lastCall=S.start;save();render()};
 
 /* lamps */
-$('lamps').innerHTML=[1,2,3].map((n,i)=>`<button class="lamp" data-i="${i}" aria-pressed="false"><span class="n">${n}</span><span class="c"></span><span class="s">off</span></button>`).join('');
+$('lamps').innerHTML=[1,2,3].map((n,i)=>`<button class="lamp" data-i="${i}" aria-pressed="false" aria-label="${n}"><i>${n}</i></button>`).join('');
 $('lamps').addEventListener('click',e=>{const b=e.target.closest('.lamp');if(!b)return;const i=+b.dataset.i;S.lamps[i]=!S.lamps[i];save();render()});
 
 /* inputs */
@@ -304,61 +494,145 @@ $('group').oninput=e=>{S.group=e.target.value;save()};
 $('contact').oninput=e=>{S.contact=e.target.value;save()};
 
 /* navigation */
-$('newVisit').onclick=()=>{if(S.created){show('visit');return}
-  const lamps=S.lamps;S=blank();S.lamps=lamps;S.created=Date.now();editing=false;show('visit');$('group').focus()};
-$('resume').onclick=()=>show('visit');
-$('endVisit').onclick=()=>$('dlg').classList.add('on');
+$('langs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;G.lang=b.dataset.l;save();applyLang()});
+$('newVisit').onclick=()=>{if(S.created){show('visit');return}openOps('new')};
+
+/* operator window: opens after New visit, and from Change on the visit page */
+const opById=id=>G.ops.find(o=>o.id===id);
+const opName=(o,l)=>o[l||G.lang]||o.en||o.he||'';
+let opSel=[],opTalk=false,opMode='new';
+function openOps(mode){opMode=mode;
+  opSel=(mode==='new'?(G.lastOps||[]):(S.ops||[])).filter(opById);
+  opTalk=mode==='new'?false:!!S.talk;
+  $('opIn').value='';$('opErr').hidden=true;renderOps();$('opDlg').classList.add('on')}
+function renderOps(){
+  $('opts').innerHTML=G.ops.map(o=>`<button class="opt${opSel.includes(o.id)?' on':''}" data-id="${esc(o.id)}" aria-pressed="${opSel.includes(o.id)}">${esc(opName(o))}</button>`).join('');
+  $('talkCk').setAttribute('aria-pressed',opTalk);
+  $('oYes').textContent=opMode==='new'?t('cont2'):t('save')}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.dataset.id;
+  opSel=opSel.includes(id)?opSel.filter(x=>x!==id):[...opSel,id];$('opErr').hidden=true;renderOps()});
+function addOp(){const n=$('opIn').value.trim();if(!n)return;
+  const low=n.toLowerCase();let o=G.ops.find(x=>[x.en,x.ar,x.he].some(v=>String(v).toLowerCase()===low));
+  if(!o){o={id:'c'+Date.now(),en:n,ar:n,he:n,custom:true};G.ops.push(o);save()}
+  if(!opSel.includes(o.id))opSel.push(o.id);$('opIn').value='';$('opErr').hidden=true;renderOps()}
+$('opAdd').onclick=addOp;
+$('opIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addOp()}});
+$('talkCk').onclick=()=>{opTalk=!opTalk;renderOps()};
+$('oNo').onclick=()=>$('opDlg').classList.remove('on');
+$('oYes').onclick=()=>{if(!opSel.length){$('opErr').hidden=false;return}
+  $('opDlg').classList.remove('on');
+  if(opMode==='new'){const lamps=S.lamps;S=blank();S.lamps=lamps;S.created=Date.now();S.ops=[...opSel];S.talk=opTalk;
+    G.lastOps=[...opSel];editing=false;show('visit');$('group').focus()}
+  else{S.ops=[...opSel];S.talk=opTalk;save();render()}};
+$('opChange').onclick=()=>openOps('edit');
+$('talkCk2').onclick=()=>{S.talk=!S.talk;save();render()};
+$('back').onclick=()=>{editing=false;show('home')};
+$('endVisit2').onclick=()=>$('dlg').classList.add('on');
 $('dNo').onclick=()=>$('dlg').classList.remove('on');
-const openSet=()=>{$('startIn').value=G.next;$('urlIn').value=G.url;$('setDlg').classList.add('on')};
-$('setBtn').onclick=openSet;$('setBtn2').onclick=openSet;
+$('setBtn').onclick=()=>{$('startIn').value=G.next;$('urlIn').value=G.url;$('setDlg').classList.add('on')};
 $('sNo').onclick=()=>$('setDlg').classList.remove('on');
 $('sYes').onclick=()=>{const n=parseInt($('startIn').value,10);if(n>=0)G.next=n;
   G.url=$('urlIn').value.trim();save();$('setDlg').classList.remove('on');render();flush()};
-$('dYes').onclick=()=>{$('dlg').classList.remove('on');record();const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home')};
+$('dYes').onclick=()=>{$('dlg').classList.remove('on');const had=S.created;record();
+  const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home');if(had&&G.url)toast(t('saved'))};
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('on')}));
+
+/* cancel the active visit: nothing saved, its numbers go back */
+$('stopBtn').onclick=()=>{if(!S.start)return;
+  if(S.paused){const d=Date.now()-S.paused;S.pausedMs=(S.pausedMs||0)+d;S.lastCall+=d;S.paused=null}
+  else S.paused=Date.now();
+  save();render()};
+$('cNo').onclick=()=>$('cdlg').classList.remove('on');
+$('cYes').onclick=()=>{$('cdlg').classList.remove('on');
+  if(S.nums.length&&G.next===+S.nums[S.nums.length-1].n+1)G.next=+S.nums[0].n;
+  const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home');toast(t('canceled'))};
+
+/* past visits: tap Delete twice */
+let sureId=null;
+$('pastList').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const id=+b.dataset.id;
+  if(sureId!==id){sureId=id;render();return}
+  sureId=null;G.history=G.history.filter(x=>x.id!==id);G.pending=G.pending.filter(x=>x.id!==id);save();render()});
+
+/* demo: sample data in memory only, real data untouched */
+function startDemo(){
+  demo=true;const now=Date.now(),m=60e3;
+  S={page:'visit',group:'Ort school, 10th grade',contact:'Dana Levi',
+    nums:[211,212,213,214,215,216].map((n,i)=>({n:String(n),called:i===0?now-11*m:i===1?now-6*m:null})),
+    start:now-12*m,lastCall:now-6*m,lamps:[true,false,false],created:now-15*m,ops:['areen','nabaa'],talk:true};
+  const day=n=>new Date(now-n*864e5).toLocaleDateString('en-GB');
+  G=Object.assign({},G,{next:217,url:'',pending:[],history:[
+    {id:1,date:day(0),group:'Youth movement, Haifa',contact:'Omar Haddad',operators:'Areen, Nabaa',conversation:true,visitors:14,firstNumber:'197',lastNumber:'210',start:'08:40',end:'09:35',duration:'55:12',sent:false},
+    {id:2,date:day(1),group:'Teachers seminar',contact:'Noa Ben David',operators:'Nabaa',conversation:false,visitors:9,firstNumber:'188',lastNumber:'196',start:'13:10',end:'14:02',duration:'52:30',sent:true},
+    {id:3,date:day(1),group:'Ort school, 9th grade',contact:'Rami Saleh',visitors:22,firstNumber:'166',lastNumber:'187',start:'10:00',end:'11:15',duration:'1:15:04',sent:true},
+    {id:4,date:day(3),group:'Faculty of Education',contact:'Yael Cohen',visitors:7,firstNumber:'159',lastNumber:'165',start:'16:30',end:'17:05',duration:'35:40',sent:true}]});
+  sync=null;editing=false;sureId=null;
+  document.body.classList.add('demo-on');$('demoBar').hidden=false;
+  $('setDlg').classList.remove('on');show('visit');
+}
+function exitDemo(){demo=false;load();sync=null;editing=false;sureId=null;
+  document.body.classList.remove('demo-on');$('demoBar').hidden=true;
+  show(S.page==='visit'&&S.created?'visit':'home');flush()}
+$('demoBtn').onclick=startDemo;
+$('demoExit').onclick=exitDemo;
 
 function render(){
   const now=new Date();
-  $('homeDate').innerHTML=`+ <span>${fmtDate(now)}</span>`;
+  /* home */
+  $('homeDate').textContent=fmtDate(now);
+  $('goT').textContent=S.created?t('cont'):t('newVisit');
+  $('goM').textContent=S.created?(S.group||fmtTime(new Date(S.created))):'';
+  $('setM').textContent=G.url?t('linked'):t('nolink');
+  $('sync').textContent=sync?(sync.n!=null?t(sync.k)(sync.n):t(sync.k)):'';
+  $('sync').classList.toggle('err',!!(sync&&sync.err));
+  $('pastN').textContent=G.history.length||'';
+  $('pastList').innerHTML=G.history.length?G.history.map(h=>
+    `<div class="pv"><div class="l1"><span>${esc(h.group)||'—'}</span><span>${esc(h.date)}</span></div>`+
+    `<div class="l2">${[esc(h.contact),esc(h.operators),h.conversation?t('talk'):'',t('count')(+h.visitors||0),h.start?esc(h.start)+'–'+esc(h.end):esc(h.end),esc(h.duration)].filter(Boolean).join(' · ')}</div>`+
+    `<div class="l3"><span class="${h.sent?'':'wait'}">${h.sent?t('sent'):t('notSent')}</span>`+
+    `<button class="del${sureId===h.id?' sure':''}" data-id="${h.id}">${sureId===h.id?t('sure'):t('del')}</button></div></div>`).join('')
+    :`<div class="pv note">${t('noPast')}</div>`;
+
+  /* visit */
   $('visitDate').textContent=S.created?fmtDate(new Date(S.created)):'';
   if(document.activeElement!==$('group'))$('group').value=S.group;
   if(document.activeElement!==$('contact'))$('contact').value=S.contact;
+  $('opNames').textContent=(S.ops||[]).map(opById).filter(Boolean).map(o=>opName(o)).join(', ')||'—';
+  $('talkCk2').setAttribute('aria-pressed',!!S.talk);
 
-  // 5-minute rule: first uncalled number turns red
   const firstOpen=S.nums.findIndex(x=>!x.called);
-  const late=S.start&&firstOpen>-1&&Date.now()-S.lastCall>=LIMIT;
+  const ref=S.paused||Date.now();
+  const late=!!S.start&&firstOpen>-1&&ref-S.lastCall>=LIMIT;
 
   $('chips').classList.toggle('editing',editing);
   $('chips').innerHTML=S.nums.length?S.nums.map((x,i)=>
-    `<button class="chip${x.called?' called':''}${late&&i===firstOpen?' late':''}${i===fresh?' new':''}" data-i="${i}" aria-pressed="${!!x.called}"><span class="ct">Queue</span><span class="cn">${x.n}</span><span class="x" aria-label="Remove">×</span></button>`).join('')
-    :'<span class="empty">Press the paper on the machine to take a number.</span>';
+    `<button class="chip${x.called?' on':''}${late&&i===firstOpen?' late':''}${i===fresh?' new':''}" data-i="${i}" aria-pressed="${!!x.called}">${x.n}<span class="del" aria-hidden="true">×</span></button>`).join('')
+    :`<span class="note">${t('empty')}</span>`;
   $('nextNum').textContent=G.next;$('paperNum').textContent=G.next;
-  $('sync').textContent=syncMsg;$('sync').classList.toggle('err',syncErr);
-  $('editBtn').textContent=editing?'Done':'Edit numbers';
+  $('count').textContent=S.nums.length?t('count')(S.nums.length):'';
+  $('editBtn').textContent=editing?t('done'):t('edit');
   $('editBtn').hidden=!S.nums.length;
-  $('count').hidden=!S.nums.length;
-  $('count').innerHTML=`${S.nums.length} visitors <span lang="ar">${S.nums.length} زوار</span>`;
 
   $('startBtn').hidden=!!S.start;
   $('startBtn').disabled=!S.nums.length;
-  $('timer').classList.toggle('on',!!S.start);
-  if(S.start){
-    $('clock').textContent=dur(Date.now()-S.start);
-    $('startedAt').textContent='Visit started '+fmtTime(new Date(S.start));
-  }
-  const al=$('alert');
-  if(late){al.classList.add('on');al.innerHTML=`Call queue number ${S.nums[firstOpen].n}<span lang="ar" dir="rtl">نادِ على الرقم ${S.nums[firstOpen].n}</span>`}
-  else al.classList.remove('on');
+  $('clock').hidden=!S.start;
+  if(S.start)$('clock').textContent=dur(ref-S.start-(S.pausedMs||0));
+  $('clock').classList.toggle('paused',!!S.paused);
+  $('stopBtn').hidden=!S.start;
+  $('stopBtn').textContent=S.paused?t('resume'):t('stop');
+  $('startedAt').textContent=S.start?t('started')(fmtTime(new Date(S.start))):(S.nums.length?t('pressStart'):'');
+  const al=$('alert');al.hidden=!late;
+  if(late)al.textContent=t('call')(S.nums[firstOpen].n);
   const called=S.nums.filter(x=>x.called).length;
-  $('next').textContent=S.start?(firstOpen>-1&&!late?`Called ${called} of ${S.nums.length} · next call due in ${dur(LIMIT-(Date.now()-S.lastCall))}`:`Called ${called} of ${S.nums.length}`):(S.nums.length?'Press Start visit to begin the timer.':'');
+  $('calledTxt').textContent=S.start?t('called')(called,S.nums.length):'';
+  $('due').textContent=S.start&&firstOpen>-1&&!late?t('due')(dur(LIMIT-(ref-S.lastCall))):'';
 
-  document.querySelectorAll('.lamp').forEach((b,i)=>{b.setAttribute('aria-pressed',S.lamps[i]);b.querySelector('.s').textContent=S.lamps[i]?'on':'off'});
+  document.querySelectorAll('.lamp').forEach((b,i)=>{b.setAttribute('aria-pressed',!!S.lamps[i])});
 }
 
 setInterval(()=>{if(S.page==='visit'&&S.start)render()},1000);
 setInterval(()=>{if(S.page==='home')render()},60000);
+applyLang();
 show(S.page==='visit'&&S.created?'visit':'home');
 flush();
 }
 </script>
-</body>
-</html>
