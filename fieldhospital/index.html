@@ -327,6 +327,7 @@ body.demo-on #visit .top{top:42px}
     <div class="fld"><label for="urlIn" data-t="sheet"></label><input type="text" id="urlIn" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec"></div>
   </div>
   <div class="note" data-t="hint"></div>
+  <div class="demorow"><a class="lnk" id="testLnk" target="_blank" rel="noopener" data-t="testLink" hidden></a></div>
   <div class="demorow"><button class="lnk" id="demoBtn" data-t="demo"></button></div>
   <div class="acts"><button class="btn" id="sNo" data-t="cancel"></button><button class="btn main" id="sYes" data-t="save"></button></div>
 </div></div>
@@ -387,7 +388,7 @@ en:{app:'Field Hospital',newVisit:'New visit',cont:'Continue visit',settings:'Se
  linked:'Sheet connected',nolink:'No sheet yet',
  past:'Past visits',noPast:'No past visits yet.',sent:'Sent to sheet',notSent:'Not sent yet',del:'Delete',sure:'Tap again to delete',
  stop:'Stop visit',resume:'Resume visit',cancelVisit:'Cancel visit',cancelQ:'Cancel this visit? Nothing will be saved, and its queue numbers go back.',keep:'Keep visit',canceled:'Visit cancelled',
- demo:'Show demo',demoOn:'Demo: sample data, nothing is saved',demoExit:'Exit demo',
+ testLink:'Test the sheet link (adds a test row)',demo:'Show demo',demoOn:'Demo: sample data, nothing is saved',demoExit:'Exit demo',
  opTitle:'Operator',opHint:'Choose one or more.',addName:'Add a name',add:'Add',talk:'Experience processing conversation',opsLabel:'Operators',change:'Change',needOp:'Choose at least one operator.',cont2:'Continue'},
 he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך ביקור',settings:'הגדרות',visit:'ביקור חדש',endVisit:'סיום ביקור',back:'חזרה',
  group:'שם הקבוצה',contact:'איש קשר',queue:'תור',next:'הבא',take:'לקחת את מספר התור הבא',takeHead:'קחו מספר',press:'לחיצה',
@@ -400,7 +401,7 @@ he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך �
  linked:'הגיליון מחובר',nolink:'עדיין אין גיליון',
  past:'ביקורים קודמים',noPast:'עדיין אין ביקורים קודמים.',sent:'נשלח לגיליון',notSent:'עדיין לא נשלח',del:'מחיקה',sure:'לחיצה נוספת מוחקת',
  stop:'עצירת ביקור',resume:'המשך ביקור',cancelVisit:'ביטול ביקור',cancelQ:'לבטל את הביקור? שום דבר לא יישמר, ומספרי התור שלו יחזרו.',keep:'להשאיר את הביקור',canceled:'הביקור בוטל',
- demo:'תצוגת דוגמה',demoOn:'תצוגת דוגמה: נתונים לדוגמה, שום דבר לא נשמר',demoExit:'יציאה מהדוגמה',
+ testLink:'בדיקת הקישור לגיליון (מוסיף שורת בדיקה)',demo:'תצוגת דוגמה',demoOn:'תצוגת דוגמה: נתונים לדוגמה, שום דבר לא נשמר',demoExit:'יציאה מהדוגמה',
  opTitle:'מפעילה',opHint:'אפשר לבחור אחת או יותר.',addName:'הוספת שם',add:'הוספה',talk:'שיחת עיבוד חוויה',opsLabel:'מפעילות',change:'שינוי',needOp:'צריך לבחור לפחות מפעילה אחת.',cont2:'המשך'},
 ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',cont:'متابعة الزيارة',settings:'الإعدادات',visit:'زيارة جديدة',endVisit:'إنهاء الزيارة',back:'رجوع',
  group:'اسم المجموعة',contact:'شخص الاتصال',queue:'الدور',next:'التالي',take:'خذ رقم الدور التالي',takeHead:'خذ رقمًا',press:'اضغط',
@@ -413,7 +414,7 @@ ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',con
  linked:'الجدول متصل',nolink:'لا يوجد جدول بعد',
  past:'الزيارات السابقة',noPast:'لا توجد زيارات سابقة بعد.',sent:'أُرسلت إلى الجدول',notSent:'لم تُرسل بعد',del:'حذف',sure:'اضغط مرة أخرى للحذف',
  stop:'إيقاف الزيارة',resume:'استئناف الزيارة',cancelVisit:'إلغاء الزيارة',cancelQ:'إلغاء هذه الزيارة؟ لن يُحفظ شيء، وتعود أرقام الدور.',keep:'الإبقاء على الزيارة',canceled:'تم إلغاء الزيارة',
- demo:'عرض تجريبي',demoOn:'عرض تجريبي: بيانات نموذجية، لا يُحفظ شيء',demoExit:'الخروج من العرض التجريبي',
+ testLink:'فحص رابط الجدول (يضيف سطر فحص)',demo:'عرض تجريبي',demoOn:'عرض تجريبي: بيانات نموذجية، لا يُحفظ شيء',demoExit:'الخروج من العرض التجريبي',
  opTitle:'المشغّلة',opHint:'يمكن اختيار واحدة أو أكثر.',addName:'إضافة اسم',add:'إضافة',talk:'محادثة معالجة التجربة',opsLabel:'المشغّلات',change:'تغيير',needOp:'اختر مشغّلة واحدة على الأقل.',cont2:'متابعة'}};
 const LOC={en:'en-GB',he:'he-IL',ar:'ar-u-nu-latn'};
 const t=k=>(T[G.lang]||T.en)[k];
@@ -529,7 +530,9 @@ $('talkCk2').onclick=()=>{S.talk=!S.talk;save();render()};
 $('back').onclick=()=>{editing=false;show('home')};
 $('endVisit2').onclick=()=>$('dlg').classList.add('on');
 $('dNo').onclick=()=>$('dlg').classList.remove('on');
-$('setBtn').onclick=()=>{$('startIn').value=G.next;$('urlIn').value=G.url;$('setDlg').classList.add('on')};
+const testHref=()=>{const u=$('urlIn').value.trim();$('testLnk').hidden=!/^https:\/\/script\.google(usercontent)?\.com\//.test(u);$('testLnk').href=u+(u.includes('?')?'&':'?')+'test=1'};
+$('urlIn').addEventListener('input',testHref);
+$('setBtn').onclick=()=>{$('startIn').value=G.next;$('urlIn').value=G.url;testHref();$('setDlg').classList.add('on')};
 $('sNo').onclick=()=>$('setDlg').classList.remove('on');
 $('sYes').onclick=()=>{const n=parseInt($('startIn').value,10);if(n>=0)G.next=n;
   G.url=$('urlIn').value.trim();save();$('setDlg').classList.remove('on');render();flush()};
