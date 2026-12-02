@@ -364,11 +364,13 @@ const KEY='fh-visit-v1',GKEY='fh-global-v1';
 const blank=()=>({page:'home',group:'',contact:'',nums:[],start:null,lastCall:null,lamps:[false,false,false],created:null,paused:null,pausedMs:0,ops:[],talk:false});
 /* operators: name in each language; names added on the iPad keep what was typed */
 const DEF_OPS=[{id:'areen',en:'Areen',ar:'عرين',he:'ערין'},{id:'nabaa',en:'Nabaa',ar:'نبأ',he:'נבאא'}];
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyTPjPdu1t8vuNdmLlmAZeZ1xRKAx1zlfwylLK8v3uni4EcPC5eFXb4tRhY-UpMK4-0/exec';
 let S,G,editing=false,demo=false;
 function load(){
   S=blank();G={next:211,url:'',pending:[],history:[],lang:'en',ops:DEF_OPS.map(o=>({...o})),lastOps:[]};
   try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(blank(),v)}catch(e){}
   try{const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)G=Object.assign(G,g)}catch(e){}
+  if(!G.url)G.url=SHEET_URL; // every device is connected to the FHX sheet from the start
 }
 load();
 const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}};
