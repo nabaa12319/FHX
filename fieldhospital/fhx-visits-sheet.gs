@@ -56,7 +56,8 @@ const TALK_HEAD = [
   'שאלות (מקור)',             // P
   'מושגים (מקור)',            // Q
   'הערות (מקור)',             // R
-  'שפת הרישום'                // S
+  'שפת הרישום',               // S
+  'מגדר אחר'                  // T  (third gender, half blue / half pink)
 ];
 const LANG_HE = { en: 'אנגלית', he: 'עברית', ar: 'ערבית' };
 
@@ -204,7 +205,8 @@ function writeTalk_(ss, d) {
     d.feelings || '', d.timeline || '',
     toHebrew(d.questions), toHebrew(d.terms), toHebrew(d.notes),
     d.group || '', d.questions || '', d.terms || '', d.notes || '',
-    LANG_HE[d.lang] || d.lang || ''
+    LANG_HE[d.lang] || d.lang || '',
+    Number(d.others) || 0
   ];
   const r = nextRow_(t);
   t.getRange(r, 1, 1, row.length).setValues([row]);
