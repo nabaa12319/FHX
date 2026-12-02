@@ -225,6 +225,57 @@ body.demo-on #visit .top{top:42px}
 .oprow .lnk.small{margin-top:0}
 .oprow .ck{font-size:15px}.oprow .ck i{width:26px;height:26px}
 
+/* experience processing conversation page (same top bar, panel, chips and buttons as the visit page) */
+#talk{max-width:1280px;padding-top:0;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+#talk .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;margin:0 -22px;padding:10px 22px;min-height:64px;display:grid;grid-template-columns:1fr auto 1fr}
+#talk .top .bk{justify-self:start}
+#talk .bk{color:#fff}#talk .bk svg{fill:#fff}
+body.demo-on #talk .top{top:42px}
+.tsub{background:color-mix(in srgb,var(--blue) 9%,#fff);margin:0 -22px;padding:10px 22px;min-height:52px;display:flex;align-items:center;flex-wrap:wrap;column-gap:28px;row-gap:4px;font-size:17px}
+.tsub .tt{color:var(--blue);font-size:18px;font-weight:400}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 10px;margin-top:16px}
+.pp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.pp svg{width:74px;height:86px}
+.pp span{font-size:14px;color:#8b8b8b;font-variant-numeric:tabular-nums}
+.pp.f span{color:#e0679f}.pp.m span{color:var(--blue)}
+.pmore{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.feel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.fe{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 12px;border-radius:10px;border:.5px solid var(--card);background:#fff;color:var(--blue);transition:background .2s}
+.fe svg{width:76px;height:86px}
+.fe span{font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.2}
+[lang=he] .fe span,[lang=ar] .fe span{letter-spacing:0}
+.fe.hit{animation:hit .45s ease}
+@keyframes hit{from{background:color-mix(in srgb,var(--blue) 18%,#fff)}}
+.fc{position:absolute;top:6px;inset-inline-end:6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;line-height:24px;text-align:center;font-variant-numeric:tabular-nums}
+.fi{color:var(--blue)}
+.log{margin-top:18px;border-top:1px solid var(--line)}
+.lg{display:grid;grid-template-columns:60px 40px minmax(0,150px) 44px minmax(0,1fr) 32px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f0f0f0}
+.lg .tm{font-variant-numeric:tabular-nums;color:var(--blue);font-size:17px}
+.lg svg{width:40px;height:45px}
+.lg .nm{font-size:17px}
+.lg .gd svg{width:40px;height:46px}
+.lg input[type=text]{padding:6px 10px;font-size:16px}
+.lg .rm{font-size:20px;color:#8b8b8b;height:40px}
+.lg .nt{font-size:16px}
+.log .note{padding:12px 0}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font:inherit;font-size:17px;color:var(--ink);background:#fff;outline:none;resize:vertical;transition:border-color .2s}
+textarea:focus{border-color:var(--card)}
+.tfoot{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn.pinkb{background:var(--pink);border-color:var(--pink);color:#111}
+.sumgrid{display:flex;flex-wrap:wrap;gap:10px}
+.sf{display:flex;align-items:center;gap:8px;border:.5px solid var(--card);border-radius:8px;padding:4px 14px 4px 6px;color:var(--blue)}
+.sf svg{width:44px;height:50px}
+.sf b{font-weight:400;font-size:17px}
+.sf span{font-size:15px;color:var(--ink)}
+.stext{margin-top:24px;display:grid;gap:16px}
+.stext h3{margin:0 0 4px;font-size:17px;font-weight:400;color:var(--blue)}
+.stext p{margin:0;white-space:pre-wrap;font-size:17px}
+#talk .clockrow{margin:18px 0 6px}
+@media(max-width:900px){.feel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.feel{grid-template-columns:repeat(3,minmax(0,1fr))}.boxes{grid-template-columns:minmax(0,1fr)}
+  .lg{grid-template-columns:54px 36px minmax(0,1fr) 40px 28px}.lg .nt{grid-column:1/-1}}
+
 @media(max-width:560px){.fields,.queue{grid-template-columns:minmax(0,1fr)}.machine{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -320,6 +371,56 @@ body.demo-on #visit .top{top:42px}
   </div>
 </section>
 
+<!-- EXPERIENCE PROCESSING CONVERSATION -->
+<section class="page" id="talk">
+  <div class="top">
+    <button class="bk" id="tback"><svg viewBox="0 0 14 16" aria-hidden="true"><polygon points="14,0 14,16 0,8"/></svg><span data-t="back"></span></button>
+    <span class="sp sub" id="talkDate"></span>
+  </div>
+  <div class="tsub"><span class="tt" data-t="talk"></span><span id="talkGroup"></span><span id="talkCount"></span></div>
+
+  <div class="body">
+    <div id="stPeople">
+      <div class="sec"><h2 data-t="people"></h2><div class="r"><span id="gbCount"></span></div></div>
+      <div class="note" data-t="peopleHint"></div>
+      <div class="people" id="people"></div>
+      <div class="pmore"><button class="btn" id="pMinus" aria-label="−">−</button><button class="btn" id="pPlus" aria-label="+">+</button></div>
+      <div class="tfoot"><button class="btn main" id="startTalk" data-t="startTalk"></button></div>
+    </div>
+
+    <div id="stLive" hidden>
+      <div class="clockrow"><span class="clock" id="tclock">00:00</span><span class="note" data-t="feelHint"></span></div>
+      <div class="sec"><h2 data-t="feelings"></h2><div class="r"><span id="gbCount2"></span></div></div>
+      <div class="feel" id="feel"></div>
+      <div class="log" id="flog"></div>
+      <div class="boxes">
+        <div class="fld"><label for="tq" data-t="questions"></label><textarea id="tq"></textarea></div>
+        <div class="fld"><label for="tterms" data-t="terms"></label><textarea id="tterms"></textarea></div>
+      </div>
+      <div class="fld gap"><label for="tnotes" data-t="notes"></label><textarea id="tnotes"></textarea></div>
+      <div class="tfoot"><button class="btn pinkb" id="endTalk" data-t="endTalk"></button></div>
+    </div>
+
+    <div id="stSum" hidden>
+      <div class="sec"><h2 data-t="sum"></h2><div class="r"><span id="sumDur"></span></div></div>
+      <div class="sumgrid" id="sumFeel"></div>
+      <div class="log" id="sumLog"></div>
+      <div class="stext" id="sumText"></div>
+      <div class="tfoot"><button class="btn main" id="talkDone" data-t="backHome"></button></div>
+    </div>
+  </div>
+</section>
+
+<div class="dlg" id="tdlg"><div class="card" role="dialog" aria-modal="true">
+  <p data-t="tdlgQ"></p>
+  <div class="acts"><button class="btn" id="tNo" data-t="later"></button><button class="btn main" id="tYes" data-t="goTalk"></button></div>
+</div></div>
+
+<div class="dlg" id="edlg"><div class="card" role="dialog" aria-modal="true">
+  <p data-t="endTalkQ"></p>
+  <div class="acts"><button class="btn" id="eNo" data-t="cancel"></button><button class="btn main" id="eYes" data-t="endTalk"></button></div>
+</div></div>
+
 <div class="dlg" id="setDlg"><div class="card" role="dialog" aria-modal="true">
   <h3 data-t="settings"></h3>
   <div class="flds">
@@ -360,20 +461,22 @@ body.demo-on #visit .top{top:42px}
 {
 const $=id=>document.getElementById(id);
 const LIMIT=5*60*1000;
-const KEY='fh-visit-v1',GKEY='fh-global-v1';
+const KEY='fh-visit-v1',GKEY='fh-global-v1',CKEY='fh-talk-v1';
 const blank=()=>({page:'home',group:'',contact:'',nums:[],start:null,lastCall:null,lamps:[false,false,false],created:null,paused:null,pausedMs:0,ops:[],talk:false});
 /* operators: name in each language; names added on the iPad keep what was typed */
 const DEF_OPS=[{id:'areen',en:'Areen',ar:'عرين',he:'ערין'},{id:'nabaa',en:'Nabaa',ar:'نبأ',he:'נבאא'}];
 const SHEET_URL='https://script.google.com/macros/s/AKfycbyTPjPdu1t8vuNdmLlmAZeZ1xRKAx1zlfwylLK8v3uni4EcPC5eFXb4tRhY-UpMK4-0/exec';
-let S,G,editing=false,demo=false;
+let S,G,C=null,editing=false,demo=false;
 function load(){
   S=blank();G={next:211,url:'',pending:[],history:[],lang:'en',ops:DEF_OPS.map(o=>({...o})),lastOps:[]};
   try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(blank(),v)}catch(e){}
   try{const g=JSON.parse(localStorage.getItem(GKEY)||'null');if(g)G=Object.assign(G,g)}catch(e){}
   if(!G.url)G.url=SHEET_URL; // every device is connected to the FHX sheet from the start
+  C=null;try{C=JSON.parse(localStorage.getItem(CKEY)||'null')}catch(e){}
 }
 load();
-const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}};
+const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(GKEY,JSON.stringify(G));
+  if(C)localStorage.setItem(CKEY,JSON.stringify(C));else localStorage.removeItem(CKEY)}catch(e){}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* words */
@@ -391,7 +494,13 @@ en:{app:'Field Hospital',newVisit:'New visit',cont:'Continue visit',settings:'Se
  past:'Past visits',noPast:'No past visits yet.',sent:'Sent to sheet',notSent:'Not sent yet',del:'Delete',sure:'Tap again to delete',
  stop:'Stop visit',resume:'Resume visit',cancelVisit:'Cancel visit',cancelQ:'Cancel this visit? Nothing will be saved, and its queue numbers go back.',keep:'Keep visit',canceled:'Visit cancelled',
  testLink:'Test the sheet link (adds a test row)',demo:'Show demo',demoOn:'Demo: sample data, nothing is saved',demoExit:'Exit demo',
- opTitle:'Operator',opHint:'Choose one or more.',addName:'Add a name',add:'Add',talk:'Experience processing conversation',opsLabel:'Operators',change:'Change',needOp:'Choose at least one operator.',cont2:'Continue'},
+ opTitle:'Operator',opHint:'Choose one or more.',addName:'Add a name',add:'Add',talk:'Experience processing conversation',opsLabel:'Operators',change:'Change',needOp:'Choose at least one operator.',cont2:'Continue',
+ later:'Not now',goTalk:'Go to conversation',tdlgQ:'The visit is saved. Go to the experience processing conversation?',contTalk:'Continue conversation',
+ people:'Participants',peopleHint:'Tap once for a girl, again for a boy, again to clear.',gb:(g,b)=>`${g} girls · ${b} boys`,
+ startTalk:'Start conversation',feelings:'Feelings',feelHint:'Tap a feeling every time it comes up.',noFeel:'No feelings yet.',notePh:'Note',
+ girl:'Girl',boy:'Boy',questions:'Questions from the visitors',terms:'Terms that came up',notes:'Personal notes',
+ endTalk:'End conversation',endTalkQ:'End the conversation and save it to the sheet?',sum:'Feelings in the conversation',backHome:'Back to start',talkSaved:'Conversation saved',lasted:d=>`Lasted ${d}`,
+ fe:{happy:'Happy',nervous:'Nervous',pleased:'Pleased',afraid:'Afraid',calm:'Calm',angry:'Angry',excited:'Excited',depressed:'Depressed',satisfied:'Satisfied',sad:'Sad',disappointed:'Disappointed',relaxed:'Relaxed'}},
 he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך ביקור',settings:'הגדרות',visit:'ביקור חדש',endVisit:'סיום ביקור',back:'חזרה',
  group:'שם הקבוצה',contact:'איש קשר',queue:'תור',next:'הבא',take:'לקחת את מספר התור הבא',takeHead:'קחו מספר',press:'לחיצה',
  count:n=>n===1?'מבקר אחד':`${n} מבקרים`,edit:'עריכה',done:'סיום',empty:'לוחצים על הפתק כדי לקחת מספר.',
@@ -404,7 +513,13 @@ he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך �
  past:'ביקורים קודמים',noPast:'עדיין אין ביקורים קודמים.',sent:'נשלח לגיליון',notSent:'עדיין לא נשלח',del:'מחיקה',sure:'לחיצה נוספת מוחקת',
  stop:'עצירת ביקור',resume:'המשך ביקור',cancelVisit:'ביטול ביקור',cancelQ:'לבטל את הביקור? שום דבר לא יישמר, ומספרי התור שלו יחזרו.',keep:'להשאיר את הביקור',canceled:'הביקור בוטל',
  testLink:'בדיקת הקישור לגיליון (מוסיף שורת בדיקה)',demo:'תצוגת דוגמה',demoOn:'תצוגת דוגמה: נתונים לדוגמה, שום דבר לא נשמר',demoExit:'יציאה מהדוגמה',
- opTitle:'מפעילה',opHint:'אפשר לבחור אחת או יותר.',addName:'הוספת שם',add:'הוספה',talk:'שיחת עיבוד חוויה',opsLabel:'מפעילות',change:'שינוי',needOp:'צריך לבחור לפחות מפעילה אחת.',cont2:'המשך'},
+ opTitle:'מפעילה',opHint:'אפשר לבחור אחת או יותר.',addName:'הוספת שם',add:'הוספה',talk:'שיחת עיבוד חוויה',opsLabel:'מפעילות',change:'שינוי',needOp:'צריך לבחור לפחות מפעילה אחת.',cont2:'המשך',
+ later:'לא עכשיו',goTalk:'מעבר לשיחה',tdlgQ:'הביקור נשמר. לעבור לשיחת עיבוד חוויה?',contTalk:'המשך שיחה',
+ people:'משתתפים',peopleHint:'לחיצה אחת – בת, לחיצה נוספת – בן, ועוד לחיצה – ניקוי.',gb:(g,b)=>`${g} בנות · ${b} בנים`,
+ startTalk:'התחלת שיחה',feelings:'רגשות',feelHint:'לוחצים על רגש בכל פעם שהוא עולה.',noFeel:'עדיין אין רגשות.',notePh:'הערה',
+ girl:'בת',boy:'בן',questions:'שאלות של המבקרים',terms:'מונחים שעלו בשיחה',notes:'הערות אישיות',
+ endTalk:'סיום שיחה',endTalkQ:'לסיים את השיחה ולשמור אותה בגיליון?',sum:'הרגשות בשיחה',backHome:'חזרה להתחלה',talkSaved:'השיחה נשמרה',lasted:d=>`נמשכה ${d}`,
+ fe:{happy:'שמח/ה',nervous:'לחוץ/ה',pleased:'מרוצה',afraid:'מפחד/ת',calm:'רגוע/ה',angry:'כועס/ת',excited:'נרגש/ת',depressed:'מדוכא/ת',satisfied:'שבע/ת רצון',sad:'עצוב/ה',disappointed:'מאוכזב/ת',relaxed:'נינוח/ה'}},
 ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',cont:'متابعة الزيارة',settings:'الإعدادات',visit:'زيارة جديدة',endVisit:'إنهاء الزيارة',back:'رجوع',
  group:'اسم المجموعة',contact:'شخص الاتصال',queue:'الدور',next:'التالي',take:'خذ رقم الدور التالي',takeHead:'خذ رقمًا',press:'اضغط',
  count:arCount,edit:'تعديل',done:'تم',empty:'اضغط على الورقة لأخذ رقم.',
@@ -417,7 +532,13 @@ ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',con
  past:'الزيارات السابقة',noPast:'لا توجد زيارات سابقة بعد.',sent:'أُرسلت إلى الجدول',notSent:'لم تُرسل بعد',del:'حذف',sure:'اضغط مرة أخرى للحذف',
  stop:'إيقاف الزيارة',resume:'استئناف الزيارة',cancelVisit:'إلغاء الزيارة',cancelQ:'إلغاء هذه الزيارة؟ لن يُحفظ شيء، وتعود أرقام الدور.',keep:'الإبقاء على الزيارة',canceled:'تم إلغاء الزيارة',
  testLink:'فحص رابط الجدول (يضيف سطر فحص)',demo:'عرض تجريبي',demoOn:'عرض تجريبي: بيانات نموذجية، لا يُحفظ شيء',demoExit:'الخروج من العرض التجريبي',
- opTitle:'المشغّلة',opHint:'يمكن اختيار واحدة أو أكثر.',addName:'إضافة اسم',add:'إضافة',talk:'محادثة معالجة التجربة',opsLabel:'المشغّلات',change:'تغيير',needOp:'اختر مشغّلة واحدة على الأقل.',cont2:'متابعة'}};
+ opTitle:'المشغّلة',opHint:'يمكن اختيار واحدة أو أكثر.',addName:'إضافة اسم',add:'إضافة',talk:'محادثة معالجة التجربة',opsLabel:'المشغّلات',change:'تغيير',needOp:'اختر مشغّلة واحدة على الأقل.',cont2:'متابعة',
+ later:'ليس الآن',goTalk:'الانتقال إلى المحادثة',tdlgQ:'تم حفظ الزيارة. الانتقال إلى محادثة معالجة التجربة؟',contTalk:'متابعة المحادثة',
+ people:'المشاركون',peopleHint:'اضغط مرة لفتاة، ومرة أخرى لشاب، ومرة ثالثة للمسح.',gb:(g,b)=>`${g} فتيات · ${b} شبان`,
+ startTalk:'بدء المحادثة',feelings:'المشاعر',feelHint:'اضغط على الشعور كلما ظهر.',noFeel:'لا توجد مشاعر بعد.',notePh:'ملاحظة',
+ girl:'فتاة',boy:'شاب',questions:'أسئلة الزوار',terms:'مصطلحات تم الحديث عنها',notes:'ملاحظات شخصية',
+ endTalk:'إنهاء المحادثة',endTalkQ:'إنهاء المحادثة وحفظها في الجدول؟',sum:'المشاعر في المحادثة',backHome:'العودة إلى البداية',talkSaved:'تم حفظ المحادثة',lasted:d=>`استمرت ${d}`,
+ fe:{happy:'سعيد',nervous:'متوتر',pleased:'مسرور',afraid:'خائف',calm:'هادئ',angry:'غاضب',excited:'متحمس',depressed:'مكتئب',satisfied:'راضٍ',sad:'حزين',disappointed:'خائب الأمل',relaxed:'مرتاح'}}};
 const LOC={en:'en-GB',he:'he-IL',ar:'ar-u-nu-latn'};
 const t=k=>(T[G.lang]||T.en)[k];
 
@@ -498,7 +619,7 @@ $('contact').oninput=e=>{S.contact=e.target.value;save()};
 
 /* navigation */
 $('langs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;G.lang=b.dataset.l;save();applyLang()});
-$('newVisit').onclick=()=>{if(S.created){show('visit');return}openOps('new')};
+$('newVisit').onclick=()=>{if(S.created){show('visit');return}if(C){show('talk');return}openOps('new')};
 
 /* operator window: opens after New visit, and from Change on the visit page */
 const opById=id=>G.ops.find(o=>o.id===id);
@@ -538,8 +659,12 @@ $('setBtn').onclick=()=>{$('startIn').value=G.next;$('urlIn').value=G.url;testHr
 $('sNo').onclick=()=>$('setDlg').classList.remove('on');
 $('sYes').onclick=()=>{const n=parseInt($('startIn').value,10);if(n>=0)G.next=n;
   G.url=$('urlIn').value.trim();save();$('setDlg').classList.remove('on');render();flush()};
-$('dYes').onclick=()=>{$('dlg').classList.remove('on');const had=S.created;record();
-  const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home');if(had&&G.url)toast(t('saved'))};
+let talkInfo=null;
+$('dYes').onclick=()=>{$('dlg').classList.remove('on');const had=S.created;
+  talkInfo=had&&S.talk?{group:S.group,contact:S.contact,created:S.created,visitors:S.nums.length}:null;
+  record();
+  const lamps=S.lamps;S=blank();S.lamps=lamps;editing=false;show('home');
+  if(talkInfo&&!demo)$('tdlg').classList.add('on');else if(had&&G.url)toast(t('saved'))};
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.classList.remove('on')}));
 
 /* cancel the active visit: nothing saved, its numbers go back */
@@ -576,16 +701,122 @@ function startDemo(){
 }
 function exitDemo(){demo=false;load();sync=null;editing=false;sureId=null;
   document.body.classList.remove('demo-on');$('demoBar').hidden=true;
-  show(S.page==='visit'&&S.created?'visit':'home');flush()}
+  show(S.page==='visit'&&S.created?'visit':S.page==='talk'&&C?'talk':'home');flush()}
 $('demoBtn').onclick=startDemo;
 $('demoExit').onclick=exitDemo;
+
+/* ===== experience processing conversation ===== */
+const FE=['happy','nervous','pleased','afraid','calm','angry','excited','depressed','satisfied','sad','disappointed','relaxed'];
+/* feelings faces: hair, headphones, round glasses, dot eyes, L nose; each feeling changes eyes / mouth */
+const FV={
+ happy:{m:'<path d="M43 70h14a7 7 0 0 1-14 0z"/>'},
+ nervous:{m:'<path d="M45 74h10" fill="none"/>',x:'<path d="M58 41c2 3 3 4.6 3 6a3 3 0 0 1-6 0c0-1.4 1-3 3-6z"/>'},
+ pleased:{m:'<path d="M44 73q7 5 12-3" fill="none"/>'},
+ afraid:{m:'<ellipse cx="50" cy="74" rx="7.5" ry="2.8"/>'},
+ calm:{e:'<path d="M37 54q4 4 8 0M55 54q4 4 8 0" fill="none"/>',m:'<path d="M46 73q4 3 8 0" fill="none"/>'},
+ angry:{e:'<circle cx="42" cy="56" r="2.3"/><circle cx="58" cy="56" r="2.3"/><path d="M35 49l8 3M65 49l-8 3" fill="none"/>',m:'<path d="M45 76q5-6 10 0" fill="none"/>'},
+ excited:{m:'<path d="M43 69q1 10 9 10q6-1 5-10z"/>'},
+ depressed:{e:'<circle cx="41" cy="57" r="2.3"/><circle cx="59" cy="57" r="2.3"/><path d="M36 54h10M54 54h10" fill="none"/>',m:'<path d="M45 76q5-6 10 0" fill="none"/>'},
+ satisfied:{e:'<circle cx="41" cy="56" r="2.3"/><circle cx="59" cy="56" r="2.3"/><path d="M36 54h10M54 54h10" fill="none"/>',m:'<path d="M45 72h10q-5 6-10 0z"/>'},
+ sad:{m:'<path d="M46 77a4 4 0 0 1 8 0z"/>',x:'<path d="M43 60c1.6 2.6 2.5 4 2.5 5.2a2.5 2.5 0 0 1-5 0c0-1.2.9-2.6 2.5-5.2z"/>'},
+ disappointed:{e:'<circle cx="41" cy="52.5" r="2.3"/><circle cx="59" cy="52.5" r="2.3"/>',m:'<path d="M44 75q6-5 12 1" fill="none"/>'},
+ relaxed:{e:'<path d="M37 55h8" fill="none"/><circle cx="59" cy="55" r="2.3"/>',m:'<path d="M45 72q5 4 10 0" fill="none"/>'}};
+function feelSVG(k){const v=FV[k]||{};
+  return `<svg class="fi" viewBox="0 0 100 112" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round">`+
+  `<path d="M50 7c-18 0-27 12-27 31v8h54v-8c0-20-9-31-27-31z"/><path d="M27 41v17c0 15 10 26 23 26s23-11 23-26V41z" fill="#fff"/>`+
+  `<rect x="40" y="83" width="20" height="22"/><rect x="15" y="45" width="12" height="29" rx="6"/><rect x="73" y="45" width="12" height="29" rx="6"/>`+
+  `<g fill="none" stroke-width="2"><circle cx="41" cy="55" r="6.5"/><circle cx="59" cy="55" r="6.5"/><path d="M47.5 55h5M34.5 55H27M65.5 55H73M50 55v11h5"/></g>`+
+  `<g stroke-width="2.2">${v.e||'<circle cx="41" cy="55" r="2.3" stroke-width="0"/><circle cx="59" cy="55" r="2.3" stroke-width="0"/>'}${v.m||''}${v.x?'<g stroke-width="0">'+v.x+'</g>':''}</g></svg>`}
+/* participants: minimal face; 0 not set, 1 girl (pink + ribbon), 2 boy (blue + bow tie) */
+function personSVG(st){
+  const fill=st===1?'var(--pink)':st===2?'var(--blue)':'#fff',ln=st===2?'#fff':st===1?'#161616':'#8b8b8b';
+  return `<svg viewBox="0 0 80 92" aria-hidden="true"><circle cx="40" cy="40" r="28" fill="${fill}" stroke="${st?'none':'#cfcfcf'}" stroke-width="2"/>`+
+  `<circle cx="31" cy="36" r="3" fill="${ln}"/><circle cx="49" cy="36" r="3" fill="${ln}"/><path d="M32 48q8 7 16 0" fill="none" stroke="${ln}" stroke-width="2.5" stroke-linecap="round"/>`+
+  (st===1?'<path d="M50 9l9 5-9 5zM68 9l-9 5 9 5z" fill="#fff" stroke="#e0679f" stroke-width="2" stroke-linejoin="round"/>':'')+
+  (st===2?'<path d="M29 74l11 5-11 5zM51 74l-11 5 11 5z" fill="var(--blue)"/>':'')+'</svg>'}
+const gCode=g=>g==='f'?1:g==='m'?2:0;
+const gbOf=()=>{const p=C?C.people:[];return [p.filter(x=>x===1).length,p.filter(x=>x===2).length]};
+const tName=(k,l)=>((T[l||G.lang]||T.en).fe||T.en.fe)[k];
+
+$('tNo').onclick=()=>{$('tdlg').classList.remove('on');talkInfo=null;toast(t('saved'))};
+$('tYes').onclick=()=>{$('tdlg').classList.remove('on');if(!talkInfo)return;const i=talkInfo;talkInfo=null;
+  C={id:Date.now(),group:i.group,contact:i.contact,created:i.created,visitors:i.visitors,people:Array(Math.max(0,i.visitors)).fill(0),
+     stage:'people',start:null,end:null,log:[],q:'',terms:'',notes:'',lastG:''};
+  save();show('talk')};
+$('tback').onclick=()=>show('home');
+$('people').addEventListener('click',e=>{const b=e.target.closest('.pp');if(!b||!C)return;const i=+b.dataset.i;C.people[i]=(C.people[i]+1)%3;save();renderTalk()});
+$('pPlus').onclick=()=>{if(!C)return;C.people.push(0);save();renderTalk()};
+$('pMinus').onclick=()=>{if(!C||!C.people.length)return;C.people.pop();save();renderTalk()};
+$('startTalk').onclick=()=>{if(!C)return;C.stage='live';C.start=Date.now();save();renderTalk()};
+let hitK=null;
+$('feel').addEventListener('click',e=>{const b=e.target.closest('.fe');if(!b||!C)return;
+  C.log.push({e:b.dataset.k,t:Date.now()-C.start,g:C.lastG||'',note:''});hitK=b.dataset.k;save();renderTalk();hitK=null});
+$('flog').addEventListener('click',e=>{if(!C)return;const r=e.target.closest('.lg');if(!r)return;const i=+r.dataset.i;
+  if(e.target.closest('.gd')){const g=C.log[i].g,n=g===''?'f':g==='f'?'m':'';C.log[i].g=n;C.lastG=n;save();renderTalk()}
+  else if(e.target.closest('.rm')){C.log.splice(i,1);save();renderTalk()}});
+$('flog').addEventListener('input',e=>{if(!C||!e.target.matches('input'))return;const i=+e.target.closest('.lg').dataset.i;C.log[i].note=e.target.value;save()});
+$('tq').oninput=e=>{if(C){C.q=e.target.value;save()}};
+$('tterms').oninput=e=>{if(C){C.terms=e.target.value;save()}};
+$('tnotes').oninput=e=>{if(C){C.notes=e.target.value;save()}};
+$('endTalk').onclick=()=>$('edlg').classList.add('on');
+$('eNo').onclick=()=>$('edlg').classList.remove('on');
+$('eYes').onclick=()=>{$('edlg').classList.remove('on');if(!C)return;C.end=Date.now();C.stage='sum';recordTalk();save();renderTalk();window.scrollTo(0,0);if(G.url)toast(t('talkSaved'))};
+$('talkDone').onclick=()=>{C=null;save();show('home')};
+
+function counts(){const c={};(C?C.log:[]).forEach(x=>c[x.e]=(c[x.e]||0)+1);return c}
+function recordTalk(){
+  const c=counts(),log=[...C.log].sort((a,b)=>a.t-b.t),[g,b]=gbOf(),d=new Date(C.created);
+  const gHe=x=>x==='f'?'בת':x==='m'?'בן':'';
+  const row={type:'talk',id:C.id,date:d.toLocaleDateString('en-GB'),group:C.group,contact:C.contact,visitors:C.visitors,girls:g,boys:b,participants:C.people.length,
+    start:fmtTime(new Date(C.start),'en'),end:fmtTime(new Date(C.end),'en'),duration:dur(C.end-C.start),
+    feelings:FE.filter(k=>c[k]).map(k=>`${tName(k,'he')} ×${c[k]}`).join(', '),
+    timeline:log.map(x=>`${dur(x.t)} ${tName(x.e,'he')}${x.g?' ('+gHe(x.g)+')':''}${x.note?' – '+x.note:''}`).join('\n'),
+    feelingsOrig:FE.filter(k=>c[k]).map(k=>`${tName(k)} ×${c[k]}`).join(', '),
+    questions:C.q,terms:C.terms,notes:C.notes,lang:G.lang};
+  G.pending.push(row);save();flush();
+}
+function logRow(x,i,edit){
+  return `<div class="lg" data-i="${i}"><span class="tm">${dur(x.t)}</span>${feelSVG(x.e)}<span class="nm">${esc(tName(x.e))}</span>`+
+   (edit?`<button class="gd" aria-label="${esc(x.g==='f'?t('girl'):x.g==='m'?t('boy'):'—')}">${personSVG(gCode(x.g))}</button>`+
+         `<input type="text" placeholder="${esc(t('notePh'))}" value="${esc(x.note)}" class="nt"><button class="rm" aria-label="×">×</button>`
+        :`<span class="gd">${x.g?personSVG(gCode(x.g)):''}</span><span class="nt">${esc(x.note)}</span><span></span>`)+`</div>`}
+function renderTalk(){
+  if(!C)return;
+  const [g,b]=gbOf();
+  $('talkDate').textContent=fmtDate(new Date(C.created));
+  $('talkGroup').textContent=C.group||'';
+  $('talkCount').textContent=t('count')(C.visitors||0);
+  $('stPeople').hidden=C.stage!=='people';$('stLive').hidden=C.stage!=='live';$('stSum').hidden=C.stage!=='sum';
+  $('gbCount').textContent=t('gb')(g,b);$('gbCount2').textContent=t('gb')(g,b);
+  if(C.stage==='people'){
+    $('people').innerHTML=C.people.map((st,i)=>`<button class="pp${st===1?' f':st===2?' m':''}" data-i="${i}" aria-label="${i+1}">${personSVG(st)}<span>${st===1?esc(t('girl')):st===2?esc(t('boy')):i+1}</span></button>`).join('');
+  }
+  if(C.stage==='live'){
+    const c=counts();
+    $('feel').innerHTML=FE.map(k=>`<button class="fe${k===hitK?' hit':''}" data-k="${k}">${c[k]?`<b class="fc">${c[k]}</b>`:''}${feelSVG(k)}<span>${esc(tName(k))}</span></button>`).join('');
+    const rows=C.log.map((x,i)=>[x,i]).reverse();
+    $('flog').innerHTML=rows.length?rows.map(([x,i])=>logRow(x,i,true)).join(''):`<div class="note">${esc(t('noFeel'))}</div>`;
+    for(const [id,k] of [['tq','q'],['tterms','terms'],['tnotes','notes']])if(document.activeElement!==$(id))$(id).value=C[k]||'';
+    $('tclock').textContent=dur(Date.now()-C.start);
+  }
+  if(C.stage==='sum'){
+    const c=counts();
+    $('sumDur').textContent=C.end?t('lasted')(dur(C.end-C.start)):'';
+    const felt=FE.filter(k=>c[k]).sort((a,b)=>c[b]-c[a]);
+    $('sumFeel').innerHTML=felt.length?felt.map(k=>`<div class="sf">${feelSVG(k)}<b>${esc(tName(k))}</b><span>×${c[k]}</span></div>`).join(''):`<div class="note">${esc(t('noFeel'))}</div>`;
+    $('sumLog').innerHTML=[...C.log].map((x,i)=>[x,i]).sort((a,b)=>a[0].t-b[0].t).map(([x,i])=>logRow(x,i,false)).join('');
+    $('sumText').innerHTML=[['questions',C.q],['terms',C.terms],['notes',C.notes]].filter(x=>(x[1]||'').trim())
+      .map(([k,v])=>`<div><h3>${esc(t(k))}</h3><p>${esc(v)}</p></div>`).join('');
+  }
+}
+setInterval(()=>{if(S.page==='talk'&&C&&C.stage==='live')$('tclock').textContent=dur(Date.now()-C.start)},1000);
 
 function render(){
   const now=new Date();
   /* home */
   $('homeDate').textContent=fmtDate(now);
-  $('goT').textContent=S.created?t('cont'):t('newVisit');
-  $('goM').textContent=S.created?(S.group||fmtTime(new Date(S.created))):'';
+  $('goT').textContent=S.created?t('cont'):C?t('contTalk'):t('newVisit');
+  $('goM').textContent=S.created?(S.group||fmtTime(new Date(S.created))):C?(C.group||''):'';
   $('setM').textContent=G.url?t('linked'):t('nolink');
   $('sync').textContent=sync?(sync.n!=null?t(sync.k)(sync.n):t(sync.k)):'';
   $('sync').classList.toggle('err',!!(sync&&sync.err));
@@ -632,12 +863,13 @@ function render(){
   $('due').textContent=S.start&&firstOpen>-1&&!late?t('due')(dur(LIMIT-(ref-S.lastCall))):'';
 
   document.querySelectorAll('.lamp').forEach((b,i)=>{b.setAttribute('aria-pressed',!!S.lamps[i])});
+  renderTalk();
 }
 
 setInterval(()=>{if(S.page==='visit'&&S.start)render()},1000);
 setInterval(()=>{if(S.page==='home')render()},60000);
 applyLang();
-show(S.page==='visit'&&S.created?'visit':'home');
+show(S.page==='visit'&&S.created?'visit':S.page==='talk'&&C?'talk':'home');
 flush();
 }
 </script>

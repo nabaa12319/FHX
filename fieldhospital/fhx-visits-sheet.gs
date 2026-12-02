@@ -33,6 +33,30 @@ const HEAD = [
   'מפעילות (מקור)'          // O  original text
 ];
 const COL_OPS = 6, COL_TALK = 8, COL_PRICE = 9;
+
+// separate sheet for the experience processing conversations
+const TALKS = 'שיחות עיבוד';
+const TALK_HEAD = [
+  'תאריך',                    // A
+  'שם הקבוצה',                // B  (Hebrew)
+  'שעת התחלה',                // C
+  'שעת סיום',                 // D
+  'משך השיחה',                // E
+  'מספר מבקרים',              // F
+  'משתתפים בשיחה',            // G
+  'בנות',                     // H
+  'בנים',                     // I
+  'רגשות שעלו',               // J  e.g. שמח/ה ×2, רגוע/ה ×1
+  'רגשות לפי זמן',            // K  time, feeling, girl/boy, note
+  'שאלות של המבקרים',         // L  (Hebrew)
+  'מונחים שעלו בשיחה',        // M  (Hebrew)
+  'הערות אישיות',             // N  (Hebrew)
+  'שם הקבוצה (מקור)',          // O  original text
+  'שאלות (מקור)',             // P
+  'מונחים (מקור)',            // Q
+  'הערות (מקור)',             // R
+  'שפת הרישום'                // S
+];
 const LANG_HE = { en: 'אנגלית', he: 'עברית', ar: 'ערבית' };
 
 function setup() {
@@ -77,6 +101,8 @@ function setup() {
   // move any visits that landed far down (row 1001…) up under the header
   tidy_(v);
 
+  setupTalks_(ss);
+
   // remove the empty default sheet
   ss.getSheets().forEach(s => {
     if (s.getName() !== VISITS && s.getName() !== SETTINGS && s.getLastRow() === 0 && ss.getSheets().length > 2) ss.deleteSheet(s);
@@ -89,6 +115,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (d.type === 'talk') { writeTalk_(ss, d); return ContentService.createTextOutput('ok'); }
     if (!ss.getSheetByName(VISITS) || !ss.getSheetByName(SETTINGS)) setup();
     const v = ss.getSheetByName(VISITS);
     const st = ss.getSheetByName(SETTINGS);
@@ -149,6 +176,36 @@ function doGet(e) {
   } catch (err) {
     return out('❌ Error: ' + err.message);
   }
+}
+
+// conversations sheet: build it once
+function setupTalks_(ss) {
+  let t = ss.getSheetByName(TALKS);
+  if (!t) t = ss.insertSheet(TALKS, 1);
+  t.setRightToLeft(true);
+  if (t.getLastRow() === 0) t.appendRow(TALK_HEAD);
+  t.setFrozenRows(1);
+  t.getRange(1, 1, 1, TALK_HEAD.length).setFontWeight('bold').setFontColor('#ffffff').setBackground(BLUE).setWrap(true);
+  t.getRange(1, 15, 1, 5).setBackground('#ff99cc').setFontColor('#161616'); // original-text columns
+  t.setColumnWidths(1, TALK_HEAD.length, 120);
+  [2, 10, 12, 13, 14, 15, 16, 17, 18].forEach(c => t.setColumnWidth(c, 200));
+  t.setColumnWidth(11, 280);
+  t.getRange(2, 1, t.getMaxRows() - 1, TALK_HEAD.length).setWrap(true).setVerticalAlignment('top');
+  return t;
+}
+
+function writeTalk_(ss, d) {
+  const t = ss.getSheetByName(TALKS) || setupTalks_(ss);
+  const row = [
+    txt(d.date), toHebrew(d.group), txt(d.start), txt(d.end), txt(d.duration),
+    Number(d.visitors) || 0, Number(d.participants) || 0, Number(d.girls) || 0, Number(d.boys) || 0,
+    d.feelings || '', d.timeline || '',
+    toHebrew(d.questions), toHebrew(d.terms), toHebrew(d.notes),
+    d.group || '', d.questions || '', d.terms || '', d.notes || '',
+    LANG_HE[d.lang] || d.lang || ''
+  ];
+  const r = nextRow_(t);
+  t.getRange(r, 1, 1, row.length).setValues([row]);
 }
 
 // price = visitors × ticket + conversation (only the total shows)
