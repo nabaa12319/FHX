@@ -364,7 +364,7 @@ async function connect(){
   db.doc('site/settings').onSnapshot(s => { const d=s.exists?s.data():{}; SET = {...structuredClone(DEF), ...d, moods:{...DEF.moods, ...(d.moods||{})}}; applyTexts(); emit(); });
   db.doc('look/state').onSnapshot(s => { if(s.exists){ const d=s.data(); const ok=x=>Array.isArray(x)?x.filter(k=>ACC.some(a=>a[0]===k)):[]; LOOK={bg:d.bg||'lemon', her:ok(d.her), me:ok(d.me)}; applyLook(); if(!$('#mine').hidden && tab==='look' && !busyTyping()) drawPanel(true); } });
   for(const c of Object.keys(DATA)){
-    db.collection(c).orderBy('at','desc').limit(500).onSnapshot(s => { DATA[c] = s.docs.map(d => ({id:d.id, ...d.data()})); emit(); }, e => { console.warn(c, e); toast('في مشكلة بالاتصال'); });
+    db.collection(c).orderBy('at','desc').limit(500).onSnapshot(s => { DATA[c] = s.docs.map(d => ({id:d.id, ...d.data()})); emit(); }, e => { console.warn(c, e); toast('في مشكلة بالاتصال: ' + ((e && (e.message || e.code)) || e)); });
   }
   route();
 }
@@ -451,7 +451,7 @@ function openMoods(){
 }
 function choose(k){
   if(k==='needyou') return openWrite(k, 'بدك تحكيلي إشي؟ مش لازم', 'ابعتيلها', 'انبعت', 'خدي نفس، إنتِ مش لحالك', false);
-  if(k==='free') return openWrite(k, 'اكتبي اللي بقلبك، بيوصلها كرسالة', 'ابعتيلها', 'وصلت', 'رسالتك صارت عندها', false, 6);
+  if(k==='free') return openWrite(k, 'اكتبي اللي بقلبك، بيوصلني كرسالة', 'ابعتيلها', 'وصلت', 'رسالتك صارت عندها', false, 6);
   if(k==='happy') return openWrite(k, 'شو صار؟ احكي ولو بكلمتين', 'شاركيها', 'يااااي', 'فرحتلك كثير', true);
   logMood(k);
   if(k==='calm') return openCalm();

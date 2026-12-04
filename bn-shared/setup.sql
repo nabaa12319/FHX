@@ -76,3 +76,7 @@ insert into docs (path, col, id, data) values
 ('site/settings','site','settings','{"brand": "بيناتنا", "herName": "قمر", "greeting": "أهلًا يا {name}", "today": "مبسوطة إنك هون", "signature": "صديقتك", "mainQ": "كيف قلبك هسا؟", "mainSub": "اختاري شو حاسة", "proud": "عملت إشي بفتخر فيه", "jar": "جرّة رسائل", "songs": "أغاني إلك", "stars": "نجومي", "moods": {"tired": "أنا تعبانة", "notenough": "حاسة حالي مش كفاية", "laugh": "بدّي أضحك", "miss": "مشتاقة", "excited": "بدّي أتحمّس", "needyou": "محتاجتك هسا", "calm": "بدّي أهدى", "happy": "صار معي إشي حلو!", "free": "مساحة حرة"}}'::jsonb),
 ('look/state','look','state','{"bg": "lemon", "her": [], "me": []}'::jsonb)
 on conflict (path) do nothing;
+
+-- صلاحيات صريحة (مشاريع Supabase الجديدة ما بتعطيها لحالها)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.docs to anon, authenticated;
