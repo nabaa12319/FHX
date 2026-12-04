@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيناتنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FFF3C9">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../bn-shared/icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+/* VOICE: tender, playful, paper-craft. IDEA: two paper bunnies holding hands; every surface is a flat cut-paper piece.
+   PICTURE: the pair of bunnies above the greeting. COLOUR: grey paper ground, mustard, sage, blush, coral, navy, ink rivets. No gradients.
+   TYPE: Rubik. LAYOUT: one phone column; bottom sheets for each feeling; owner board at #mine. */
+:root{color-scheme:light;
+  --bg:#FFF3C9;--card:#FFFDF7;--ink:#1E1E1E;--soft:#7A7368;
+  --line:#EADFC8;--mus:#EBC85B;--sage:#8CB8A9;--blush:#F2CEC4;--coral:#DF755E;--navy:#3B57A0;--sky:#C3D6E8;--lav:#CFC3E0;--mint:#BFE0CF;--onc:#1E1E1E}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);transition:background .5s;color:var(--ink);font:16px/1.55 Rubik,system-ui,Tahoma,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:1em;height:1em;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:480px;margin:0 auto;padding:16px 18px 48px;display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:15px;letter-spacing:0;display:flex;gap:8px;align-items:center}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.pill{border:none;border-radius:999px;background:var(--mus);color:var(--onc);padding:6px 14px 6px 12px;font-weight:800;font-size:18px;display:flex;gap:6px;align-items:center;min-height:44px}
+.pill svg{font-size:20px}
+.pill.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.18) rotate(-4deg)}}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 0}
+.stage{display:flex;align-items:center;gap:10px;width:100%;justify-content:center}
+.side{display:flex;flex-direction:column;gap:8px}
+.side button{width:44px;height:44px;border-radius:50%;border:none;background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:22px;transition:transform .15s,background .2s}
+.side button.on{background:var(--mus)}
+.side button:active{transform:scale(.9)}
+.side .who{display:flex;flex-direction:column;gap:6px;align-items:center;background:var(--card);border-radius:999px;padding:6px}
+.side .who button{width:26px;height:26px;border:3px solid transparent}
+.side .who button.on{border-color:var(--ink);background-clip:padding-box}
+.side .sw{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);background:var(--bg)}
+#buns svg{width:min(250px,64vw);height:auto;display:block}
+[data-buns] svg{width:min(260px,70vw);height:auto;display:block}
+#buns svg .scene,[data-buns] svg .scene{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+svg .armL{transform-box:view-box;transform-origin:48px 104px;animation:waveL 2.8s ease-in-out infinite}
+svg .armR{transform-box:view-box;transform-origin:212px 104px;animation:waveR 2.8s ease-in-out infinite;animation-delay:-1.4s}
+@keyframes waveL{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(22deg)}}
+@keyframes waveR{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-22deg)}}
+svg .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+svg .hopG .eye{animation-delay:-2.1s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#buns .acc{animation:pop .4s cubic-bezier(.2,.9,.3,1.3);transform-box:fill-box;transform-origin:center}
+.soon{border:none;width:100%;background:var(--sky);color:var(--onc);border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:start}
+.soon .ic{width:46px;height:46px;border-radius:16px;background:var(--card);display:grid;place-items:center;font-size:24px;flex:none}
+.soon small{display:block;opacity:.7;font-size:13px}
+.soon b{display:block;font-size:18px;line-height:1.2}
+.soon .d{margin-inline-start:auto;text-align:center;font-weight:800;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.soon .d small{font-size:12px;font-weight:500}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.swatches button{border:3px solid transparent;border-radius:20px;height:64px;font-weight:700;color:var(--onc)}
+.swatches button.on{border-color:var(--ink)}
+.accrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.accrow button{border:none;border-radius:999px;background:var(--bg);padding:8px 14px 8px 12px;display:flex;gap:8px;align-items:center;font-weight:700;min-height:44px}
+.accrow button svg{font-size:20px}
+.accrow button.on{background:var(--mus)}
+.hero svg.bun{width:min(250px,70vw);height:auto}
+.hello{font-size:30px;font-weight:800;line-height:1.1;margin:6px 0 0;text-wrap:balance}
+.today{margin:6px 0 0;color:var(--soft);font-size:17px;white-space:pre-wrap;text-wrap:balance}
+.preview{background:var(--sky);color:var(--onc);border-radius:16px;padding:8px 14px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.preview a{color:var(--onc);font-weight:700}
+</style>
+<div class="wrap" id="her">
+  <div class="preview" id="demoBar" hidden style="background:var(--card);color:var(--soft);justify-content:center">وضع تجربة · محفوظ على هاد الجهاز بس</div>
+  <div class="preview" id="previewBar" hidden></div>
+  <div class="bar">
+    <div class="brand"><i></i><span id="brand">بيناتنا</span></div>
+    <button class="pill" id="starsBtn" aria-label="النجوم"><span data-ic="star"></span><span id="starCount">0</span></button>
+  </div>
+
+  <section class="hero">
+    <div class="stage"><div class="side" id="side"></div><div id="buns"></div></div>
+    <h1 class="hello" id="hello">أهلًا</h1>
+    <p class="today" id="today"></p>
+  </section>
+
+  <style>
+  .inbox{display:flex;flex-direction:column;gap:10px}
+  .note{background:var(--card);border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+  .note .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none;color:var(--onc)}
+  .note .lbl{font-size:13px;color:var(--soft)}
+  .note p{margin:2px 0 8px;font-size:17px;font-weight:500;white-space:pre-wrap}
+  .chip{border:none;border-radius:999px;padding:8px 16px;font-weight:700;background:var(--ink);color:var(--bg);min-height:40px}
+  .main{position:relative;border:none;border-radius:30px;background:var(--blush);color:var(--onc);padding:38px 20px 34px;text-align:center;transition:transform .15s}
+  .main:active{transform:scale(.97)}
+  .main b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+  .main span{display:block;margin-top:6px;font-size:16px;opacity:.75}
+  .main .r{position:absolute;width:7px;height:7px;border-radius:50%;background:#1E1E1E;opacity:.35}
+  .r1{top:16px;right:16px}.r2{top:16px;left:16px}.r3{bottom:16px;right:16px}.r4{bottom:16px;left:16px}
+  .proud{border:none;border-radius:999px;background:var(--sage);color:var(--onc);font-weight:700;font-size:18px;padding:14px 18px;display:flex;gap:10px;align-items:center;justify-content:center;min-height:56px}
+  .proud svg{font-size:22px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .tile{border:none;border-radius:22px;padding:16px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--onc)}
+  .tile svg{font-size:34px}
+  .t1{background:var(--sky)}.t2{background:var(--mus)}.t3{background:var(--mint)}
+  @keyframes pop{from{opacity:0;transform:scale(.9) translateY(8px)}}
+  </style>
+  <div class="inbox" id="inbox"></div>
+  <div id="soonBox"></div>
+  <button class="main" id="mainBtn"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="r r4"></i><b id="mainQ">كيف قلبك هسا؟</b><span id="mainSub">اختاري شو حاسة</span></button>
+  <button class="proud" id="proudBtn"><span data-ic="star"></span><span id="proudLbl">عملت إشي بفتخر فيه</span></button>
+  <div class="tiles">
+    <button class="tile t1" id="jarBtn"><span data-ic="jar"></span><span id="jarLbl">جرّة رسائل</span></button>
+    <button class="tile t2" id="songsBtn"><span data-ic="note"></span><span id="songsLbl">أغاني إلك</span></button>
+    <button class="tile t3" id="starsBtn2"><span data-ic="spark"></span><span id="starsLbl">نجومي</span></button>
+  </div>
+</div>
+
+<style>
+.mine{max-width:640px;margin:0 auto;padding:16px 18px 60px}
+.mine h1{font-size:28px;margin:4px 0 2px;line-height:1.1}
+.mine .sub{color:var(--soft);margin:0 0 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg);scrollbar-width:none}
+.tabs button{flex:none;border:none;border-radius:999px;padding:8px 14px;background:var(--card);font-weight:700;min-height:40px;position:relative}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.badge{position:absolute;top:-4px;left:-4px;background:var(--coral);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:18px}
+label.f{display:block;font-size:14px;color:var(--soft);margin:0 0 4px}
+.in{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:11px 14px;font-size:16px;margin:0 0 12px;resize:vertical;outline:none}
+.in:focus{border-color:var(--navy)}
+.btn{border:none;border-radius:999px;padding:12px 18px;font-weight:700;background:var(--ink);color:var(--bg);min-height:46px}
+.btn.alt{background:var(--sage);color:var(--onc)}.btn.mus{background:var(--mus);color:var(--onc)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.item:first-child{border-top:none}
+.item .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none;color:var(--onc)}
+.item .tx{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .meta{font-size:13px;color:var(--soft)}
+.sm{border:none;background:var(--bg);border-radius:12px;min-width:40px;height:40px;display:grid;place-items:center;font-size:18px}
+.sm.warn{background:var(--blush);color:var(--onc);font-size:13px;padding:0 10px;font-weight:700}
+.ev{border-inline-start:8px solid var(--c)}
+.rep{background:var(--bg);border-radius:14px;padding:8px 12px;margin-top:8px;white-space:pre-wrap}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.flt button{border:none;border-radius:12px;padding:6px 8px;background:var(--bg);display:flex;gap:6px;align-items:center;font-size:14px;min-height:38px}
+.flt button.on{background:var(--ink);color:var(--bg)}
+.saved{font-size:13px;color:var(--soft);min-height:1.2em}
+.gate{text-align:center;padding:30vh 20px}
+.hint{font-size:14px;color:var(--soft);margin:-6px 0 12px}
+</style>
+<div class="mine" id="mine" hidden></div>
+
+<style>
+.shade{position:fixed;inset:0;background:rgba(30,30,30,.35);display:flex;align-items:flex-end;justify-content:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.shade.open{opacity:1;pointer-events:auto}
+.sheet{position:relative;background:var(--bg);width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:30px 30px 0 0;padding:12px 20px 34px;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.9,.3,1.12)}
+.open .sheet{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.x{position:absolute;top:10px;left:12px;border:none;background:var(--card);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.st{text-align:center;margin:6px 0 16px;font-size:24px;line-height:1.15}
+.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mood{border:none;border-radius:22px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:16px;line-height:1.25;color:var(--onc);animation:pop .35s backwards}
+.mood svg{font-size:36px}
+.mood[data-k=free]{grid-column:1/-1;flex-direction:row;justify-content:center;gap:12px}
+.head{display:flex;flex-direction:column;align-items:center;margin:2px 0 14px;text-align:center}
+.head .ic{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;font-size:40px;color:var(--onc)}
+.head h2{margin:10px 0 0;font-size:24px;line-height:1.15}
+.paper{background:var(--card);border-radius:24px;padding:20px 18px;display:flex;flex-direction:column;gap:12px;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+.paper p{margin:0;font-size:20px;font-weight:500;line-height:1.6;white-space:pre-wrap}
+.paper img,.paper video{width:100%;border-radius:16px;display:block}
+.paper audio{width:100%}
+.sig{color:var(--soft);font-size:15px}
+.empty{text-align:center;color:var(--soft);background:var(--card);border-radius:20px;padding:20px}
+.again{display:block;margin:14px auto 0;border:none;border-radius:999px;background:var(--card);padding:10px 20px;font-weight:700;min-height:44px}
+.go{width:100%;border:none;border-radius:999px;padding:15px;font-weight:800;font-size:18px;color:var(--onc);min-height:54px}
+.done{text-align:center;background:var(--card);border-radius:24px;padding:18px;font-size:24px;font-weight:800;margin-bottom:12px;animation:pop .45s}
+.done small{display:block;font-size:16px;font-weight:400;color:var(--soft);margin-top:4px}
+.cd{background:var(--card);border-radius:22px;padding:14px 16px;margin-bottom:10px}
+.cd b{font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.nums div{background:var(--sky);color:var(--onc);border-radius:14px;text-align:center;padding:6px 0;font-weight:800;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.nums small{display:block;font-size:12px;font-weight:500;opacity:.7}
+.breath{display:grid;place-items:center;height:260px}
+.breath i{display:block;width:120px;height:120px;border-radius:50%;background:var(--sage);animation:breathe 12s ease-in-out infinite}
+.breath i::after{content:"";display:block;width:30px;height:30px;border-radius:50%;background:var(--card);margin:26px 0 0 26px;opacity:.8}
+@keyframes breathe{0%{transform:scale(.8)}33%{transform:scale(1.75)}50%{transform:scale(1.75)}100%{transform:scale(.8)}}
+.bl{text-align:center;font-size:24px;font-weight:800;margin:0 0 14px;min-height:36px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.sum div{background:var(--card);border-radius:18px;padding:10px;text-align:center;font-size:14px}
+.sum b{display:block;font-size:28px;line-height:1.1}
+.si{background:var(--card);border-radius:18px;padding:10px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.si.me{background:var(--mus);color:var(--onc)}
+.si svg{font-size:20px;flex:none;margin-top:3px}
+.si .w{font-size:13px;opacity:.7}
+.song{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit;min-height:60px}
+.song .ic{width:42px;height:42px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.song small{display:block;color:var(--soft)}
+.jar{display:grid;place-items:center;margin:0 auto 12px;border:none;background:var(--sky);color:var(--onc);width:150px;height:150px;border-radius:40px;font-size:84px}
+.jar.shake{animation:shake .6s}
+@keyframes shake{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}
+.burst{position:fixed;left:50%;top:55%;font-size:26px;pointer-events:none;z-index:99}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:100;font-weight:500;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="shade" id="shade"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button class="x" id="closeX" aria-label="سكّري"><span data-ic="x"></span></button><div id="sb"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../bn-shared/connect.js"></script>
+<script src="config.js"></script>
+<script src="../bn-shared/seed.js"></script>
+<script src="../bn-shared/core.js"></script>
+<script>
+{
+const CFG = window.BN_CONFIG, MODE = CFG.MODE;
+// ================= أيقونات بلون واحد =================
+const ICONS = {
+  star:'<path d="M24 5l5.6 11.9 13 1.6-9.6 9 2.5 12.9L24 34l-11.5 6.4L15 27.5l-9.6-9 13-1.6z"/>',
+  spark:'<path d="M24 4c1.6 9.4 5.6 13.4 15 15-9.4 1.6-13.4 5.6-15 15-1.6-9.4-5.6-13.4-15-15 9.4-1.6 13.4-5.6 15-15z"/><circle cx="38" cy="37" r="4"/>',
+  jar:'<rect x="15" y="5" width="18" height="6" rx="2"/><path d="M13 14h22c1.7 0 3 1.3 3 3v21c0 3.3-2.7 6-6 6H16c-3.3 0-6-2.7-6-6V17c0-1.7 1.3-3 3-3zm4 9v8h14v-8z" fill-rule="evenodd"/>',
+  note:'<path d="M18 8l22-4v27a6.5 6.5 0 1 1-4-6V12l-14 2.6V35a6.5 6.5 0 1 1-4-6z"/>',
+  x:'<path d="M12 9l12 12 12-12 3 3-12 12 12 12-3 3-12-12-12 12-3-3 12-12L9 12z"/>',
+  trash:'<path d="M18 6h12l2 4h8v4H8v-4h8zM11 17h26l-2 24c-.2 2-1.8 3-3.6 3H16.6c-1.8 0-3.4-1-3.6-3z"/>',
+  edit:'<path d="M31 7l10 10-22 22H9V29zm0 5.6L13 30.6V35h4.4l18-18z" fill-rule="evenodd"/>',
+  heart:'<path d="M24 41S6 30 6 17.5C6 12 10 8 15 8c4 0 7 2.5 9 6 2-3.5 5-6 9-6 5 0 9 4 9 9.5C42 30 24 41 24 41z"/>',
+  play:'<path d="M15 9l24 15-24 15z"/>',
+  tired:'<path d="M6 14h32c1.7 0 3 1.3 3 3v3h3v8h-3v3c0 1.7-1.3 3-3 3H6c-1.7 0-3-1.3-3-3V17c0-1.7 1.3-3 3-3zm1 4v12h30V18z" fill-rule="evenodd"/><rect x="10" y="21" width="7" height="6" rx="1.5"/>',
+  notenough:'<path d="M22.5 44V27c-8 .5-14-4-14-13 8-.5 13.5 3 14.8 9.2C24.8 15 30.5 10.5 40 11c0 9.5-6 14.5-14 14.5V44z"/>',
+  laugh:'<path d="M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zM12 26c1 7 6 11 12 11s11-4 12-11zm1.5-6.5l3-3.5 3 3.5-2 1.6-1-1.2-1 1.2zm14 0l3-3.5 3 3.5-2 1.6-1-1.2-1 1.2z" fill-rule="evenodd"/>',
+  miss:'<path d="M5 11h38c1.1 0 2 .9 2 2v22c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V13c0-1.1.9-2 2-2zm1.5 4v.4L24 27l17.5-11.6V15z" fill-rule="evenodd"/>',
+  excited:'<ellipse cx="24" cy="18" rx="12" ry="14"/><path d="M21 31h6l-3 4z"/><path d="M24 35c-3 3 3 5 0 9" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  needyou:'<circle cx="17" cy="15" r="7"/><circle cx="31" cy="15" r="7"/><path d="M4 42c0-10 6-16 13-16 2.7 0 5 .8 7 2.2 2-1.4 4.3-2.2 7-2.2 7 0 13 6 13 16z"/>',
+  calm:'<path d="M30 5A19 19 0 1 0 43 32 16 16 0 0 1 30 5z"/>',
+  happy:'<circle cx="24" cy="24" r="9"/><g><rect x="22" y="2" width="4" height="8" rx="2"/><rect x="22" y="38" width="4" height="8" rx="2"/><rect x="2" y="22" width="8" height="4" rx="2"/><rect x="38" y="22" width="8" height="4" rx="2"/><rect x="22" y="2" width="4" height="8" rx="2" transform="rotate(45 24 24)"/><rect x="22" y="38" width="4" height="8" rx="2" transform="rotate(45 24 24)"/><rect x="2" y="22" width="8" height="4" rx="2" transform="rotate(45 24 24)"/><rect x="38" y="22" width="8" height="4" rx="2" transform="rotate(45 24 24)"/></g>',
+  free:'<path d="M34 5l9 9-21 21-11 2 2-11zM6 41h36v4H6z"/>',
+  hat:'<path d="M24 4l13 34H11z"/><circle cx="24" cy="5" r="4"/><rect x="8" y="38" width="32" height="5" rx="2.5"/>',
+  glasses:'<path d="M4 16h40v4h-2l-2 10c-.5 3-3 5-6 5h-2c-3 0-5.4-2.2-5.9-5L25 22h-2l-1.1 8c-.5 2.8-2.9 5-5.9 5h-2c-3 0-5.5-2-6-5L6 20H4z"/>',
+  flower:'<circle cx="24" cy="11" r="7"/><circle cx="36" cy="20" r="7"/><circle cx="31.5" cy="34" r="7"/><circle cx="16.5" cy="34" r="7"/><circle cx="12" cy="20" r="7"/><circle cx="24" cy="24" r="5" fill="#FFFDF7"/>',
+  crown:'<path d="M5 14l10 9 9-15 9 15 10-9-4 24H9z"/><rect x="9" y="39" width="30" height="4" rx="2"/>',
+  balloon:'<path d="M24 32S8 22 8 12c0-4.5 3.5-8 8-8 3.4 0 6.3 2 8 5 1.7-3 4.6-5 8-5 4.5 0 8 3.5 8 8 0 10-16 20-16 20z"/><path d="M24 32c-3 4 3 6 0 12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+  palette:'<path d="M24 4C12.4 4 4 12.4 4 23c0 10.5 8.5 19 19 19 2.8 0 4-1.6 4-3.4 0-2.4-2-3-2-5 0-1.7 1.3-2.6 3-2.6h5c7 0 11-4.6 11-10.5C44 11 35 4 24 4zM14 25a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm6-9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm9 0a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm7 8a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" fill-rule="evenodd"/>',
+};
+const ic = (n) => `<svg class="i" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ICONS[n]||ICONS.heart}</svg>`;
+const paintIcons = (root=document) => root.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic); el.removeAttribute('data-ic'); });
+
+// ================= نصوص افتراضية (بتتغير من صفحتي) =================
+// ================= الأرانب والإكسسوارات =================
+const ACC = [['hat','قبعة احتفال'],['glasses','نظارة شمس'],['flower','وردة'],['crown','تاج']];
+const BGS = [['lemon','ليموني','#FFF3C9'],['peach','خوخي','#FFE6D6'],['pink','وردي','#FFE4EC'],['sky','سماوي','#DFF0FF'],['mint','نعناعي','#DDF5E6'],['lilac','ليلكي','#EEE6FF']];
+let LOOK = {bg:'lemon', her:[], me:[]};
+function bunnyBase(x, ear0, c, shirt, riv, legs, deco, cheek, outer, inner){
+  const cx=x+27;
+  return `<rect x="${x+4}" y="${ear0}" width="16" height="${80-ear0}" rx="8" fill="${c}"/><rect x="${x+34}" y="${ear0}" width="16" height="${80-ear0}" rx="8" fill="${c}"/>
+  <rect x="${x}" y="44" width="54" height="50" rx="12" fill="${c}"/>
+  <g class="eye"><circle cx="${cx-9}" cy="68" r="4" fill="#1E1E1E"/><circle cx="${cx+9}" cy="68" r="4" fill="#1E1E1E"/></g>
+  <circle cx="${cx-16}" cy="76" r="3.6" fill="${cheek}"/><circle cx="${cx+16}" cy="76" r="3.6" fill="${cheek}"/>
+  <path d="M${cx-4} 76 q4 4 8 0" stroke="#1E1E1E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <rect x="${x-4}" y="94" width="62" height="50" rx="6" fill="${shirt}"/>
+  ${[[6,10],[48,10],[6,40],[48,40]].map(([a,b])=>`<circle cx="${x-4+a}" cy="${94+b}" r="3.6" fill="${riv}"/>`).join('')}
+  ${inner}${outer}
+  <rect x="${x+4}" y="142" width="18" height="44" rx="9" fill="${legs}"/><rect x="${x+32}" y="142" width="18" height="44" rx="9" fill="${legs}"/>${deco}`;
+}
+function accSVG(k, cx, ear0, hand, mine){
+  const g = s => `<g class="acc">${s}</g>`;
+  if(k==='hat') return g(`<polygon points="${cx-13},46 ${cx},${ear0+8} ${cx+13},46" fill="${mine?'#EBC85B':'#C3D6E8'}"/><circle cx="${cx}" cy="${ear0+7}" r="5" fill="${mine?'#F2CEC4':'#1E1E1E'}"/>`);
+  if(k==='glasses') return g(`<rect x="${cx-20}" y="61" width="16" height="12" rx="5" fill="#1E1E1E"/><rect x="${cx+4}" y="61" width="16" height="12" rx="5" fill="#1E1E1E"/><rect x="${cx-5}" y="64" width="10" height="3" rx="1.5" fill="#1E1E1E"/><rect x="${cx-17}" y="63.5" width="5" height="2.6" rx="1.3" fill="#fff" opacity=".7"/><rect x="${cx+7}" y="63.5" width="5" height="2.6" rx="1.3" fill="#fff" opacity=".7"/>`);
+  if(k==='flower'){ const fx=cx+15, fy=ear0+8; return g([0,72,144,216,288].map(a=>`<circle cx="${(fx+Math.cos(a*Math.PI/180)*6).toFixed(1)}" cy="${(fy+Math.sin(a*Math.PI/180)*6).toFixed(1)}" r="5" fill="${mine?'#F2CEC4':'#DF755E'}"/>`).join('')+`<circle cx="${fx}" cy="${fy}" r="4" fill="#FFFDF7"/>`); }
+  if(k==='crown') return g(`<polygon points="${cx-16},46 ${cx-16},30 ${cx-8},38 ${cx},25 ${cx+8},38 ${cx+16},30 ${cx+16},46" fill="${mine?'#EBC85B':'#DF755E'}"/><circle cx="${cx}" cy="40" r="2.6" fill="#FFFDF7"/>`);
+  return '';
+}
+function bunniesSVG(){
+  // الصفرا = إنتِ (me) · الخضرا = هي (her)
+  const yellow = bunnyBase(48,10,'#EBC85B','#F2CEC4','#1E1E1E','#DF755E',
+    `<g fill="#FFFDF7">${[[58,152],[64,160],[58,170],[64,178],[86,152],[92,162],[86,172]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.4"/>`).join('')}</g>`,'#E99A7E',
+    `<g class="arm armL"><rect x="18" y="100" width="30" height="12" rx="6" fill="#F2CEC4" transform="rotate(25 33 106)"/><circle cx="16" cy="118" r="6" fill="#EBC85B"/></g>`,
+    `<rect x="102" y="100" width="34" height="12" rx="6" fill="#F2CEC4" transform="rotate(-20 119 106)"/>`);
+  const green = bunnyBase(158,6,'#8CB8A9','#3B57A0','#FFFDF7','#C3D6E8',
+    `<g stroke="#3B57A0" stroke-width="2.4">${[166,171,176,194,199,204].map((x,i)=>`<line x1="${x}" y1="146" x2="${x}" y2="${i%3===1?184:182}"/>`).join('')}</g>`,'#F2CEC4',
+    `<g class="arm armR"><rect x="212" y="100" width="30" height="12" rx="6" fill="#3B57A0" transform="rotate(-25 227 106)"/><circle cx="244" cy="118" r="6" fill="#8CB8A9"/></g>`,
+    `<rect x="124" y="100" width="34" height="12" rx="6" fill="#3B57A0" transform="rotate(20 141 106)"/>`);
+  const accs = (list, cx, ear0, alt) => ACC.map(([k])=>(list||[]).includes(k)?accSVG(k,cx,ear0,null,alt):'').join('');
+  return `<svg viewBox="0 0 260 190" role="img" aria-label="أرنبتين مبسوطات ماسكات إيدين بعض"><g class="scene"><g class="hopY">${yellow}${accs(LOOK.me,75,10,false)}</g><g class="hopG">${green}${accs(LOOK.her,185,6,true)}</g><circle cx="130" cy="114" r="8" fill="#EBC85B"/><circle cx="136" cy="112" r="7" fill="#8CB8A9"/></g></svg>`;
+}
+function applyLook(){
+  const bg = (BGS.find(b=>b[0]===LOOK.bg)||BGS[0])[2];
+  document.documentElement.style.setProperty('--bg', bg);
+  document.querySelectorAll('[data-buns]').forEach(el=>el.innerHTML=bunniesSVG());
+  const b=$('#buns'); if(b) b.innerHTML = bunniesSVG();
+  drawSide();
+}
+async function toggleAcc(who, k){
+  if(!db){ toast('لازم تسجّلي دخول'); return; }
+  let list = [...(LOOK[who]||[])];
+  if(list.includes(k)) list = list.filter(x=>x!==k);
+  else { list.push(k); if(k==='hat') list=list.filter(x=>x!=='crown'); if(k==='crown') list=list.filter(x=>x!=='hat'); }
+  LOOK = {...LOOK, [who]:list}; applyLook(); if(!$('#mine').hidden) drawPanel(true);
+  await write(()=>db.doc('look/state').set({...LOOK}));
+}
+async function setBg(k){ if(!db) return; LOOK={...LOOK,bg:k}; applyLook(); await write(()=>db.doc('look/state').set({...LOOK})); }
+let sideWho='her';
+function drawSide(){
+  const side=$('#side'); if(!side) return;
+  const L = LOOK[sideWho]||[];
+  side.innerHTML = `<div class="who"><button data-who="me" class="${sideWho==='me'?'on':''}" style="background:#EBC85B" aria-label="الأرنبة الصفرا"></button><button data-who="her" class="${sideWho==='her'?'on':''}" style="background:#8CB8A9" aria-label="الأرنبة الخضرا"></button></div>`
+    + ACC.map(([k,l])=>`<button data-a="${k}" class="${L.includes(k)?'on':''}" aria-label="${l}" aria-pressed="${L.includes(k)}">${ic(k)}</button>`).join('') + `<button id="bgBtn" aria-label="لون الخلفية"><i class="sw"></i></button>`;
+  side.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{ sideWho=b.dataset.who; drawSide(); });
+  side.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>toggleAcc(sideWho, b.dataset.a));
+  side.querySelector('#bgBtn').onclick = openBg;
+}
+function openBg(){
+  const b = openSheet(`<h2 class="st">لون المكان</h2><div class="swatches">${BGS.map(([k,l,c])=>`<button data-bg="${k}" class="${LOOK.bg===k?'on':''}" style="background:${c}">${l}</button>`).join('')}</div>`);
+  b.querySelectorAll('[data-bg]').forEach(x=>x.onclick=()=>{ setBg(x.dataset.bg); b.querySelectorAll('[data-bg]').forEach(y=>y.classList.toggle('on',y===x)); });
+}
+
+const MOOD_KEYS = ['tired','notenough','laugh','miss','excited','needyou','calm','happy','free'];
+const MOOD_COL = {tired:'var(--lav)',notenough:'var(--blush)',laugh:'var(--mus)',miss:'var(--coral)',excited:'var(--sky)',needyou:'var(--sage)',calm:'var(--mint)',happy:'var(--mus)',free:'#D8EBC6',jar:'var(--sky)'};
+const DEF = {
+  brand:'بيناتنا', herName:'قمر', greeting:'أهلًا يا {name}', today:'مبسوطة إنك هون', signature:'صديقتك',
+  mainQ:'كيف قلبك هسا؟', mainSub:'اختاري شو حاسة', proud:'عملت إشي بفتخر فيه',
+  jar:'جرّة رسائل', songs:'أغاني إلك', stars:'نجومي',
+  moods:{tired:'أنا تعبانة',notenough:'حاسة حالي مش كفاية',laugh:'بدّي أضحك',miss:'مشتاقة',excited:'بدّي أتحمّس',needyou:'محتاجتك هسا',calm:'بدّي أهدى',happy:'صار معي إشي حلو!',free:'مساحة حرة'},
+};
+let SET = structuredClone(DEF);
+const T = k => (SET[k] ?? DEF[k] ?? '');
+const moodLabel = k => k === 'jar' ? T('jar') : ((SET.moods||{})[k] || DEF.moods[k] || k);
+
+// ================= أدوات =================
+const $ = s => document.querySelector(s);
+const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const now = () => new Date().toISOString();
+const safeUrl = u => (typeof u === 'string' && (u.startsWith('https://') || u.startsWith('/_blob/'))) ? u : '';
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2800); }
+function burst(chars=['✦','✧','★']){
+  const cols=['#EBC85B','#DF755E','#8CB8A9','#3B57A0','#F2CEC4'];
+  for(let i=0;i<24;i++){ const s=document.createElement('span'); s.className='burst'; s.textContent=chars[i%chars.length]; s.style.color=cols[i%cols.length]; document.body.appendChild(s);
+    const a=Math.random()*Math.PI*2, r=110+Math.random()*170;
+    s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r-70}px)) scale(1.3) rotate(${Math.random()*140-70}deg)`,opacity:0}],{duration:1200+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove(); }
+}
+function ago(iso){ const m=Math.floor((Date.now()-new Date(iso))/60000); if(m<1)return 'هسا'; if(m<60)return `قبل ${m} د`; const h=Math.floor(m/60); if(h<24)return `قبل ${h} س`; return `قبل ${Math.floor(h/24)} يوم`; }
+const dayStr = iso => new Date(iso).toLocaleDateString('ar',{day:'numeric',month:'long'});
+
+// ================= البيانات =================
+let db=null, user=null, assets=null, isOwner=false;
+const DATA = {messages:[], songs:[], countdowns:[], events:[], stars:[]};
+const listeners = new Set();
+const onData = fn => listeners.add(fn);
+const emit = () => listeners.forEach(f => { try{ f(); }catch(e){ console.error(e); } });
+
+async function connect(){
+  db = BN.db; isOwner = (MODE === 'mine');
+  if(isOwner) assets = { upload: async f => ({ id:'', url: await BN.upload(f) }) };
+  if(BN.demo && !isOwner) $('#demoBar').hidden = false;
+  db.doc('site/settings').onSnapshot(s => { const d=s.exists?s.data():{}; SET = {...structuredClone(DEF), ...d, moods:{...DEF.moods, ...(d.moods||{})}}; applyTexts(); emit(); });
+  db.doc('look/state').onSnapshot(s => { if(s.exists){ const d=s.data(); const ok=x=>Array.isArray(x)?x.filter(k=>ACC.some(a=>a[0]===k)):[]; LOOK={bg:d.bg||'lemon', her:ok(d.her), me:ok(d.me)}; applyLook(); if(!$('#mine').hidden && tab==='look' && !busyTyping()) drawPanel(true); } });
+  for(const c of Object.keys(DATA)){
+    db.collection(c).orderBy('at','desc').limit(500).onSnapshot(s => { DATA[c] = s.docs.map(d => ({id:d.id, ...d.data()})); emit(); }, e => { console.warn(c, e); toast('في مشكلة بالاتصال'); });
+  }
+  route();
+}
+// إشعارات
+const toMe = (title, msg, prio=3) => BN.notify(CFG.TOPIC_ME, title, msg, prio);
+const toHer = (title, msg, prio=4) => BN.notify(CFG.TOPIC_HER, title, msg, prio, CFG.HER_URL || undefined);
+const NOTE = {tired:'كبست "أنا تعبانة"', notenough:'حاسة حالها مش كفاية', laugh:'بدها تضحك', miss:'مشتاقتلك', excited:'بدها إشي تستنّاه', needyou:'محتاجتك هسا', calm:'بتحاول تهدى', happy:'صار معها إشي حلو', free:'كتبتلك بالمساحة الحرة'};
+function canWriteHer(){ if(isOwner){ toast('هاي معاينة — ما انحفظ إشي'); return false; } return true; }
+async function write(fn){
+  try{ await fn(); return true; }
+  catch(e){ console.error(e); if(e && e.code==='quota_exceeded') toast('الموقع امتلى، لازم نمحى إشي قديم'); else if(e && e.code==='invalid_argument') toast('ما في صلاحية تكتبي هون'); else toast('ما زبطت، جربي كمان مرة'); return false; }
+}
+
+// ================= صفحتها =================
+function applyTexts(){
+  $('#brand').textContent = T('brand');
+  $('#hello').textContent = T('greeting').replaceAll('{name}', T('herName'));
+  $('#today').textContent = T('today');
+  $('#mainQ').textContent = T('mainQ'); $('#mainSub').textContent = T('mainSub');
+  $('#proudLbl').textContent = T('proud'); $('#jarLbl').textContent = T('jar');
+  $('#songsLbl').textContent = T('songs'); $('#starsLbl').textContent = T('stars');
+  document.title = T('brand');
+}
+let lastStars = -1;
+let homeTick=null;
+function renderSoon(){
+  const box=$('#soonBox'); if(!box) return;
+  const c = DATA.countdowns.filter(c=>c.target>now()).sort((a,b)=>a.target<b.target?-1:1)[0];
+  if(!c){ box.innerHTML=''; if(homeTick){clearInterval(homeTick);homeTick=null;} return; }
+  const left = () => { let s=Math.max(0,Math.floor((new Date(c.target)-Date.now())/1000)); const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60); return d>0?[d,d===1?'يوم':'يوم',h,'ساعة']:[h,'ساعة',m,'دقيقة']; };
+  const draw = () => { const [a,al,b,bl]=left(); const el=box.querySelector('.d'); if(el) el.innerHTML=`${a}<small> ${al}</small><br><span style="font-size:15px">${b}<small> ${bl}</small></span>`; };
+  box.innerHTML = `<button class="soon" id="soonBtn"><span class="ic">${ic('excited')}</span><span><small>جاي قريبًا</small><b>${esc(c.title)}</b></span><span class="d"></span></button>`;
+  box.querySelector('#soonBtn').onclick = openExcited;
+  draw(); if(homeTick) clearInterval(homeTick); homeTick=setInterval(draw, 30000);
+}
+function renderHerLive(){
+  renderSoon();
+  const n = DATA.stars.length;
+  $('#starCount').textContent = n;
+  if(lastStars>=0 && n>lastStars){ const p=$('#starsBtn'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+  lastStars = n;
+  // الأجوبة والنجوم الجديدة منها
+  const box = $('#inbox'); let h='';
+  for(const s of DATA.stars.filter(s=>s.giver==='me' && !s.seen)) h += `<div class="note"><div class="ic" style="background:var(--mus)">${ic('star')}</div><div><div class="lbl">${esc(T('signature'))} زادتلك نجمة</div><p>${esc(s.reason||'')}</p><button class="chip" data-st="${esc(s.id)}">شكرًا</button></div></div>`;
+  for(const e of DATA.events.filter(e=>e.reply && !e.seen)) h += `<div class="note"><div class="ic" style="background:${MOOD_COL[e.mood]||'var(--blush)'}">${ic(e.mood)}</div><div><div class="lbl">جواب من ${esc(T('signature'))} · على "${esc(moodLabel(e.mood))}"</div><p>${esc(e.reply)}</p><button class="chip" data-ev="${esc(e.id)}">${ic('heart').replace('class="i"','class="i" style="display:inline;vertical-align:-2px"')}</button></div></div>`;
+  box.innerHTML = h;
+  box.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { if(isOwner){ b.closest('.note').remove(); return; } burst(); b.disabled=true; await write(()=>db.doc('stars/'+b.dataset.st).update({seen:true})); });
+  box.querySelectorAll('[data-ev]').forEach(b => b.onclick = async () => { if(isOwner){ b.closest('.note').remove(); return; } b.disabled=true; await write(()=>db.doc('events/'+b.dataset.ev).update({seen:true})); });
+}
+onData(()=>{ if(!$('#her').hidden) renderHerLive(); });
+
+let tick=null;
+function openSheet(html){ if(tick){clearInterval(tick);tick=null;} const b=$('#sb'); b.innerHTML=html; paintIcons(b); $('#shade').classList.add('open'); b.parentElement.scrollTop=0; return b; }
+function closeSheet(){ $('#shade').classList.remove('open'); if(tick){clearInterval(tick);tick=null;} }
+$('#closeX').onclick = closeSheet;
+$('#shade').addEventListener('click', e => { if(e.target.id==='shade') closeSheet(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeSheet(); });
+const head = k => `<div class="head"><div class="ic" style="background:${MOOD_COL[k]}">${ic(k)}</div><h2>${esc(moodLabel(k))}</h2></div>`;
+
+function media(r){
+  const u = safeUrl(r.mediaUrl); if(!u) return '';
+  if(r.mediaType==='audio') return `<audio controls src="${esc(u)}"></audio>`;
+  if(r.mediaType==='video') return `<video controls playsinline src="${esc(u)}"></video>`;
+  return `<img src="${esc(u)}" alt="">`;
+}
+function showRandom(area, cat, lastId){
+  const rows = DATA.messages.filter(m => m.cat===cat);
+  if(!rows.length){ area.innerHTML = `<div class="empty">لسا ما في إشي هون… قريبًا</div>`; return; }
+  const r = pick(rows.length>1 ? rows.filter(x=>x.id!==lastId) : rows);
+  area.innerHTML = `<div class="paper">${media(r)}${r.text?`<p>${esc(r.text)}</p>`:''}<div class="sig">— ${esc(T('signature'))}</div></div>${rows.length>1?`<button class="again">كمان وحدة</button>`:''}`;
+  const a = area.querySelector('.again'); if(a) a.onclick = () => showRandom(area, cat, r.id);
+}
+async function logMood(k, text=''){
+  if(!canWriteHer()) return;
+  if(await write(()=>db.collection('events').add({mood:k, text, at:now(), reply:'', seen:false}))){
+    const prio = k==='needyou'?5 : ['miss','happy','free'].includes(k)?4:3;
+    toMe(`${T('herName')}: ${moodLabel(k)}`, NOTE[k] + (text && k!=='free' ? ' · كتبت إشي كمان' : ''), prio);
+  }
+}
+
+function openMoods(){
+  const b = openSheet(`<h2 class="st">${esc(T('mainQ'))}</h2><div class="moods">${MOOD_KEYS.map((k,i)=>`<button class="mood" data-k="${k}" style="background:${MOOD_COL[k]};animation-delay:${i*.04}s">${ic(k)}<span>${esc(moodLabel(k))}</span></button>`).join('')}</div>`);
+  b.querySelectorAll('.mood').forEach(el => el.onclick = () => choose(el.dataset.k));
+}
+function choose(k){
+  if(k==='needyou') return openWrite(k, 'بدك تحكيلي إشي؟ مش لازم', 'ابعتيلها', 'انبعت', 'خدي نفس، إنتِ مش لحالك', false);
+  if(k==='free') return openWrite(k, 'اكتبي اللي بقلبك، بيوصلها كرسالة', 'ابعتيلها', 'وصلت', 'رسالتك صارت عندها', false, 6);
+  if(k==='happy') return openWrite(k, 'شو صار؟ احكي ولو بكلمتين', 'شاركيها', 'يااااي', 'فرحتلك كثير', true);
+  logMood(k);
+  if(k==='calm') return openCalm();
+  if(k==='excited') return openExcited();
+  const b = openSheet(head(k)+'<div id="ma"></div>'); showRandom(b.querySelector('#ma'), k);
+}
+function openWrite(k, q, btn, done, sub, party, rows=3){
+  const b = openSheet(head(k)+`<div id="f"><p style="text-align:center;color:var(--soft);margin:0 0 10px">${esc(q)}</p><textarea class="in" id="t" rows="${rows}" placeholder="اكتبي هون…"></textarea><button class="go" id="send" style="background:${MOOD_COL[k]}">${esc(btn)}</button></div><div id="after"></div>`);
+  b.querySelector('#send').onclick = async e => {
+    const t = b.querySelector('#t').value.trim();
+    if(k==='free' && !t) return toast('اكتبي إشي أول');
+    e.target.disabled = true;
+    await logMood(k, t);
+    b.querySelector('#f').remove(); if(party) burst(['✦','●','★']);
+    const a = b.querySelector('#after'); a.innerHTML = `<div class="done">${esc(done)}<small>${esc(sub)}</small></div><div id="ma"></div>`;
+    if(DATA.messages.some(m=>m.cat===k)) showRandom(a.querySelector('#ma'), k);
+  };
+}
+function openExcited(){
+  const b = openSheet(head('excited')+'<div id="cds"></div><div id="ma"></div>');
+  const list = DATA.countdowns.filter(c => c.target > now()).sort((a,b)=>a.target<b.target?-1:1);
+  const box = b.querySelector('#cds');
+  if(!list.length) box.innerHTML = '<div class="empty">لسا ما في إشي بالعدّ… بس أكيد في إشي حلو جاي</div>';
+  else {
+    box.innerHTML = list.map((c,i)=>`<div class="cd"><b>${esc(c.title)}</b><div class="nums" id="n${i}"></div></div>`).join('');
+    const upd = () => list.forEach((c,i)=>{ let s=Math.max(0,Math.floor((new Date(c.target)-Date.now())/1000)); const d=Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60; const el=document.getElementById('n'+i); if(el) el.innerHTML=[[d,'يوم'],[h,'ساعة'],[m,'دقيقة'],[s,'ثانية']].map(([v,l])=>`<div>${v}<small>${l}</small></div>`).join(''); });
+    upd(); tick = setInterval(upd, 1000);
+  }
+  if(DATA.messages.some(m=>m.cat==='excited')) showRandom(b.querySelector('#ma'), 'excited');
+}
+function openCalm(){
+  const b = openSheet(`<h2 class="st">خلّينا نتنفّس سوا</h2><div class="breath"><i></i></div><div class="bl" id="bl"></div><div id="ma"></div>`);
+  const t0 = performance.now(), bl = b.querySelector('#bl');
+  const upd = () => { const t=((performance.now()-t0)/1000)%12; bl.textContent = t<4?'شهيق…':t<6?'خلّيه شوي…':'زفير…'; };
+  upd(); tick = setInterval(upd, 200);
+  if(DATA.messages.some(m=>m.cat==='calm')) showRandom(b.querySelector('#ma'), 'calm');
+}
+function openProud(){
+  const b = openSheet(`<div class="head"><div class="ic" style="background:var(--mus)">${ic('star')}</div><h2>شو عملتي؟</h2></div><div id="f"><p style="text-align:center;color:var(--soft);margin:0 0 10px">ولو إشي صغير، بتستاهلي نجمة</p><textarea class="in" id="t" rows="3" placeholder="اليوم أنا…"></textarea><button class="go" id="send" style="background:var(--mus)">زيدي نجمة</button></div><div id="after"></div>`);
+  b.querySelector('#send').onclick = async e => {
+    e.target.disabled = true; const reason = b.querySelector('#t').value.trim();
+    if(!canWriteHer()){ e.target.disabled=false; return; }
+    const ok = await write(()=>db.collection('stars').add({giver:'her', reason, at:now(), seen:true}));
+    if(!ok){ e.target.disabled=false; return; }
+    toMe(`${T('herName')} عملت إنجاز`, 'زادت نجمة لحالها', 4);
+    burst(); b.querySelector('#f').remove();
+    b.querySelector('#after').innerHTML = `<div class="done">نجمة جديدة<small>صار عندك ${DATA.stars.length} نجمة. فخورة فيكِ.</small></div>`;
+  };
+}
+function openStars(){
+  const b = openSheet(`<h2 class="st">${esc(T('stars'))}</h2><div id="sl"></div>`);
+  const draw = () => { const el=b.querySelector('#sl'); if(!el) return; const all=DATA.stars, mine=all.filter(s=>s.giver==='her').length;
+    el.innerHTML = `<div class="sum"><div><b>${all.length}</b>كلهن</div><div><b>${mine}</b>منّي</div><div><b>${all.length-mine}</b>من ${esc(T('signature'))}</div></div>` +
+    (all.map(s=>`<div class="si ${s.giver==='me'?'me':''}">${ic('star')}<div><div>${s.giver==='me'?`<b>من ${esc(T('signature'))}:</b> `:''}${esc(s.reason||'إنجاز')}</div><div class="w">${dayStr(s.at)}</div></div></div>`).join('') || '<div class="empty">أول نجمة مستنيتك</div>'); };
+  draw();
+}
+function openJar(){
+  const b = openSheet(`<h2 class="st">${esc(T('jar'))}</h2><p style="text-align:center;color:var(--soft);margin:-8px 0 12px">هزّيها</p><button class="jar" id="jar" aria-label="هزّي الجرّة">${ic('jar')}</button><div id="ma"></div>`);
+  let last=null; const jar=b.querySelector('#jar'), area=b.querySelector('#ma');
+  jar.onclick = () => { jar.classList.remove('shake'); void jar.offsetWidth; jar.classList.add('shake');
+    setTimeout(()=>{ const rows=DATA.messages.filter(m=>m.cat==='jar'); if(!rows.length){ area.innerHTML='<div class="empty">الجرّة فاضية هسا</div>'; return; }
+      const r=pick(rows.length>1?rows.filter(x=>x.id!==last):rows); last=r.id;
+      area.innerHTML = `<div class="paper">${media(r)}${r.text?`<p>${esc(r.text)}</p>`:''}<div class="sig">— ${esc(T('signature'))}</div></div>`; }, 550); };
+}
+function openSongs(){
+  const b = openSheet(`<h2 class="st">${esc(T('songs'))}</h2><div id="sl"></div>`);
+  b.querySelector('#sl').innerHTML = DATA.songs.map(s=>{ const u=safeUrl(s.url); return `<a class="song" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}><span class="ic">${ic('play')}</span><span><b>${esc(s.title)}</b><small>${esc(s.artist||'')}</small></span></a>`; }).join('') || '<div class="empty">لسا ما في أغاني</div>';
+}
+$('#mainBtn').onclick = openMoods; $('#proudBtn').onclick = openProud; $('#starsBtn').onclick = openStars; $('#starsBtn2').onclick = openStars; $('#jarBtn').onclick = openJar; $('#songsBtn').onclick = openSongs;
+
+// ================= صفحتي =================
+let tab='events', fCat='jar', editing=null;
+const CATS = [...MOOD_KEYS.filter(k=>k!=='excited' || true), 'jar'];
+function renderMine(){
+  const M = $('#mine');
+  if(!isOwner){ M.innerHTML = `<div class="gate"><h1>هاي الصفحة لصاحبة المكان بس</h1></div>`; return; }
+  const unseen = DATA.events.filter(e=>!e.reply).length;
+  if(!M.dataset.built){
+    M.dataset.built='1';
+    M.innerHTML = `<h1>صفحتي</h1><p class="sub">المساحة بينك وبين <span id="hn"></span>${CFG.HER_URL?` · <a href="${esc(CFG.HER_URL)}" target="_blank" rel="noopener">شوفي صفحتها</a>`:""}${BN.demo?" · وضع تجربة":""}</p>
+      <nav class="tabs" id="tabs">${[['events','شو صار'],['look','شكل المكان'],['texts','النصوص'],['messages','رسائل'],['stars','نجوم'],['countdowns','عدّ تنازلي'],['songs','أغاني']].map(([k,l])=>`<button data-t="${k}">${l}</button>`).join('')}</nav><div id="panel"></div>`;
+    M.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab=b.dataset.t; editing=null; drawPanel(true); });
+  }
+  M.querySelector('#hn').textContent = T('herName');
+  M.querySelectorAll('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t===tab); const old=b.querySelector('.badge'); if(old) old.remove(); if(b.dataset.t==='events' && unseen) b.insertAdjacentHTML('beforeend', `<span class="badge">${unseen}</span>`); });
+  drawPanel(false);
+}
+// ما نرسم من جديد وهي بتكتب
+function busyTyping(){ const a=document.activeElement; return a && $('#panel')?.contains(a) && a.matches('input,textarea,select'); }
+function drawPanel(force){
+  if(!force && busyTyping()) return;
+  const P = $('#panel'); if(!P) return;
+  ({events:pEvents, look:pLook, texts:pTexts, messages:pMessages, stars:pStars, countdowns:pCountdowns, songs:pSongs})[tab](P, force);
+  paintIcons(P);
+}
+onData(()=>{ if(!$('#mine').hidden) renderMine(); });
+
+function pLook(P){
+  otherTab(P);
+  const row = who => `<div class="accrow">${ACC.map(([k,l])=>`<button data-w="${who}" data-a="${k}" class="${(LOOK[who]||[]).includes(k)?'on':''}" aria-pressed="${(LOOK[who]||[]).includes(k)}">${ic(k)}<span>${l}</span></button>`).join('')}</div>`;
+  P.innerHTML = `<div class="card" style="text-align:center"><div data-buns style="display:flex;justify-content:center"></div><p class="hint" style="margin:8px 0 0">بيتغيّر عندها فورًا · وهي كمان بتقدر تزيّن الأرنبتين من جنبهن</p></div>
+    <div class="card"><h3>أرنبتك (الصفرا)</h3>${row('me')}<h3>أرنبتها (الخضرا)</h3>${row('her')}</div>
+    <div class="card"><h3>لون المكان</h3><div class="swatches">${BGS.map(([k,l,c])=>`<button data-bg="${k}" class="${LOOK.bg===k?'on':''}" style="background:${c}">${l}</button>`).join('')}</div></div>`;
+  P.querySelector('[data-buns]').innerHTML = bunniesSVG();
+  P.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>toggleAcc(b.dataset.w, b.dataset.a));
+  P.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{ setBg(b.dataset.bg); drawPanel(true); });
+}
+function pEvents(P){
+  P.innerHTML = DATA.events.map(e=>`<div class="card ev" style="--c:${MOOD_COL[e.mood]||'var(--line)'}">
+    <div class="row"><b>${esc(moodLabel(e.mood))}</b><span class="item meta" style="border:0;padding:0;margin-inline-start:auto">${ago(e.at)}</span></div>
+    ${e.text?`<p style="margin:6px 0;white-space:pre-wrap">"${esc(e.text)}"</p>`:''}
+    ${e.reply?`<div class="rep">${esc(e.reply)} <span class="meta" style="color:var(--soft);font-size:13px">${e.seen?'· شافته':'· لسا ما شافته'}</span></div>`
+      :`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><textarea class="in" rows="2" style="margin:0" placeholder="جواب قصير…" id="r-${esc(e.id)}"></textarea><button class="btn" data-r="${esc(e.id)}">ابعتي</button></div>`}
+  </div>`).join('') || '<div class="empty">لسا ما كبست على إشي</div>';
+  P.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { const id=b.dataset.r, t=$('#r-'+CSS.escape(id)).value.trim(); if(!t) return toast('اكتبي جواب أول'); b.disabled=true; if(await write(()=>db.doc('events/'+id).update({reply:t, replyAt:now(), seen:false}))){ toHer(`جواب من ${T('signature')}`, 'في جواب إلك ببيناتنا'); toast('انبعت'); $('#r-'+CSS.escape(id))?.blur(); drawPanel(true);} else b.disabled=false; });
+}
+
+const TEXT_FIELDS = [
+  ['herName','اسمها',''],['greeting','التحية فوق','{name} بيصير اسمها'],['today','جملة اليوم تحت التحية','غيّريها كل يوم إذا بدك'],
+  ['signature','توقيعك على الرسائل',''],['brand','اسم المكان',''],['mainQ','الزر الكبير',''],['mainSub','تحت الزر الكبير',''],
+  ['proud','زر الإنجاز',''],['jar','اسم الجرّة',''],['songs','اسم الأغاني',''],['stars','اسم النجوم',''],
+];
+let saveQ = Promise.resolve(), saveT=null, pending={};
+function queueSave(patch){
+  Object.assign(pending, patch); clearTimeout(saveT);
+  const el=$('#saved'); if(el) el.textContent='…';
+  saveT = setTimeout(()=>{ const p=pending; pending={}; saveQ = saveQ.then(async()=>{ const next={...SET, ...p, moods:{...SET.moods, ...(p.moods||{})}}; if(await write(()=>db.doc('site/settings').set(next))){ const el=$('#saved'); if(el) el.textContent='انحفظ ✓ · بيظهر عندها فورًا'; } }); }, 700);
+}
+function pTexts(P, force){
+  if(!force && P.dataset.k==='texts') return;
+  P.dataset.k='texts';
+  P.innerHTML = `<div class="card"><h3>شو بتشوف</h3><p class="hint">أي تغيير بينحفظ لحاله وبيظهر عندها فورًا.</p>
+    ${TEXT_FIELDS.map(([k,l,h])=>`<label class="f" for="x-${k}">${l}${h?` · <span style="opacity:.8">${h}</span>`:''}</label>${k==='today'?`<textarea class="in" rows="2" id="x-${k}" data-k="${k}"></textarea>`:`<input class="in" id="x-${k}" data-k="${k}">`}`).join('')}
+    </div><div class="card"><h3>أسماء الحالات</h3>${MOOD_KEYS.map(k=>`<label class="f" for="m-${k}">${esc(DEF.moods[k])}</label><input class="in" id="m-${k}" data-m="${k}">`).join('')}</div>
+    <p class="saved" id="saved"></p>`;
+  P.querySelectorAll('[data-k]').forEach(el => { el.value = T(el.dataset.k); el.oninput = () => queueSave({[el.dataset.k]: el.value}); });
+  P.querySelectorAll('[data-m]').forEach(el => { el.value = moodLabel(el.dataset.m); el.oninput = () => queueSave({moods:{[el.dataset.m]: el.value}}); });
+}
+const otherTab = P => { P.dataset.k=''; };
+
+function pMessages(P){
+  otherTab(P);
+  const rows = DATA.messages.filter(m=>m.cat===fCat);
+  P.innerHTML = `<div class="flt">${CATS.map(k=>`<button data-c="${k}" class="${k===fCat?'on':''}">${ic(k==='jar'?'jar':k)}<span>${esc(moodLabel(k))}</span></button>`).join('')}</div>
+   <div class="card"><h3>رسالة جديدة · ${esc(moodLabel(fCat))}</h3>
+     <textarea class="in" id="nt" rows="3" placeholder="الرسالة…"></textarea>
+     ${assets?`<label class="f" for="nf">صورة، تسجيل صوتي أو فيديو (اختياري)</label><input type="file" class="in" id="nf" accept="image/*,audio/*,video/*">`:''}
+     <button class="btn alt" id="add">إضافة</button></div>
+   <div class="card">${rows.map(r=>`<div class="item">${editing===r.id
+      ?`<div class="tx"><textarea class="in" rows="3" id="et">${esc(r.text||'')}</textarea><div class="row"><button class="btn" data-save="${esc(r.id)}">حفظ</button><button class="sm" data-cancel>✕</button></div></div>`
+      :`<div class="tx">${r.mediaType?`<span class="meta">[${r.mediaType==='audio'?'صوت':r.mediaType==='video'?'فيديو':'صورة'}]</span> `:''}${esc(r.text||'')}<div class="meta">${ago(r.at)}</div></div>
+        <button class="sm" data-edit="${esc(r.id)}" aria-label="تعديل">${ic('edit')}</button><button class="sm" data-del="${esc(r.id)}" aria-label="محي">${ic('trash')}</button>`}</div>`).join('') || '<div class="empty">ما في رسائل هون لسا</div>'}</div>`;
+  P.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { fCat=b.dataset.c; editing=null; drawPanel(true); });
+  P.querySelector('#add').onclick = async e => {
+    const text=$('#nt').value.trim(), f=$('#nf')?.files[0]; if(!text && !f) return toast('اكتبي إشي أو اختاري ملف');
+    e.target.disabled=true; let mediaUrl='', mediaType='', mediaId='';
+    if(f){ try{ const a=await assets.upload(f); mediaUrl=a.url; mediaId=a.id; mediaType=f.type.startsWith('audio')?'audio':f.type.startsWith('video')?'video':'image'; } catch(err){ console.error(err); toast('ما زبط رفع الملف'); e.target.disabled=false; return; } }
+    if(await write(()=>db.collection('messages').add({cat:fCat, text, mediaUrl, mediaType, mediaId, at:now()}))){ toast('انضافت'); drawPanel(true); } else e.target.disabled=false;
+  };
+  P.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { editing=b.dataset.edit; drawPanel(true); $('#et')?.focus(); });
+  P.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => { editing=null; drawPanel(true); });
+  P.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => { const t=$('#et').value.trim(); b.disabled=true; if(await write(()=>db.doc('messages/'+b.dataset.save).update({text:t}))){ editing=null; toast('انحفظت'); drawPanel(true);} else b.disabled=false; });
+  bindDel(P, 'messages');
+}
+function bindDel(P, col){
+  P.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if(!b.dataset.sure){ b.dataset.sure='1'; b.classList.add('warn'); b.textContent='متأكدة؟'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.classList.remove('warn'); b.innerHTML=ic('trash'); } }, 3000); return; }
+    b.disabled=true; if(await write(()=>db.doc(col+'/'+b.dataset.del).delete())) drawPanel(true);
+  });
+}
+function pStars(P){
+  otherTab(P);
+  const all=DATA.stars, mine=all.filter(s=>s.giver==='me').length;
+  P.innerHTML = `<div class="card"><h3>زيدلها نجمة</h3><p class="hint">لما تعمل إشي وهي مش شايفة قيمته</p><textarea class="in" id="why" rows="2" placeholder="لأنك…"></textarea><button class="btn mus" id="give">إضافة نجمة</button></div>
+    <div class="sum"><div><b>${all.length}</b>كلهن</div><div><b>${all.length-mine}</b>منها</div><div><b>${mine}</b>منك</div></div>
+    <div class="card">${all.map(s=>`<div class="item"><span class="ic" style="background:${s.giver==='me'?'var(--mus)':'var(--sage)'}">${ic('star')}</span><div class="tx">${esc(s.reason||'إنجاز')}<div class="meta">${s.giver==='me'?'منك':'منها'} · ${ago(s.at)}${s.giver==='me'?(s.seen?' · شافتها':' · لسا ما شافتها'):''}</div></div><button class="sm" data-del="${esc(s.id)}" aria-label="محي">${ic('trash')}</button></div>`).join('') || '<div class="empty">لسا ما في نجوم</div>'}</div>`;
+  P.querySelector('#give').onclick = async e => { const reason=$('#why').value.trim(); if(!reason) return toast('اكتبي السبب، هو أحلى جزء'); e.target.disabled=true; if(await write(()=>db.collection('stars').add({giver:'me', reason, at:now(), seen:false}))){ toHer(`${T('signature')} زادتلك نجمة`, 'افتحي بيناتنا وشوفي ليش'); burst(); toast('انضافت النجمة'); drawPanel(true);} else e.target.disabled=false; };
+  bindDel(P, 'stars');
+}
+function pCountdowns(P){
+  otherTab(P);
+  const rows=[...DATA.countdowns].sort((a,b)=>a.target<b.target?-1:1);
+  P.innerHTML = `<div class="card"><h3>إشي تستنّاه</h3><input class="in" id="ct" placeholder="مثلًا: طلعتنا عالبحر"><input class="in" type="datetime-local" id="cdt"><button class="btn alt" id="addc">إضافة</button></div>
+    <div class="card">${rows.map(r=>`<div class="item"><span class="ic" style="background:var(--sky)">${ic('excited')}</span><div class="tx">${esc(r.title)}<div class="meta">${new Date(r.target).toLocaleString('ar',{dateStyle:'medium',timeStyle:'short'})}${r.target<now()?' · خلص':''}</div></div><button class="sm" data-del="${esc(r.id)}" aria-label="محي">${ic('trash')}</button></div>`).join('') || '<div class="empty">ما في إشي لسا</div>'}</div>`;
+  P.querySelector('#addc').onclick = async e => { const t=$('#ct').value.trim(), d=$('#cdt').value; if(!t||!d) return toast('بدنا اسم وتاريخ'); e.target.disabled=true; if(await write(()=>db.collection('countdowns').add({title:t, target:new Date(d).toISOString(), at:now()}))){ toast('انضاف'); drawPanel(true);} else e.target.disabled=false; };
+  bindDel(P, 'countdowns');
+}
+function pSongs(P){
+  otherTab(P);
+  P.innerHTML = `<div class="card"><h3>أغنية جديدة</h3><input class="in" id="sti" placeholder="اسم الأغنية"><input class="in" id="sar" placeholder="المغني"><input class="in" id="sur" placeholder="رابط يوتيوب أو سبوتيفاي (https://…)" dir="ltr"><button class="btn alt" id="adds">إضافة</button></div>
+    <div class="card">${DATA.songs.map(s=>`<div class="item">${editing===s.id
+      ?`<div class="tx"><input class="in" id="e1" value="${esc(s.title)}"><input class="in" id="e2" value="${esc(s.artist||'')}"><input class="in" id="e3" value="${esc(s.url||'')}" dir="ltr"><div class="row"><button class="btn" data-save="${esc(s.id)}">حفظ</button><button class="sm" data-cancel>✕</button></div></div>`
+      :`<span class="ic" style="background:var(--coral);color:#fff">${ic('note')}</span><div class="tx"><b>${esc(s.title)}</b><div class="meta">${esc(s.artist||'')}</div></div><button class="sm" data-edit="${esc(s.id)}" aria-label="تعديل">${ic('edit')}</button><button class="sm" data-del="${esc(s.id)}" aria-label="محي">${ic('trash')}</button>`}</div>`).join('') || '<div class="empty">ما في أغاني لسا</div>'}</div>`;
+  P.querySelector('#adds').onclick = async e => { const title=$('#sti').value.trim(), artist=$('#sar').value.trim(), url=$('#sur').value.trim(); if(!title) return toast('اكتبي اسم الأغنية'); e.target.disabled=true; if(await write(()=>db.collection('songs').add({title, artist, url, at:now()}))){ toast('انضافت'); drawPanel(true);} else e.target.disabled=false; };
+  P.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { editing=b.dataset.edit; drawPanel(true); });
+  P.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => { editing=null; drawPanel(true); });
+  P.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => { b.disabled=true; if(await write(()=>db.doc('songs/'+b.dataset.save).update({title:$('#e1').value.trim(), artist:$('#e2').value.trim(), url:$('#e3').value.trim()}))){ editing=null; toast('انحفظت'); drawPanel(true);} else b.disabled=false; });
+  bindDel(P, 'songs');
+}
+
+// ================= التنقل =================
+function route(){
+  const mine = MODE === 'mine' && isOwner;
+  $('#her').hidden = mine; $('#mine').hidden = !mine;
+  $('#previewBar').hidden = true;
+  closeSheet();
+  if(mine) renderMine(); else { applyTexts(); renderHerLive(); }
+}
+
+paintIcons(); applyTexts(); applyLook();
+if(MODE === 'mine'){
+  $('#her').hidden = true;
+  const gate = document.createElement('div'); gate.className='gate';
+  gate.innerHTML = `<h1 style="margin:0 0 12px">صفحتي</h1><input class="in" type="password" inputmode="numeric" id="pin" placeholder="الرمز" style="max-width:220px;text-align:center"><br><button class="btn" id="enter">دخول</button>`;
+  document.body.prepend(gate);
+  const tryPin = async (p) => { if(await BN.sha('bn:'+p) === CFG.PIN_HASH){ try{ localStorage.setItem('bn-pin', p); }catch(e){} gate.remove(); connect(); return true; } return false; };
+  let saved=null; try{ saved = localStorage.getItem('bn-pin'); }catch(e){}
+  (saved ? tryPin(saved) : Promise.resolve(false)).then(ok => { if(ok) return;
+    $('#enter').onclick = async () => { if(!await tryPin($('#pin').value.trim())) toast('الرمز غلط'); };
+    $('#pin').onkeydown = e => { if(e.key==='Enter') $('#enter').click(); };
+  });
+} else { route(); connect(); }
+}
+</script>
+</body>
+</html>

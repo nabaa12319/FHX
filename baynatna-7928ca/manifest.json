@@ -1,0 +1,1 @@
+{"name": "بيناتنا", "short_name": "بيناتنا", "start_url": "./", "scope": "./", "display": "standalone", "dir": "rtl", "lang": "ar", "background_color": "#FFF3C9", "theme_color": "#FFF3C9", "icons": [{"src": "../bn-shared/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
