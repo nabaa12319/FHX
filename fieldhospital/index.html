@@ -594,7 +594,7 @@ async function flush(){
   flushing=true;
   while(G.pending.length){
     const {id,...row}=G.pending[0];
-    try{await fetch(G.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});
+    try{await fetch(G.url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});
       G.pending.shift();const h=G.history.find(x=>x.id===id);if(h)h.sent=true;save();sync={k:'saved'};}
     catch(e){sync={k:'failed',n:G.pending.length,err:true};break}
   }
@@ -762,9 +762,10 @@ const tName=(k,l)=>((T[l||G.lang]||T.en).fe||T.en.fe)[k];
 
 $('tNo').onclick=()=>{$('tdlg').classList.remove('on');talkInfo=null;toast(t('saved'))};
 $('tYes').onclick=()=>{$('tdlg').classList.remove('on');if(!talkInfo)return;const i=talkInfo;talkInfo=null;
-  C={id:Date.now(),visitId:i.visitId,hadTalk:i.hadTalk,group:i.group,contact:i.contact,created:i.created,visitors:i.visitors,people:Array(Math.max(0,i.visitors)).fill(0),
-     stage:'people',start:null,end:null,log:[],qs:[],cs:[],notes:'',lastG:''};
-  save();show('talk')};
+  /* the conversation is documented on the observation page; it gets the visit's details in the address */
+  const q=new URLSearchParams({v:i.visitId,g:i.group||'',c:i.contact||'',n:String(i.visitors||0),d:new Date(i.created).toLocaleDateString('en-GB')});
+  const go=()=>{location.href='observation.html?'+q};
+  let n=0;const wait=()=>{if(G.url&&G.pending.length&&n++<40){if(!flushing)flush();setTimeout(wait,100)}else go()};wait()};
 $('tback').onclick=()=>show('home');
 $('people').addEventListener('click',e=>{const b=e.target.closest('.pp');if(!b||!C)return;const i=+b.dataset.i;C.people[i]=(C.people[i]+1)%4;save();renderTalk()});
 $('pPlus').onclick=()=>{if(!C)return;C.people.push(0);save();renderTalk()};

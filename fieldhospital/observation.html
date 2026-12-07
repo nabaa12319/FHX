@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FHX Observation</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Noto+Sans+Hebrew:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the FHX Visits app, one page on. Same rules: Barlow + Noto Sans Hebrew 300, blue #0045bd, black text, Witness transitions.
+   IDEA: an observation sheet clipped behind the visit page: who watches, when it started and ended, and the words.
+   PICTURE: the word board, grouped by space alone, no headings.
+   COLOUR and TYPE: white ground, blue for time and active states, red for End. Same sizes as the visits app.
+   LAYOUT: logo and date, observer panel, time strip with Start/End, mode tabs, word groups, log. iPad 13". */
+:root{--blue:#0045bd;--pink:#ff99cc;--red:#E3242B;--ink:#161616;--line:#ececec;--card:#cfcfcf;--mute:#8b8b8b;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:300 17px/1.45 Barlow,'Noto Sans Hebrew',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--blue);outline-offset:2px}
+button:active{opacity:.8}
+[hidden]{display:none!important}
+.page{max-width:1080px;margin:0 auto;padding:12px max(22px,env(safe-area-inset-right,0px)) 50px max(22px,env(safe-area-inset-left,0px));animation:vin .2s ease}
+@keyframes vin{from{opacity:0}}
+@keyframes ilin{from{opacity:0;transform:translateY(-4px)}}
+.top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:var(--blue);color:#fff;margin:-12px -22px 0;padding:10px 22px;min-height:64px}
+.bk{display:inline-flex;align-items:center;gap:10px;height:40px;font-size:17px;color:#fff;text-decoration:none;justify-self:start}
+.bk svg{width:14px;height:16px;fill:#fff;transform:scaleX(-1)}
+.top .dt{font-size:16px;text-align:center}
+/* observer panel, as the visit fields */
+.fpanel{background:color-mix(in srgb,var(--blue) 9%,#fff);margin:0 -22px;padding:10px 22px;min-height:64px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.fld{display:flex;align-items:center;gap:12px;flex:1 1 320px;max-width:520px}
+.fld label{flex:none;font-size:16px}
+.fld{max-width:640px}
+.obsq{display:flex;gap:6px;flex:none}
+.obsq button{height:36px;padding:0 14px;border:.5px solid #000;border-radius:3px;background:#fff;font-size:16px}
+.obsq button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+#obs::placeholder{font-size:13px;color:#8b8b8b}
+input[type=text]{width:100%;border:1px solid var(--line);border-radius:3px;padding:7px 12px;font:inherit;font-size:18px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s}
+input[type=text]:focus{border-color:var(--card)}
+/* time strip */
+.strip{display:grid;grid-template-columns:170px minmax(0,1fr) auto;column-gap:28px;row-gap:10px;align-items:center;padding:18px 0 0}
+.cwrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.clock{font-size:56px;line-height:1.05;font-weight:300;font-variant-numeric:tabular-nums;color:var(--blue)}
+.clock.idle{color:var(--card)}
+.times{display:flex;flex-wrap:wrap;column-gap:28px;row-gap:2px;font-size:19px}
+.times b{font-weight:300;color:var(--blue);font-variant-numeric:tabular-nums}
+.times .dur b{color:var(--ink)}
+.times .sub{font-size:14px;color:var(--mute)}
+.vinfo{font-size:17px;color:var(--blue)}
+.sync{font-size:14px;color:var(--mute)}.sync.err{color:var(--red)}
+.btn{height:40px;padding:0 18px;font-size:16px;font-weight:300;border-radius:3px;border:.5px solid #000;background:#fff;color:#000;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.btn.main{background:var(--blue);border-color:transparent;color:#fff}
+.btn.danger{background:var(--red);border-color:transparent;color:#fff}
+/* switch and tools */
+.mode{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.mode .sp{flex:1}
+.notes{display:block;width:100%;min-height:140px;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+.editsec{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.btn.sm{height:34px;padding:0 14px;font-size:15px}
+.lnk{font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+/* words */
+.groups{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:0}
+/* one grid row per tone, so positive meets positive across both sides */
+.groups>.tc{padding:0 16px}
+.groups>.tc.act{background:color-mix(in srgb,var(--blue) 7%,#fff)}.groups>.tc.inf{background:color-mix(in srgb,var(--pink) 14%,#fff)}
+.groups>.tc.last{padding-bottom:16px;border-radius:0 0 6px 6px}
+.groups>.tc+.tc+.tc{border-top:1px solid rgba(255,255,255,.9)}
+.tc .none{font-size:14px;color:var(--mute);padding:0 0 10px}
+
+.gh{display:flex;align-items:center;gap:10px;font-size:20px;padding:12px 16px;border-radius:6px 6px 0 0}
+.gh{width:100%;text-align:start}
+.gh .gt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gh .gs{font-size:13px;line-height:1.3;font-weight:300}.gh .gs:empty{display:none}
+.gh.act .gs{color:rgba(255,255,255,.62)}.gh.inf .gs{color:rgba(22,22,22,.5)}
+.hrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 12px;align-items:center;margin:6px 0 4px}.hrow input{font-size:15px;padding:6px 10px}
+.gh .cv{margin-inline-start:auto;border-inline-width:6px;border-top-width:7px}
+.tone{padding:12px 0 8px;width:100%}
+.cell{padding:0 0 6px}
+.tone{display:flex;align-items:flex-start;gap:8px;font-size:15px;text-align:start;align-self:stretch}
+/* tone shades: positive light, in between the brand colour, negative deep */
+.pos{--b:#3f7ae0;--p:#ffb3d9}.mid{--b:#0045bd;--p:#f27cb9}.neg{--b:#002a78;--p:#c2337d}
+.ico{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--b);transition:background .2s}
+.inf .ico{background:var(--p)}
+.ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.inf .pos .ico svg{stroke:var(--ink)}
+
+.tone span{line-height:1.25;padding-top:2px}
+.cell{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.cell .w{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:6px 12px;text-align:start}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.editing .w{border-style:dashed;touch-action:none;cursor:grab}
+.w.dragging{opacity:.3}
+.w.ghost{position:fixed;z-index:20;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.18);background:#fff}
+.editing .tc.drop{outline:2px dashed var(--blue);outline-offset:-4px}
+.editing .w::after{content:"×";color:var(--red);margin-inline-start:6px}
+.tray{margin-top:14px;padding:14px 16px;background:color-mix(in srgb,var(--blue) 6%,#fff);border-radius:3px}
+.tray h3{margin:0 0 6px;font-size:16px;font-weight:400}
+.tray p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.tray .gone button{border:.5px dashed #9aa0ae;border-radius:3px;padding:4px 10px;margin:0 0 6px 6px;font-size:15px;color:var(--mute);background:#fff}
+.tray .gone button::before{content:"+ ";color:var(--blue)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.addrow input{flex:1 1 180px;width:auto;font-size:16px;padding:6px 12px}
+select{height:36px;border:1px solid var(--line);border-radius:3px;padding:0 8px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.paste{margin-top:12px}.paste summary{cursor:pointer;display:inline-block}.paste textarea{display:block;width:100%;min-height:90px;margin:8px 0;border:1px solid var(--line);border-radius:3px;padding:8px 10px;font:inherit;font-size:15px}
+.trayend{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.w{position:relative;border:.5px solid #000;border-radius:3px;padding:7px 10px;font-size:15px;line-height:1.3;background:#fff;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.w b{display:inline-block;min-width:18px;margin-inline-start:6px;padding:0 5px;border-radius:2px;background:var(--blue);color:#fff;font:400 13px/18px Barlow,sans-serif;text-align:center}
+.cell.act .w b{background:var(--b)}.cell.inf .w b{background:var(--p);color:var(--ink)}
+.groups .cell.act .w.hit{background:var(--b);border-color:transparent;color:#fff;opacity:1}
+.groups .cell.inf .w.hit{background:var(--p);border-color:transparent;color:var(--ink);opacity:1}
+.locked .w{cursor:default}
+/* blue words = what you see, pink words = interpretation; the switch lights up its own colour */
+.gh.act{background:var(--blue);color:#fff}.gh.inf{background:var(--pink);color:var(--ink)}
+.cell.act .w{border:1px solid var(--b);color:var(--b)}
+.cell.inf .w{border:1px solid var(--p);color:var(--ink)}
+.cell.act .w{background:#fff}
+.cell.inf .w{background:#fff}
+.gh,.w{transition:opacity .2s,background .2s,color .2s,border-color .2s}
+.editing .cell .w{opacity:1}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+/* closed fields: before and during the talk */
+.sec.fs{margin:20px 0 8px}
+.frow{display:flex;flex-wrap:wrap;gap:6px}
+.fb{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:.5px solid #000;border-radius:3px;background:#fff;font-size:15px;transition:background .2s,color .2s}
+.fb em{font-style:normal;color:var(--blue);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv{flex:none;width:0;height:0;border-inline:5px solid transparent;border-top:6px solid currentColor;opacity:.7;transition:transform .2s}
+.fb.on{background:var(--blue);border-color:var(--blue);color:#fff}.fb.on em{color:#fff}.fb.on .cv,.gh[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.fb.off{border-style:dashed;color:var(--mute)}
+.fb.add{border-style:dashed;color:var(--blue)}
+.fb.due{border-color:#f27cb9;animation:due 1.4s ease-in-out infinite}
+@keyframes due{50%{background:color-mix(in srgb,var(--pink) 40%,#fff)}}
+.fp{margin-top:8px;padding:12px 0;background:#fff;border-radius:3px;animation:ilin .2s ease}
+.fp input[type=text]{font-size:16px;padding:6px 12px}
+.fh{font-size:14px;color:var(--mute);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch{height:34px;padding:0 12px;border:.5px solid #000;border-radius:3px;background:#fff;font-size:15px}
+.ch.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.ch.x::after{content:"×";color:var(--red);margin-inline-start:6px}
+.scl,.cnt{display:flex;align-items:center;gap:6px;margin:4px 0}.scl>span,.cnt>span{width:96px;flex:none;font-size:15px}
+.dot{width:34px;height:34px;border-radius:50%;border:.5px solid #000;background:#fff;font:400 14px Barlow,sans-serif}
+.dot.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.cnt button{width:34px;height:34px;border:.5px solid #000;border-radius:3px;background:#fff;font-size:18px}
+.cnt b{min-width:34px;text-align:center;font:400 20px Barlow,sans-serif;color:var(--blue)}
+.qrow{display:flex;gap:8px}
+.fdur{margin-top:20px}.fdur .frow{align-items:center;column-gap:22px;row-gap:8px}
+.seg{display:inline-flex;border:.5px solid #000;border-radius:3px;overflow:hidden}
+.seg button{height:40px;padding:0 28px;font-size:16px;border-inline-start:.5px solid #000;transition:background .2s,color .2s}
+.seg button:first-child{border-inline-start:0}
+.seg button.sel{background:var(--blue);color:#fff}
+.seg button.due:not(.sel){animation:due 1.4s ease-in-out infinite}
+.qbtn{height:40px;padding:0 18px;font-size:16px;border:.5px solid #000;border-radius:3px;display:inline-flex;align-items:center;gap:10px}
+.qbtn b{font:400 14px Barlow,sans-serif;color:var(--blue)}
+.qbtn.sel{background:var(--blue);border-color:var(--blue);color:#fff}.qbtn.sel b{color:#fff}
+.fp .fsec{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:stretch}
+.fp .fsec+.fsec{margin-top:14px}
+.fsec .side{background:color-mix(in srgb,var(--blue) 9%,#fff);color:var(--blue);border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:10px 6px;font-size:16px;line-height:1.2;text-align:center}
+.fsec .side small{font-size:11px;color:var(--mute)}
+.fbody{align-self:center}
+.split{display:flex;height:48px;border-radius:3px;overflow:hidden}
+.split button{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:16px;min-width:110px;transition:flex .25s}
+.split button b{font:inherit}
+.sbar .split{height:34px}.sbar .split button{font-size:15px;min-width:90px}
+.sbar .hi .u{font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.split .s0{background:var(--pink);color:var(--ink)}.split .s1{background:var(--blue)}.split .s2{background:#3f7ae0}.split .s3{background:#5b6170}
+.splitf{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-top:6px}
+.splitf .u{font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.qtl{margin-top:12px}
+.qtl .it{display:grid;grid-template-columns:62px 14px minmax(0,1fr);gap:10px;align-items:start;padding:6px 0}
+.qtl .it span{font:400 14px Barlow,sans-serif;color:var(--blue);text-align:end;padding-top:2px;font-variant-numeric:tabular-nums}
+.qtl .it i{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:7px;position:relative}
+.qtl .it i::after{content:"";position:absolute;top:12px;inset-inline-start:4px;width:2px;height:calc(100% + 26px);background:color-mix(in srgb,var(--blue) 25%,#fff)}
+.qtl .it:last-child i::after{display:none}
+.qtl .it p{margin:0;font-size:17px}
+.fp .sub{margin:0 0 8px;font-size:16px;font-weight:400}
+/* colour bar: fixed columns, so every bar starts and ends in the same place */
+.sbar{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;align-items:center;gap:8px 12px}
+.sbar .nm{font-size:16px}
+.sbar .lo{font-size:16px;color:var(--ink);text-align:end}.sbar .hi{font-size:16px;color:var(--ink)}
+.bar5{display:flex;height:34px;border-radius:3px;overflow:hidden;border:.5px solid var(--card);background:#fff}
+.bar5 button{flex:1;border-inline-start:1px solid var(--line);font:400 13px Barlow,sans-serif;color:var(--card);transition:background .15s,color .15s}
+.bar5 button:first-child{border-inline-start:0}
+.bar5 button.lit{color:#fff;border-color:#fff}
+.bar5 button.lit:nth-child(1){background:#9db9ef}.bar5 button.lit:nth-child(2){background:#6f97e6}.bar5 button.lit:nth-child(3){background:#3f7ae0}.bar5 button.lit:nth-child(4){background:#0045bd}.bar5 button.lit:nth-child(5){background:#002a78}
+.k2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.k2 button{height:40px;padding:0 16px;border-radius:3px;border:.5px solid #000;background:#fff;font-size:16px;display:inline-flex;align-items:center;gap:10px}
+.k2 button b{font:400 14px Barlow,sans-serif;color:var(--blue)}
+.k2 .u{border:0;background:none;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+.ql{list-style:none;margin:10px 0 0;padding:0}
+.ql li{display:flex;gap:12px;padding:6px 0;border-top:1px solid #fff;font-size:16px}
+.ql li span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.fp .fsec{grid-template-columns:1fr}.sbar{grid-template-columns:90px minmax(0,1fr) 90px}.sbar .lo,.sbar .hi{font-size:14px}}
+.fgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fgl{font-size:18px;font-weight:400;color:var(--blue);margin-inline-end:4px}.fgl::after{content:':'}
+.fp .notes{min-height:120px}
+.therm{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:90px minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.tr b{font-weight:400;font-size:15px}
+.tr .lo{text-align:end;font-size:14px;color:var(--mute)}.tr .hi{font-size:14px;color:var(--mute)}
+.tr .dots{display:flex;gap:6px}
+.fedit{margin-top:8px;padding:12px 14px;border:1px dashed var(--card);border-radius:3px}
+.fedit .fp{background:#fff;border:1px solid var(--line)}
+/* log */
+.sec{display:flex;align-items:baseline;gap:16px;margin:34px 0 8px}
+.sec h2{margin:0;font-size:18px;font-weight:400;color:var(--blue)}
+.sec h2::after{content:':'}
+.sec .sp{flex:1}
+.sum{display:flex;gap:28px;font-size:17px;margin-bottom:10px}
+.sum b{font-weight:400}.sum .s1 b{color:var(--blue)}.sum .s2 b{color:#c2337d}
+table.log{width:100%;border-collapse:collapse;font-size:16px}
+.log th{font-size:14px;font-weight:400;text-align:start;padding:6px 8px;background:#f6f7f9}
+.log td{padding:7px 8px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.log tr{animation:ilin .25s ease}
+.log .n,.log .tm{color:var(--mute);font-size:14px;width:1%;white-space:nowrap}
+.log .tg{display:inline-block;padding:1px 8px;border-radius:3px;font-size:14px;background:var(--blue);color:#fff}
+.log .tg.mine{background:var(--pink);color:var(--ink)}
+.log .tg.o{background:#eef0f4;color:var(--ink)}
+.log .mt{color:var(--mute);font-size:14px}
+.log td:last-child{width:1%}
+.log button{font-size:18px;color:var(--mute);width:32px}
+.empty{font-size:15px;color:var(--mute);padding:6px 0}
+/* dialog */
+.dlg{position:fixed;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;padding:22px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.dlg.on{opacity:1;pointer-events:auto}
+.card{width:min(100%,560px);background:#fff;border:.5px solid var(--card);border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.1);padding:16px 18px}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:300}
+.card p{margin:0 0 12px;font-size:16px}
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:3px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+#toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;padding:10px 18px;border-radius:6px;background:var(--ink);color:#fff;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+@media(max-width:760px){.groups{grid-template-columns:minmax(0,1fr)}.groups>.act{order:1}.groups>.inf{order:2}.groups>.gh.inf{margin-top:18px}}
+@media(max-width:700px){.strip{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.times{justify-content:center}.log .tm{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><a class="bk" href="./"><svg viewBox="0 0 14 16" aria-hidden="true"><polygon points="14,0 14,16 0,8"/></svg>חזרה</a><span class="dt" id="date"></span></div>
+
+  <div class="fpanel"><div class="fld"><label for="obs">צופה</label><div class="obsq" id="obsq"></div><input type="text" id="obs" placeholder="שם הצופה" autocomplete="off" hidden></div><div class="times" id="times"></div><div class="vinfo" id="vinfo" hidden></div></div>
+
+
+  <div class="strip">
+    <div class="cwrap"><span class="clock idle" id="clock">00:00</span></div>
+    <span></span>
+    <div id="act"></div>
+  </div>
+
+  <div id="f-during" class="fdur"></div>
+
+  <div class="groups" id="groups"></div>
+  <p class="hint" id="hint"></p>
+
+  <div class="sec"><h2 id="logT">רישומים</h2><span class="sync" id="sync"></span><span class="sp"></span><button class="lnk" id="undo">ביטול אחרון</button><button class="lnk" id="copy">העתקה</button></div>
+  <div id="log"></div>
+
+  <div class="editsec"><button class="btn sm" id="editBtn">עריכת הרשימה</button> <button class="btn sm" data-fedit="during">עריכת הסעיפים</button></div>
+  <div id="fedit"></div>
+  <div id="tray"></div>
+</main>
+
+<div id="toast" role="status"></div>
+
+<script>
+{
+const GROUPS=[
+ 'סקרנות, פתיחות, הקשבה, קשב, התעניינות, נכונות, קבלה, הכלה, אמפתיה, הזדהות, אמון, גמישות, שאלנות, השתאות, התפעלות, רצון ללמוד, ענווה, צניעות',
+ 'השתתפות, יוזמה, שיתוף פעולה, הירתמות, התלהבות, מחויבות, עזרה, תמיכה, עידוד, נדיבות, הכרת תודה, הדדיות, אכפתיות, הסכמה שקטה',
+ 'אטימות, הסתגרות, התנתקות, אדישות, ניכור, קרירות, ריחוק, הימנעות, נסיגה, שתיקה, חוסר עניין, בריחה, הסטת מבט, אי־היענות',
+ 'ביטול, זלזול, התעלמות, התנשאות, פטרנות, ציניות, לעג, גיחוך, בוז, הקטנה, ספקנות, חשדנות, שיפוטיות',
+ 'התנגדות, סירוב, וכחנות, התנגחות, עקשנות, מרדנות, התרסה, ערעור, מחאה, עוינות, תוקפנות, פרובוקציה',
+ 'התגוננות, הצטדקות, הסברת יתר, הכחשה, האשמה, הסטה, השלכה, רציונליזציה, היעלבות, הומור מתגונן, קורבנות',
+ 'חוסר סבלנות, קוצר רוח, עצבנות, רוגז, תסכול, מתח, דריכות, להיטות, דחיפות, קטיעה, הפרעה, חרדה, הצפה',
+ 'השתלטות, הכתבה, ביקורתיות, תיקון מתמיד, הטפה, חוסר גמישות, תחרותיות, ניהול השיחה, דומיננטיות',
+ 'ריצוי, כניעה, צייתנות, ויתור, פסיביות, השלמה, תלות, חיקוי, הנהון אוטומטי',
+ 'בלבול, היסוס, ספק, אמביוולנטיות, חוסר החלטיות, אי־ודאות, קיפאון, הלם, מבוכה, ביישנות, חוסר ריכוז',
+ 'כנות, אותנטיות, חשיפה, פגיעות, ישירות, אומץ, הודאה, התנצלות, לקיחת אחריות, רפלקציה'
+].map(g=>g.split(', '));
+// words you can point at: something said or done that anyone in the room would see or hear
+// the blue side: concrete actions, what a camera would catch. Every abstract word above sits on the pink side
+const ACTW={
+ pos:['שאל/ה שאלה','ענה/תה לשאלה','הנהן/ה','חייך/ה','צחק/ה עם אחרים','שמר/ה על קשר עין','הוסיף/ה רעיון','סיפר/ה סיפור אישי','שיתף/ה רגש','אמר/ה תודה','התנצל/ה','הודה/תה בטעות','הסכים/ה בקול','אמר/ה "נכון" או "בדיוק"','הצטרף/ה לשיחה מיוזמתו/ה','ביקש/ה הסבר נוסף','עזר/ה למישהו','רשם/ה או צילם/ה'],
+ mid:['היסס/ה לפני שענה/תה','שתק/ה רגע ארוך','ענה/תה בקצרה','חזר/ה על שאלה','החליף/ה מבטים','דיבר/ה בשקט עם מישהו','צחק/ה במבוכה','שינה/תה נושא','זז/ה במקום'],
+ neg:['שתק/ה','הסיט/ה מבט','הסתכל/ה בטלפון','הסתכל/ה בשעון','פיהק/ה','שילב/ה ידיים','נשען/ה אחורה','גלגל/ה עיניים','לחש/ה בצד','צחק/ה על מישהו','קטע/ה','דיבר/ה במקביל','הרים/ה קול','התווכח/ה','נאנח/ה בקול','צחק/ה בזמן שמישהו דיבר','דיבר/ה בשם כולם','חזר/ה שוב ושוב על אותה טענה','חלק/ה על מה שנאמר','הצדיק/ה את עצמו/ה','האשים/ה מישהו','לא ענה/תה לשאלה','הנהן/ה בלי להקשיב','יצא/ה מהחדר']
+};
+const ACT=new Set(Object.values(ACTW).flat());
+const LN={said:'מה רואים בפועל',mine:'פרשנות',ev:'רגע',ph:'שלב',pulse:'אווירה',q:'ציטוט',cnt:'כמה דיברו'};
+const lay=l=>LN[l]?l:'said';
+const isWord=e=>{const l=lay(e.l);return l==='said'||l==='mine'};
+const KEY='fhx-observation-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({obs:'',start:null,end:null,log:[],notes:'',f:{},hints:null,layer:'said',extra:[],hidden:[],ov:{},closed:[],armed:false},S||{});
+if(!S.ov||typeof S.ov!=='object'||!S.ovV2){S.ov={};S.ovV2=true}
+S.armed=false;
+const BASE=[...GROUPS.flat(),...ACT];
+if(S.keep){S.hidden=[...new Set([...S.hidden,...BASE.filter(w=>!S.keep.includes(w))])];delete S.keep}
+S.extra=S.extra.map(x=>typeof x==='string'?{w:x,a:false,t:'pos'}:x);
+// the extra items: what she fills before the talk and taps during it. Their setup is editable and saved like the word list
+const KN={one:'בחירה אחת',text:'טקסט',num:'מספר',scales:'דירוג 1–5, פעם אחת',pre:'בחירה שנרשמת עם המילה',event:'כפתורים שנרשמים בזמן',counts:'מונים',phase:'שלבים',pulse:'מדחום 1–5',quote:'ציטוט',notes:'כתיבה חופשית'};
+// a thermometer line is written "name: what 1 means / what 5 means"
+const pscale=x=>{const [n,rest]=String(x).split(':');const [lo,hi]=(rest||'').split('/');return {n:n.trim(),lo:(lo||'').trim(),hi:(hi||'').trim()}};
+const HASO=new Set(['one','scales','pre','event','counts','phase','pulse']);
+const NEWK=['scales','pulse','counts','one','text','num','notes','quote','pre','event'];const STN={before:'לפני',during:'בזמן',after:'אחרי'};
+const SIDE={pulse:'כל 5 דקות',scales:'בתחילת השיחה',counts:'לחיצה מוסיפה אחד',quote:'נשמר עם הזמן בשיחה',notes:'בסוף התצפית'};
+const sideNote=f=>f.k==='scales'?(f.st==='after'?'התרשמות בסוף השיחה':f.st==='before'?'התרשמות בתחילת השיחה':''):(SIDE[f.k]||'');
+const KH={pre:'נרשם יחד עם המילה הבאה שתלחצי.',event:'כל לחיצה נרשמת בטבלה עם הזמן בשיחה.',phase:'לחצי כשעוברים שלב. כל מילה נרשמת עם השלב שלה.',pulse:'',scales:'',quote:'הציטוט נרשם בטבלה עם הזמן בשיחה.'};
+const DEF=[
+ {id:'mood',st:'before',n:'מצב הרוח הקבוצתי בכניסה',k:'scales',o:['אנרגיה: עייפות / אנרגיה','פתיחות: סגירות / פתיחות','סקרנות: אדישות / סקרנות','מתח: רוגע / מתח','אמון: חשדנות / אמון','נכונות לשיחה: חוסר נכונות לדבר / נכונות לדבר']},
+ {id:'temp',st:'during',n:'מדחום קבוצתי',k:'pulse',o:['מעורבות: ניתוק / מעורבות','פתיחות: סגירות / פתיחות','מתח: רוגע / מתח רב']},
+ {id:'talk',st:'during',n:'כמה דיברו',k:'counts',o:['דיברו','שתקו']},
+ {id:'quote',st:'during',n:'ציטוטים',k:'quote'},
+ {id:'moodout',st:'after',n:'מצב הרוח הקבוצתי ביציאה',k:'scales',o:['אנרגיה: עייפות / אנרגיה','פתיחות: סגירות / פתיחות','סקרנות: אדישות / סקרנות','מתח: רוגע / מתח','אמון: חשדנות / אמון','נכונות לשיחה: חוסר נכונות לדבר / נכונות לדבר']},
+ {id:'notes',st:'after',n:'סיכום והתרשמות',k:'notes'}
+];
+const FKEY='fhx-observation-fields-9';
+const cleanCfg=a=>Array.isArray(a)&&a.length?a.filter(f=>f&&f.id&&f.n&&KN[f.k]&&['before','during','after'].includes(f.st)).map(f=>{const o={id:String(f.id),st:f.st,n:String(f.n),k:f.k};if(HASO.has(f.k))o.o=Array.isArray(f.o)?f.o.map(String):[];if(f.ph)o.ph=String(f.ph);if(f.off)o.off=true;if(f.custom)o.custom=true;if(f.once)o.once=true;return o}):null;
+let CFG;try{CFG=cleanCfg(JSON.parse(localStorage.getItem(FKEY)))}catch(e){}
+if(!CFG)CFG=JSON.parse(JSON.stringify(DEF));
+const saveCfg=()=>{try{localStorage.setItem(FKEY,JSON.stringify(CFG))}catch(e){}};
+const F=id=>CFG.find(f=>f.id===id);
+let fedit=null,fsnap=null,wasDue=false,lastK=null;const openF={before:null,during:null},fsel={before:null,during:null};
+const HINTS={act:'מה שנאמר או נעשה בחדר, מה שכל אחד היה רואה או שומע',inf:'איך אני מבינה את מה שקורה, מה נראה לי שעומד מאחורי זה'};
+const hint=c=>(S.hints&&typeof S.hints[c]==='string')?S.hints[c]:HINTS[c];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(S.start&&S.end&&typeof queueSoon==='function')queueSoon()};
+const hm=t=>new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+const dur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):p(m))+':'+p(x)};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1700)};
+const ICON={'+':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg>','~':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5c1.6-3.6 3.4-3.6 5.3 0s3.7 3.6 5.4 0 3.6-3.6 5.3 0"/></svg>','−':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>'};
+const TONES=[['pos','+','חיובי',[0,1,10]],['mid','~','ביניים',[9]],['neg','−','שלילי',[2,3,4,5,6,7,8]]];
+const isAct=w=>{const o=S.ov[w];if(o&&typeof o.a==='boolean')return o.a;return ACT.has(w)||S.extra.some(x=>x.w===w&&x.a)};
+const ovT=w=>S.ov[w]&&S.ov[w].t;
+const shown=w=>!S.hidden.includes(w);
+// a tone row: the original groups that belong to it, then the words she added to it
+const homeT=w=>{for(const [k,,,ix] of TONES){if(ix.some(i=>GROUPS[i].includes(w))||ACTW[k].includes(w))return k}return null};
+const rowGroups=(t,ix)=>[...ix.map(i=>GROUPS[i].filter(w=>shown(w)&&(!ovT(w)||ovT(w)===t))),ACTW[t].filter(w=>shown(w)&&(!ovT(w)||ovT(w)===t)),BASE.filter(w=>shown(w)&&ovT(w)===t&&homeT(w)!==t),S.extra.filter(x=>x.t===t&&shown(x.w)).map(x=>x.w)];
+// move a word to another side and/or tone row
+function moveWord(w,side,tone){const x=S.extra.find(y=>y.w===w);if(x){x.a=side==='act';x.t=tone}else S.ov[w]={a:side==='act',t:tone};renderWords()}
+const allShown=()=>[...BASE,...S.extra.map(x=>x.w)].filter(shown);
+let editing=false,snap=null;
+const running=()=>S.start&&!S.end;
+/* ===== link to the visit + Google Sheet in Drive =====
+   The visits page opens this page with the visit's details in the address (?v=id&g=group&c=contact&n=visitors&d=date).
+   When the observation ends, everything goes to its own Google Sheet (a separate file in Drive).
+   Fields filled after End (exit mood, summary) are sent again a few seconds after each change; the sheet replaces the old rows. */
+const OBS_URL='';   // the /exec link of the observations sheet (Apps Script web app)
+const VISITS_URL='https://script.google.com/macros/s/AKfycbyTPjPdu1t8vuNdmLlmAZeZ1xRKAx1zlfwylLK8v3uni4EcPC5eFXb4tRhY-UpMK4-0/exec';
+const PKEY='fhx-observation-pending';
+let flushing=false,qT=null;
+(function takeVisit(){
+  const q=new URLSearchParams(location.search);const v=q.get('v');if(!v)return;
+  const visit={id:v,group:q.get('g')||'',contact:q.get('c')||'',visitors:+q.get('n')||0,date:q.get('d')||''};
+  if(S.visit&&S.visit.id===v)return;
+  if(S.start&&!S.end)return;                        // an observation is running: keep it
+  if(S.start&&S.end)queueObs();                      // the last one is finished: make sure it is sent, then start clean
+  Object.assign(S,{start:null,end:null,log:[],notes:'',f:{},armed:false,visit});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+})();
+function showVisit(){const v=S.visit,el=$('vinfo');if(!v||!(v.group||v.visitors)){el.hidden=true;return}
+  el.hidden=false;el.textContent=[v.group,v.visitors?v.visitors+' מבקרים':''].filter(Boolean).join(' · ')}
+const pend=()=>{try{return JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){return {}}};
+const setPend=p=>{try{localStorage.setItem(PKEY,JSON.stringify(p))}catch(e){}};
+function payload(){
+  const tin=e=>S.start?dur(e.t-S.start):'';
+  const words=l=>{const c={};S.log.filter(e=>lay(e.l)===l).forEach(e=>c[e.w]=(c[e.w]||0)+1);return Object.entries(c).map(([w,n])=>n>1?w+' ×'+n:w).join(', ')};
+  const v=S.visit||{};
+  return {type:'obs',id:String(S.start),visitId:v.id||'',date:v.date||new Date(S.start).toLocaleDateString('en-GB'),
+    group:v.group||'',contact:v.contact||'',visitors:v.visitors||'',observer:S.obs||'',
+    start:hm(S.start),end:S.end?hm(S.end):'',duration:S.end?dur(S.end-S.start):'',
+    nSaid:S.log.filter(e=>lay(e.l)==='said').length,nMine:S.log.filter(e=>lay(e.l)==='mine').length,
+    wordsSaid:words('said'),wordsMine:words('mine'),
+    fields:CFG.filter(f=>!f.off&&f.k!=='quote'&&f.k!=='notes').map(f=>[STN[f.st]+' · '+f.n,fsum(f)]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n'),
+    quotes:S.log.filter(e=>e.l==='q').map(e=>tin(e)+'  ״'+e.w+'״').join('\n'),
+    notes:S.notes||'',
+    log:S.log.map((e,i)=>({n:i+1,tin:tin(e),tm:hm(e.t),ph:e.ph||'',w:e.w,type:isWord(e)?LN[lay(e.l)]:(e.fn||LN[e.l]||''),pre:e.pre?Object.values(e.pre).join(' · '):''}))};
+}
+function queueObs(){if(!S.start)return;const p=pend();p[String(S.start)]=payload();setPend(p);flushObs()}
+function queueSoon(){clearTimeout(qT);qT=setTimeout(queueObs,3000)}
+async function flushObs(){
+  const p=pend(),ids=Object.keys(p);if(!ids.length||flushing){showSync();return}
+  if(!OBS_URL){showSync();return}
+  flushing=true;
+  for(const id of ids){
+    try{await fetch(OBS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p[id])});
+      const now=pend();if(JSON.stringify(now[id])===JSON.stringify(p[id]))delete now[id];setPend(now);}
+    catch(e){break}
+  }
+  flushing=false;showSync();
+}
+function showSync(){const n=Object.keys(pend()).length,el=$('sync');
+  el.classList.toggle('err',n>0);
+  el.textContent=n?(OBS_URL?'ממתין לשליחה לגיליון':'אין עדיין קישור לגיליון התצפיות'):(S.end?'נשמר בגיליון':'');}
+// the conversation happened: tick it on the visit, so its price includes the conversation
+function tickVisit(){const v=S.visit;if(!v||!v.id)return;
+  try{fetch(VISITS_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'tick',visitId:v.id})})}catch(e){}}
+
+
+function tick(){
+  const c=$('clock');
+  if(!S.start){c.textContent='00:00';c.classList.add('idle');return}
+  c.classList.remove('idle');c.textContent=dur((S.end||Date.now())-S.start);
+  const pf=CFG.find(f=>f.k==='pulse'&&!f.off),due=!!pf&&isDue(pf);
+  const b=pf&&document.querySelector(`[data-tab="${pf.st}"]`);if(b)b.classList.toggle('due',due);
+  if(due&&!wasDue)toast('הזמן למדחום. לחצי על "'+STN[pf.st]+'"');wasDue=due;
+}
+function isDue(f){return f.k==='pulse'&&!fedit&&running()&&Date.now()-(S.f.lastPulse||S.start)>=300000}
+function fsum(f){
+  const v=S.f[f.id];
+  switch(f.k){
+    case 'text':case 'one':case 'pre':case 'phase':return v||'';
+    case 'num':return v?String(v):'';
+    case 'scales':return v?f.o.map(pscale).filter(c=>v[c.n]).map(c=>c.n+' '+v[c.n]).join(' · '):'';
+    case 'counts':return v?f.o.map(x=>x+' '+(v[x]||0)).join(' · '):'';
+    case 'event':case 'quote':{const n=S.log.filter(e=>e.fid===f.id).length;return n?String(n):''}
+    case 'pulse':{const last={};S.log.filter(e=>e.fid===f.id).forEach(e=>{last[e.sc]=e.v});return f.o.map(pscale).filter(c=>last[c.n]).map(c=>c.n+' '+last[c.n]).join(' · ')}
+    case 'notes':return S.notes.trim()?'✓':'';
+  }
+  return '';
+}
+function fpanel(f){
+  const v=S.f[f.id],id=esc(f.id);
+  const chips=(attr,sel)=>`<div class="chips">${f.o.map((x,i)=>`<button class="ch${sel(x)?' sel':''}" ${attr}="${id}" data-i="${i}">${esc(x)}</button>`).join('')||'<span class="fh">אין אפשרויות. הוסיפי בעריכה.</span>'}</div>`;
+  const bars=(attr,cur)=>`<div class="sbar">${f.o.map((x,i)=>{const c=pscale(x),n0=cur(c.n);return `<span class="lo">${esc(c.lo)}</span><div class="bar5">${[1,2,3,4,5].map(n=>`<button class="${n0&&n<=n0?'lit':''}" ${attr}="${id}" data-i="${i}" data-n="${n}" aria-label="${esc(c.n)} ${n}">${n}</button>`).join('')}</div><span class="hi">${esc(c.hi)}</span>`}).join('')}</div>`;
+  switch(f.k){
+    case 'text':return `<input type="text" data-ft="${id}" value="${esc(v||'')}" placeholder="${esc(f.ph||'')}" autocomplete="off">`;
+    case 'num':return `<div class="cnt"><button data-fn="${id}" data-d="-1" aria-label="פחות">−</button><b>${v||0}</b><button data-fn="${id}" data-d="1" aria-label="יותר">+</button></div>`;
+    case 'one':case 'pre':case 'phase':return chips('data-fc',x=>v===x);
+    case 'event':return chips('data-fev',()=>false);
+    case 'scales':return bars('data-fs',n=>v&&v[n]);
+    case 'counts':return `<div class="split">${f.o.map((x,i)=>{const n=(v&&v[x])||0;return `<button class="s${i}" style="flex:${n||1}" data-fk="${id}" data-i="${i}" data-d="1">${esc(x)} <b>${n}</b></button>`}).join('')}</div><div class="splitf"><span>הפס מראה במבט אחד אם רוב הקבוצה דיברה או שתקה.</span><button class="u" data-fkundo="${id}">ביטול אחרון</button></div>`;
+    case 'pulse':{const since=S.f.lastPulse||0,cur={};S.log.filter(e=>e.fid===f.id&&e.t>=since-1).forEach(e=>{cur[e.sc]=e.v});
+      const cf=CFG.filter(x=>x.k==='counts'&&!x.off&&x.st===f.st);
+      return bars('data-fp',n=>cur[n]).replace(/<\/div>$/,cf.map(c=>{const cv=S.f[c.id]&&S.f[c.id]._r===S.f.lastPulse&&S.f.lastPulse?S.f[c.id]:{};
+        return `<span class="lo"></span><div class="split">${c.o.map((x,i)=>{const n=cv[x]||0;return `<button class="s${i}" style="flex:${n||1}" data-fk="${esc(c.id)}" data-i="${i}">${esc(x)} <b>${n}</b></button>`}).join('')}</div><span class="hi"><button class="u" data-fkundo="${esc(c.id)}">ביטול</button></span>`}).join('')+'</div>')}
+    case 'notes':return `<textarea class="notes" data-fnotes="1" placeholder="מה ראית בקבוצה, איך הייתה השיחה, מה בלט, מה חשוב לזכור">${esc(S.notes)}</textarea>`;
+    case 'quote':{const q=S.log.filter(e=>e.fid===f.id);return `<div class="qrow"><input type="text" id="q-${id}" placeholder="מה נאמר" autocomplete="off"><button class="btn sm" data-fq="${id}">שמירה</button></div>${q.length?`<div class="qtl">${q.map(e=>`<div class="it"><span>${S.start?dur(e.t-S.start):hm(e.t)}</span><i></i><p>״${esc(e.w)}״</p></div>`).join('')}</div>`:''}`}
+  }
+  return '';
+}
+function renderFields(st){
+  st='during';const ed=!!fedit;
+  document.querySelectorAll('[data-fedit]').forEach(b=>b.hidden=ed);
+  const ORD={before:0,during:1,after:2};
+  // the row under the clock: before, during, after, each a labelled group of closed buttons. Editing lives at the bottom of the page
+  const row=(edit,op)=>{const list=CFG.filter(f=>edit||!f.off).sort((a,b)=>ORD[a.st]-ORD[b.st]);
+    const fbtn=f=>{const sm=edit?'':fsum(f),on=op===f.id;
+      return `<button class="fb${f.off?' off':''}${on?' on':''}${!edit&&isDue(f)?' due':''}" ${edit?'data-fe':'data-fo'}="${esc(f.id)}" aria-expanded="${on}">${esc(f.n)}${sm?`<em>${esc(sm)}</em>`:''}<i class="cv"></i></button>`};
+    return '<div class="frow">'+Object.entries(STN).map(([k,n])=>{const g=list.filter(f=>f.st===k);return g.length?`<div class="fgrp"><span class="fgl">${n}</span>${g.map(fbtn).join('')}</div>`:''}).join('')
+      +(edit?`<button class="fb add${op==='__new'?' on':''}" data-fe="__new">+ סעיף חדש</button>`:'')+'</div>'};
+  const tab=openF[st],QT=CFG.filter(f=>f.k==='quote'&&!f.off);
+  const inTab=k=>CFG.filter(f=>f.st===k&&f.k!=='quote'&&!f.off);
+  const due=k=>inTab(k).some(isDue);
+  const nq=S.log.filter(e=>QT.some(f=>f.id===e.fid)).length;
+  let top=`<div class="frow"><div class="seg">${Object.entries(STN).filter(([k])=>inTab(k).length).map(([k,n])=>`<button class="${tab===k?'sel':''}${due(k)?' due':''}" data-tab="${k}" aria-expanded="${tab===k}">${n}</button>`).join('')}</div><span style="flex:1"></span>`
+    +(QT.length?`<button class="qbtn${tab==='quote'?' sel':''}" data-tab="quote" aria-expanded="${tab==='quote'}">ציטוטים${nq?`<b>${nq}</b>`:''}</button>`:'')+'</div>';
+  let list=tab==='quote'?QT:tab?inTab(tab):[];if(list.some(f=>f.k==='pulse'))list=list.filter(f=>f.k!=='counts');
+  if(list.length)top+=`<div class="fp">${list.map(f=>`<div class="fsec"><div class="side">${esc(f.n)}${sideNote(f)?`<small>${sideNote(f)}</small>`:''}</div><div class="fbody">${fpanel(f)}</div></div>`).join('')}</div>`;
+  $('f-during').innerHTML=top;
+  const op=fsel[st],f=F(op);let h='';
+  if(ed){h=row(true,op);
+    let p='';
+    if(op==='__new')p=`<div class="fp"><div class="addrow"><input type="text" id="fnN" placeholder="שם הסעיף" aria-label="שם הסעיף"><select id="fnS" aria-label="מתי">${Object.entries(STN).map(([k,n])=>`<option value="${k}"${k==='during'?' selected':''}>${n}</option>`).join('')}</select><select id="fnK" aria-label="סוג">${NEWK.map(k=>`<option value="${k}">${KN[k]}</option>`).join('')}</select><button class="btn sm" data-fnew="${st}">הוספה</button></div></div>`;
+    else if(f)p=`<div class="fp"><div class="addrow"><input type="text" data-fname="${esc(f.id)}" value="${esc(f.n)}" aria-label="שם הסעיף"><span class="fh" style="margin:0">${KN[f.k]}</span></div>`
+      +(HASO.has(f.k)?`<p class="fh">לחיצה על אפשרות מורידה אותה.${f.k==='pulse'||f.k==='scales'?' שורה חדשה כותבים כך: שם: מה זה 1 / מה זה 5':''}</p><div class="chips" style="margin-top:6px">${f.o.map((x,i)=>`<button class="ch x" data-fx="${esc(f.id)}" data-i="${i}">${esc(x)}</button>`).join('')}</div><div class="addrow"><input type="text" id="foN" placeholder="אפשרות חדשה" aria-label="אפשרות חדשה"><button class="btn sm" data-fadd="${esc(f.id)}">הוספה</button></div>`:'')
+      +`<div class="trayend"><button class="lnk" data-foff="${esc(f.id)}" style="margin-inline-end:auto">${f.off?'החזרה לדף':'הסתרה מהדף'}</button>${f.custom?`<button class="lnk" data-fdel="${esc(f.id)}">מחיקת הסעיף</button>`:''}</div></div>`;
+    h=`<div class="fedit">${h}${p}<p class="fh">לחיצה על סעיף פותחת אותו לעריכה. סעיף מוסתר מופיע בקו מקווקו.</p><div class="trayend"><button class="lnk" data-freset style="margin-inline-end:auto">חזרה לסעיפים המקוריים</button><button class="btn sm" data-fcancel>ביטול</button><button class="btn sm main" data-fsave>שמירה</button></div></div>`;
+  }
+  $('fedit').innerHTML=h;
+}
+const renderAllFields=()=>renderFields();
+function updSum(f){const b=document.querySelector(`[data-fo="${f.id}"]`);if(!b)return;let em=b.querySelector('em');const s=fsum(f);if(!em&&s){em=document.createElement('em');b.insertBefore(em,b.querySelector('.cv'))}if(em){em.textContent=s;em.hidden=!s}}
+// one log row per round for the talk count, updated as she taps
+function cntLog(f,v){const txt=f.o.map(o=>o+' '+(v[o]||0)).join(' · ');const prev=S.log.findLast(e=>e.fid===f.id&&e.t>=v._r);if(prev)prev.w=txt;else logEv('cnt',txt,f)}
+const needRun=()=>toast(S.end?'התצפית הסתיימה':'קודם לוחצים על "התחלת תצפית"');
+const logEv=(l,w,f,x)=>{S.log.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),w,l,fid:f.id,fn:f.n},x||{}));save()};
+function renderTime(){
+  let t='';
+  if(S.start)t+=`<span>התחלה <b>${hm(S.start)}</b></span>`;
+  if(S.end)t+=`<span>סיום <b>${hm(S.end)}</b></span><span class="dur">משך <b>${dur(S.end-S.start)}</b></span>`;
+  if(!S.start)t='<span class="sub">התצפית עוד לא התחילה</span>';
+  $('times').innerHTML=t;
+  $('act').innerHTML=!S.start?'<button class="btn main" id="startB">התחלת תצפית</button>'
+    :running()?'<button class="btn danger" id="endB">End · סיום</button>'
+    :`<button class="btn" id="newB">${S.armed?'לחצי שוב לתצפית חדשה':'תצפית חדשה'}</button>`;
+  tick();
+}
+function renderWords(){
+  const cnt={};S.log.forEach(e=>{if(isWord(e))cnt[e.w]=(cnt[e.w]||0)+1});
+  const btn=w=>`<button class="w" data-w="${esc(w)}">${esc(w)}</button>`;
+  // solid colour bands on top; then one grid row per tone, so the same tone sits at the same height on both sides
+  const SIDES=[['act','מה רואים בפועל',isAct],['inf','פרשנות',w=>!isAct(w)]];
+  const rows=TONES.map(([k,ic,n,ix])=>{const all=rowGroups(k,ix).flat();return SIDES.map(([c,,pick])=>all.filter(pick))});
+  const allShut=TONES.every(([k])=>S.closed.includes(k));
+  let h=SIDES.map(([c,title])=>`<button class="gh ${c}" data-all="1" aria-expanded="${!allShut}"><span class="gt"><span>${title}</span><small class="gs">${esc(hint(c))}</small></span><i class="cv"></i></button>`).join('');
+  TONES.forEach(([k,ic,n],ti)=>{const shut=S.closed.includes(k)&&!editing;
+    SIDES.forEach(([c],j)=>{const ws=rows[ti][j];
+      h+=`<div class="tc ${c} ${k}${ti===TONES.length-1?' last':''}" data-side="${c}" data-row="${k}"><button class="tone ${k}" data-tone="${k}" aria-expanded="${!shut}"><span class="ico">${ICON[ic]}</span><span>${n}</span></button>`
+        +(shut?'':ws.length?`<div class="cell ${c} ${k}">${ws.map(btn).join('')}</div>`:'<div class="none">אין מילים כאן</div>')+'</div>'})});
+  $('groups').className='groups'+(editing?' editing':running()?'':' locked');
+  $('groups').innerHTML=h;
+  $('editBtn').hidden=editing;
+  const gone=[...BASE,...S.extra.map(x=>x.w)].filter(w=>!shown(w));
+  $('tray').innerHTML=editing?`<div class="tray"><h3>עריכת הרשימה</h3><p>הסבר קטן ליד כל כותרת:</p><div class="hrow"><label for="hAct">מה רואים בפועל</label><input type="text" id="hAct" value="${esc(hint('act'))}" placeholder="${esc(HINTS.act)}"><label for="hInf">פרשנות</label><input type="text" id="hInf" value="${esc(hint('inf'))}" placeholder="${esc(HINTS.inf)}"></div><p style="margin-top:14px">גררי מילה לצד השני או לשורה אחרת כדי להעביר אותה. לחיצה על מילה מורידה אותה. המילים שהורדו נמצאות כאן, ולחיצה מחזירה אותן.</p>
+    <div class="gone">${gone.map(w=>`<button data-r="${esc(w)}">${esc(w)}</button>`).join('')||'<p>לא הורדו מילים.</p>'}</div>
+    <div class="addrow"><input type="text" id="addW" placeholder="מילה חדשה" aria-label="מילה חדשה"><select id="addA" aria-label="עמודה"><option value="0">פרשנות</option><option value="1">מה רואים בפועל</option></select><select id="addT" aria-label="שורה"><option value="pos">חיובי</option><option value="mid">ביניים</option><option value="neg">שלילי</option></select><button class="btn sm" id="addB">הוספה</button></div>
+    <details class="paste"><summary class="lnk">הדבקת רשימה מדף המילים</summary><textarea id="pasteIn" placeholder="מילים מופרדות בפסיקים"></textarea><button class="btn sm" id="pasteB">החלה</button></details>
+    <div class="trayend"><button class="lnk" id="allB" style="margin-inline-end:auto">חזרה לרשימה המלאה</button><button class="lnk" id="ovB">החזרת הסידור המקורי</button><button class="btn sm" id="cancelB">ביטול השינויים</button><button class="btn sm main" id="saveB">שמירה</button></div></div>`:'';
+  $('hint').textContent=!S.start?'לחצי על "התחלת תצפית" כדי להתחיל לרשום.':S.end?'התצפית הסתיימה. הרישומים נשמרו למטה.':'';
+}
+function renderLog(){
+  $('logT').textContent='רישומים';
+  const nS=S.log.filter(e=>lay(e.l)==='said').length,nM=S.log.filter(e=>lay(e.l)==='mine').length,nO=S.log.length-nS-nM;
+  const hasPh=S.log.some(e=>e.ph);
+  const tag=e=>isWord(e)?`<span class="tg ${lay(e.l)}">${LN[lay(e.l)]}</span>`:`<span class="tg o">${esc(e.fn||LN[e.l])}</span>`;
+  const what=e=>(e.l==='q'?'״'+esc(e.w)+'״':esc(e.w))+(e.pre?`<span class="mt"> · ${Object.values(e.pre).map(esc).join(' · ')}</span>`:'');
+  $('log').innerHTML=(S.log.length?`<table class="log"><thead><tr><th>#</th><th>זמן בשיחה</th><th class="tm">שעה</th>${hasPh?'<th>שלב</th>':''}<th>מה נרשם</th><th>סוג</th><th></th></tr></thead><tbody>${S.log.map((e,i)=>`<tr><td class="n">${i+1}</td><td class="n">${S.start?dur(e.t-S.start):''}</td><td class="tm">${hm(e.t)}</td>${hasPh?`<td class="n">${esc(e.ph||'')}</td>`:''}<td>${what(e)}</td><td>${tag(e)}</td><td><button data-del="${e.id}" aria-label="מחיקת הרישום">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">עוד אין רישומים. כל מילה שתלחצי עליה תיכנס לכאן כשורה, כמו בגיליון.</p>');
+}
+const render=()=>{renderTime();renderAllFields();renderWords();renderLog();showVisit();showSync()};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(d.fedit){fedit='during';fsnap=JSON.stringify(CFG);fsel.during=null;renderAllFields();return}
+  if(d.tab){openF.during=openF.during===d.tab?null:d.tab;renderFields();return}
+  if(d.fkundo){const f=F(d.fkundo),v=S.f[f.id];if(lastK&&lastK.id===f.id&&v&&v._r===lastK.r){v[lastK.x]=Math.max(0,(v[lastK.x]||0)-1);lastK=null;cntLog(f,v);save();renderFields();renderLog()}return}
+  if(d.fe){fsel.during=fsel.during===d.fe?null:d.fe;renderFields();return}
+  if(d.fc){const f=F(d.fc),x=f.o[+d.i];
+    if(f.k==='phase'){if(!running())return needRun();if(S.f[f.id]===x)return;S.f[f.id]=x;logEv('ph',x,f);renderLog();toast('שלב: '+x)}
+    else S.f[f.id]=S.f[f.id]===x?'':x;
+    save();renderFields(f.st);return}
+  if(d.fev){if(!running())return needRun();const f=F(d.fev),x=f.o[+d.i];logEv('ev',x,f);renderFields(f.st);renderLog();toast('נרשם: '+x);return}
+  if(d.fs){const f=F(d.fs),x=pscale(f.o[+d.i]).n,n=+d.n,v=S.f[f.id]||{};v[x]=v[x]===n?0:n;S.f[f.id]=v;save();renderFields(f.st);return}
+  if(d.fp){if(!running())return needRun();const f=F(d.fp),c=pscale(f.o[+d.i]),n=+d.n;
+    if(!isDue(f)&&S.f.lastPulse&&Date.now()-S.f.lastPulse<300000){const prev=S.log.findLast(e=>e.fid===f.id&&e.sc===c.n&&e.t>=S.f.lastPulse);if(prev){prev.v=n;prev.w=c.n+' '+n;save();renderFields(f.st);renderLog();return}}
+    else S.f.lastPulse=Date.now();
+    logEv('pulse',c.n+' '+n,f,{v:n,sc:c.n});save();wasDue=false;renderFields(f.st);renderLog();return}
+  if(d.fn){const f=F(d.fn);S.f[f.id]=Math.max(0,(+S.f[f.id]||0)+ +d.d);save();renderFields(f.st);return}
+  if(d.fk){if(!running())return needRun();const f=F(d.fk),x=f.o[+d.i],pf=CFG.find(y=>y.k==='pulse'&&!y.off);
+    if(!S.f.lastPulse||(pf&&isDue(pf))){S.f.lastPulse=Date.now();wasDue=false}
+    let v=S.f[f.id];if(!v||v._r!==S.f.lastPulse)v={_r:S.f.lastPulse};v[x]=(v[x]||0)+1;S.f[f.id]=v;lastK={id:f.id,x,r:v._r};
+    cntLog(f,v);save();renderFields();renderLog();return}
+  if(d.fq){if(!running())return needRun();const f=F(d.fq),x=$('q-'+f.id).value.trim();if(!x)return;logEv('q',x,f);renderFields(f.st);renderLog();toast('הציטוט נשמר');return}
+  if(d.fx){const f=F(d.fx);f.o.splice(+d.i,1);renderFields(f.st);return}
+  if(d.fadd){const f=F(d.fadd),v=$('foN').value.trim();if(!v||f.o.includes(v))return;f.o.push(v);renderFields(f.st);$('foN').focus();return}
+  if(d.foff){const f=F(d.foff);f.off=!f.off;renderFields(f.st);return}
+  if(d.fdel){const f=F(d.fdel);CFG=CFG.filter(x=>x!==f);fsel.during=null;renderFields();return}
+  if(d.fnew){const n=$('fnN').value.trim(),k=$('fnK').value;if(!n)return;const f={id:'c'+Date.now().toString(36),st:$('fnS').value,n,k,custom:true};if(HASO.has(k))f.o=[];CFG.push(f);fsel.during=f.id;renderFields();return}
+  if(d.freset!==undefined){CFG=JSON.parse(JSON.stringify(DEF));fsel.during=null;renderFields();return}
+  if(d.fcancel!==undefined){CFG=JSON.parse(fsnap);fedit=null;renderAllFields();toast('השינויים בוטלו');return}
+  if(d.fsave!==undefined){fedit=null;saveCfg();renderAllFields();pushFields();return}
+  if(t.id==='startB'){S.start=Date.now();S.end=null;save();render();return}
+  if(t.id==='endB'){S.end=Date.now();save();render();queueObs();tickVisit();toast('התצפית הסתיימה · '+dur(S.end-S.start));return}
+  if(t.id==='newB'){if(!S.armed){S.armed=true;renderTime();return}clearTimeout(qT);queueObs();Object.assign(S,{start:null,end:null,log:[],notes:'',f:{},armed:false,visit:null});openF.before=openF.during=null;save();render();return}
+  if(t.dataset.all){S.closed=TONES.every(([k])=>S.closed.includes(k))?[]:TONES.map(([k])=>k);save();renderWords();return}
+  if(t.dataset.tone){const k=t.dataset.tone;S.closed=S.closed.includes(k)?S.closed.filter(x=>x!==k):[...S.closed,k];save();renderWords();return}
+  if(t.id==='editBtn'){snap=JSON.stringify({h:S.hidden,x:S.extra,n:S.hints,o:S.ov});editing=true;renderWords();return}
+  if(t.id==='saveB'){editing=false;save();renderWords();pushWords();return}
+  if(t.id==='pasteB'){const v=$('pasteIn').value;const ws=[...new Set(v.split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean))];if(!ws.length)return;ws.filter(w=>!BASE.includes(w)&&!S.extra.some(x=>x.w===w)).forEach(w=>S.extra.push({w,a:false,t:'pos'}));S.hidden=[...BASE,...S.extra.map(x=>x.w)].filter(w=>!ws.includes(w));renderWords();toast(ws.length+' מילים. לחצי "שמירה".');return}
+  if(t.id==='cancelB'){const o=JSON.parse(snap);S.hidden=o.h;S.extra=o.x;S.hints=o.n;S.ov=o.o||{};editing=false;renderWords();toast('השינויים בוטלו');return}
+  if(t.id==='addB'){const v=$('addW').value.trim();if(!v)return;if(BASE.includes(v)||S.extra.some(x=>x.w===v)){S.hidden=S.hidden.filter(x=>x!==v)}else{S.extra.push({w:v,a:$('addA').value==='1',t:$('addT').value})}renderWords();toast('נוספה "'+v+'"');return}
+  if(t.id==='allB'){S.hidden=[];renderWords();return}
+  if(t.id==='ovB'){S.ov={};renderWords();toast('הסידור חזר למקור. לחצי "שמירה".');return}
+  if(t.dataset.r){S.hidden=S.hidden.filter(x=>x!==t.dataset.r);renderWords();return}
+  if(t.classList.contains('w')&&editing){if(dragJust)return;S.hidden.push(t.dataset.w);renderWords();return}
+  if(t.classList.contains('w')){
+    if(!running()){toast(S.end?'התצפית הסתיימה':'קודם לוחצים על "התחלת תצפית"');return}
+    const w=t.dataset.w,en={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:Date.now(),w,l:isAct(w)?'said':'mine'};
+    const pre={};CFG.filter(f=>f.k==='pre'&&!f.off&&S.f[f.id]).forEach(f=>{pre[f.n]=S.f[f.id];if(f.once)S.f[f.id]=''});if(Object.keys(pre).length)en.pre=pre;
+    const phf=CFG.find(f=>f.k==='phase'&&!f.off);if(phf&&S.f[phf.id])en.ph=S.f[phf.id];
+    S.log.push(en);save();renderFields('during');renderWords();renderLog();
+    const nb=[...document.querySelectorAll('.w')].find(x=>x.dataset.w===w);if(nb){nb.classList.add('hit');setTimeout(()=>nb.classList.remove('hit'),220)}
+    return}
+  if(t.dataset.del){S.log=S.log.filter(x=>x.id!==t.dataset.del);save();renderAllFields();renderWords();renderLog();return}
+  if(t.id==='undo'){if(S.log.pop()){save();renderAllFields();renderWords();renderLog();toast('הרישום האחרון בוטל')}return}
+  if(t.id==='copy'){
+    const lines=[`צופה: ${S.obs||'—'}`,`תאריך: ${$('date').textContent}`];
+    if(S.start)lines.push(`התחלה: ${hm(S.start)}`);if(S.end)lines.push(`סיום: ${hm(S.end)}`,`משך: ${dur(S.end-S.start)}`);
+    const tm=x=>S.start?dur(x.t-S.start):hm(x.t);
+    const info=CFG.filter(f=>!f.off&&['text','one','num','scales','counts'].includes(f.k)).map(f=>[f.n,fsum(f)]).filter(x=>x[1]);
+    if(info.length)lines.push('',...info.map(([n,v])=>`${n}: ${v}`));
+    ['said','mine'].forEach(l=>{const it=S.log.filter(x=>lay(x.l)===l);if(it.length)lines.push('',`${LN[l]} (${it.length})`,...it.map(x=>`${tm(x)}  ${x.w}${x.pre?' · '+Object.values(x.pre).join(' · '):''}${x.ph?'  ['+x.ph+']':''}`))});
+    const oth=S.log.filter(x=>!isWord(x));if(oth.length)lines.push('',`רגעים ושלבים (${oth.length})`,...oth.map(x=>`${tm(x)}  ${x.fn||LN[x.l]}: ${x.w}`));
+    if(S.notes.trim())lines.push('','סיכום והתרשמות',S.notes.trim());
+    try{navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('הועתק'),()=>toast('ההעתקה לא הצליחה'))}catch(err){toast('ההעתקה לא הצליחה')}
+    return}
+});
+// drag a word between sides and rows while editing (pointer events, so it works with a finger on the iPad)
+let drag=null,dragJust=false;
+const dropAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest('#groups .tc')};
+document.addEventListener('pointerdown',e=>{if(!editing)return;const b=e.target.closest('#groups .w');if(!b)return;drag={w:b.dataset.w,x:e.clientX,y:e.clientY,el:b,g:null}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+  if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;const g=drag.el.cloneNode(true);g.classList.add('ghost');g.style.width=drag.el.offsetWidth+'px';document.body.appendChild(g);drag.g=g;drag.el.classList.add('dragging')}
+  e.preventDefault();drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';
+  const tc=dropAt(e.clientX,e.clientY);document.querySelectorAll('#groups .tc.drop').forEach(x=>x!==tc&&x.classList.remove('drop'));if(tc)tc.classList.add('drop');
+  if(e.clientY<70)scrollBy(0,-14);else if(e.clientY>innerHeight-70)scrollBy(0,14)},{passive:false});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();d.el.classList.remove('dragging');
+  const tc=e&&e.type==='pointerup'?dropAt(e.clientX,e.clientY):null;document.querySelectorAll('#groups .tc.drop').forEach(x=>x.classList.remove('drop'));
+  dragJust=true;setTimeout(()=>dragJust=false,60);
+  if(tc){const side=tc.dataset.side,row=tc.dataset.row;if(isAct(d.w)!==(side==='act')||!rowOf(d.w,row)){moveWord(d.w,side,row);toast('"'+d.w+'" עברה. לחצי "שמירה".')}}};
+const rowOf=(w,row)=>{const tn=TONES.find(x=>x[0]===row);return tn&&rowGroups(row,tn[3]).flat().includes(w)};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+const OBS=['נבאא','ערין','איה'];
+const isOther=()=>S.obsO||(S.obs&&!OBS.includes(S.obs));
+const drawObs=()=>{const o=isOther();$('obsq').innerHTML=OBS.map(n=>`<button class="${!o&&S.obs===n?'sel':''}" data-obs="${n}">${n}</button>`).join('')+`<button class="${o?'sel':''}" data-obs-other>מישהי</button>`;const i=$('obs');i.hidden=!o;i.value=o?S.obs:''};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-obs],[data-obs-other]');if(!b)return;if(b.hasAttribute('data-obs-other')){const on=!isOther();S.obsO=on;S.obs='';save();drawObs();if(on)$('obs').focus();return}S.obsO=false;S.obs=S.obs===b.dataset.obs?'':b.dataset.obs;save();drawObs()});
+$('obs').value=S.obs;
+$('obs').addEventListener('input',e=>{S.obs=e.target.value;S.obsO=true;save()});
+drawObs();
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;
+  if(id==='addW')$('addB').click();
+  else if(id==='foN')document.querySelector('[data-fadd]').click();
+  else if(id==='fnN')document.querySelector('[data-fnew]').click();
+  else if(id.startsWith('q-'))document.querySelector(`[data-fq="${id.slice(2)}"]`).click();});
+document.addEventListener('input',e=>{const d=e.target.dataset;
+  if(e.target.id==='hAct'||e.target.id==='hInf'){S.hints={act:$('hAct').value,inf:$('hInf').value};save();document.querySelectorAll('.gh').forEach(g=>{const c=g.classList.contains('act')?'act':'inf';const sm=g.querySelector('.gs');if(sm)sm.textContent=hint(c)})}
+  if(d.ft){const f=F(d.ft);S.f[f.id]=e.target.value;save();updSum(f)}
+  if(d.fnotes){S.notes=e.target.value;save();const f=CFG.find(x=>x.k==='notes');if(f)updSum(f)}
+  if(d.fname){const f=F(d.fname);f.n=e.target.value;document.querySelectorAll(`[data-fo="${f.id}"],[data-fe="${f.id}"]`).forEach(b=>b.firstChild.textContent=f.n)}});
+$('date').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+setInterval(()=>{if(running())tick()},1000);
+// the word list lives in the artifact's database, so it survives updates and is the same on every iPad
+let DB=null;
+const WREF='settings/words',FREF='settings/fields-v9';
+async function pushFields(){
+  if(!DB){toast('הסעיפים נשמרו במכשיר הזה בלבד');return}
+  try{await DB.doc(FREF).set({fields:CFG});toast('הסעיפים נשמרו')}catch(e){toast('השמירה לא הצליחה. נסי שוב.')}
+}
+async function pushWords(){
+  if(!DB){toast('הרשימה נשמרה במכשיר הזה בלבד');return}
+  try{await DB.doc(WREF).set({hidden:S.hidden,extra:S.extra,ov2:S.ov,hints:{act:hint('act'),inf:hint('inf')}});toast('הרשימה נשמרה')}
+  catch(e){toast('השמירה לא הצליחה. נסי שוב.')}
+}
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    DB=await window.claude.use('db');if(!DB)return;
+    const snap=await DB.doc(WREF).get();
+    if(snap.exists){const d=snap.data()||{};if(!editing){{S.ov={}};if(d.ov2&&typeof d.ov2==='object'){S.ov={};Object.entries(d.ov2).forEach(([w,o])=>{if(o&&['pos','mid','neg'].includes(o.t))S.ov[w]={a:!!o.a,t:o.t}})}if(d.hints&&typeof d.hints==='object')S.hints={act:String(d.hints.act??HINTS.act),inf:String(d.hints.inf??HINTS.inf)};S.hidden=Array.isArray(d.hidden)?d.hidden.map(String):[];S.extra=Array.isArray(d.extra)?d.extra.filter(x=>x&&x.w).map(x=>({w:String(x.w),a:!!x.a,t:['pos','mid','neg'].includes(x.t)?x.t:'pos'})):[];save();renderWords()}}
+    else if(S.hidden.length||S.extra.length)await DB.doc(WREF).set({hidden:S.hidden,extra:S.extra});
+  }catch(e){}
+  try{
+    if(!DB)return;
+    const fs=await DB.doc(FREF).get();
+    if(fs.exists){const c=cleanCfg((fs.data()||{}).fields);if(c&&!fedit){CFG=c;saveCfg();renderAllFields()}}
+  }catch(e){}
+})();
+render();
+flushObs();
+window.addEventListener('online',flushObs);
+}
+</script>
+</body>
+</html>

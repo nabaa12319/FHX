@@ -118,6 +118,8 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     if (d.type === 'talk') { writeTalk_(ss, d); return ContentService.createTextOutput('ok'); }
+    // the observation page: a conversation happened for this visit → tick it, so the price adds the conversation
+    if (d.type === 'tick') { tickVisit_(ss, d.visitId); return ContentService.createTextOutput('ok'); }
     if (!ss.getSheetByName(VISITS) || !ss.getSheetByName(SETTINGS)) setup();
     const v = ss.getSheetByName(VISITS);
     const st = ss.getSheetByName(SETTINGS);
@@ -212,15 +214,17 @@ function writeTalk_(ss, d) {
   t.getRange(r, 1, 1, row.length).setValues([row]);
 
   // the visit had a conversation after all → tick it there, so its price adds the conversation
-  if (d.visitId) {
-    const v = ss.getSheetByName(VISITS);
-    const n = v ? v.getLastRow() - 1 : 0;
-    if (n > 0) {
-      const ids = v.getRange(2, 16, n, 1).getDisplayValues();
-      const i = ids.findIndex(x => x[0] === String(d.visitId));
-      if (i >= 0) v.getRange(i + 2, COL_TALK).setValue('כן');
-    }
-  }
+  tickVisit_(ss, d.visitId);
+}
+
+function tickVisit_(ss, visitId) {
+  if (!visitId) return;
+  const v = ss.getSheetByName(VISITS);
+  const n = v ? v.getLastRow() - 1 : 0;
+  if (n < 1) return;
+  const ids = v.getRange(2, 16, n, 1).getDisplayValues();
+  const i = ids.findIndex(x => x[0] === String(visitId));
+  if (i >= 0) v.getRange(i + 2, COL_TALK).setValue('כן');
 }
 
 // price = visitors × ticket + conversation (only the total shows)
