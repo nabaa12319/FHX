@@ -165,6 +165,8 @@ body.demo-on #visit .top{top:42px}
 .disp{margin:12px 0 16px;background:#fff;border-radius:8px;padding:10px 10px 8px;color:var(--blue);display:flex;flex-direction:column;align-items:center;gap:2px}
 .disp small{font-size:13px}
 .disp b{font-weight:300;font-size:36px;line-height:1.05;font-variant-numeric:tabular-nums}
+.disp{width:100%}
+.numlnk{margin-top:10px}
 .slot{height:5px;margin:0 22px;background:#fff;border-radius:3px 3px 0 0}
 .paper{position:relative;width:96px;margin-top:0;padding:8px 0 10px;background:#fff;color:var(--blue);border:2px solid var(--blue);border-top:0;border-radius:0 0 6px 6px;text-align:center;transition:transform .2s,opacity .2s}
 .paper .pn{display:block;font-size:26px;line-height:1.05;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -379,11 +381,12 @@ textarea:focus{border-color:var(--card)}
         <div class="call" id="alert" role="alert" hidden></div>
         <div class="mbody">
           <div class="mhead"><span data-t="takeHead"></span></div>
-          <div class="disp"><small data-t="next"></small><b id="nextNum"></b></div>
+          <button class="disp" id="numDisp" data-ta="changeNum"><small data-t="next"></small><b id="nextNum"></b></button>
           <div class="slot"></div>
         </div>
         <button class="paper" id="paper" data-ta="take"><span class="pn" id="paperNum"></span><span class="pt" data-t="press"></span></button>
         <button class="btn start" id="startBtn" data-t="start"></button>
+        <button class="lnk small numlnk" id="numBtn" data-t="changeNum"></button>
       </div>
       <div>
         <div class="sec"><h2 data-t="queue"></h2>
@@ -477,6 +480,13 @@ textarea:focus{border-color:var(--card)}
   <div class="acts"><button class="btn" id="oNo" data-t="cancel"></button><button class="btn main" id="oYes"></button></div>
 </div></div>
 
+<div class="dlg" id="numDlg"><div class="card" role="dialog" aria-modal="true">
+  <h3 data-t="startNum"></h3>
+  <div class="flds"><div class="fld"><input type="text" inputmode="numeric" id="numIn" aria-label="#"></div></div>
+  <div class="note err" id="numErr" data-t="numErr" hidden></div>
+  <div class="acts"><button class="btn" id="numNo" data-t="cancel"></button><button class="btn main" id="numYes" data-t="save"></button></div>
+</div></div>
+
 <div class="dlg" id="cdlg"><div class="card" role="dialog" aria-modal="true">
   <p data-t="cancelQ"></p>
   <div class="acts"><button class="btn" id="cNo" data-t="keep"></button><button class="btn danger" id="cYes" data-t="cancelVisit"></button></div>
@@ -527,7 +537,7 @@ en:{app:'Field Hospital',newVisit:'New visit',cont:'Continue visit',settings:'Se
  linked:'Sheet connected',nolink:'No sheet yet',
  past:'Past visits',noPast:'No past visits yet.',sent:'Sent to sheet',notSent:'Not sent yet',del:'Delete',sure:'Tap again to delete',
  stop:'Stop visit',resume:'Resume visit',cancelVisit:'Cancel visit',cancelQ:'Cancel this visit? Nothing will be saved, and its queue numbers go back.',keep:'Keep visit',canceled:'Visit cancelled',
- testLink:'Test the sheet link (adds a test row)',demo:'Show demo',demoOn:'Demo: sample data, nothing is saved',demoExit:'Exit demo',
+ testLink:'Test the sheet link (adds a test row)',changeNum:'Change number',numErr:'Write a number.',demo:'Show demo',demoOn:'Demo: sample data, nothing is saved',demoExit:'Exit demo',
  opTitle:'Operator',opHint:'Choose one or more.',addName:'Add a name',add:'Add',talk:'Experience processing conversation',opsLabel:'Operators',change:'Change',needOp:'Choose at least one operator.',cont2:'Continue',
  later:'Not now',goTalk:'Go to conversation',tdlgQ:'The visit is saved. Go to the experience processing conversation?',contTalk:'Continue conversation',
  people:'Participants',peopleHint:'Each tap changes it: girl, boy, other, then clear.',gb:(g,b,o)=>`${g} girls · ${b} boys`+(o?` · ${o} other`:''),other:'Other',
@@ -546,7 +556,7 @@ he:{app:'בית חולים שדה',newVisit:'ביקור חדש',cont:'המשך �
  linked:'הגיליון מחובר',nolink:'עדיין אין גיליון',
  past:'ביקורים קודמים',noPast:'עדיין אין ביקורים קודמים.',sent:'נשלח לגיליון',notSent:'עדיין לא נשלח',del:'מחיקה',sure:'לחיצה נוספת מוחקת',
  stop:'עצירת ביקור',resume:'המשך ביקור',cancelVisit:'ביטול ביקור',cancelQ:'לבטל את הביקור? שום דבר לא יישמר, ומספרי התור שלו יחזרו.',keep:'להשאיר את הביקור',canceled:'הביקור בוטל',
- testLink:'בדיקת הקישור לגיליון (מוסיף שורת בדיקה)',demo:'תצוגת דוגמה',demoOn:'תצוגת דוגמה: נתונים לדוגמה, שום דבר לא נשמר',demoExit:'יציאה מהדוגמה',
+ testLink:'בדיקת הקישור לגיליון (מוסיף שורת בדיקה)',changeNum:'שינוי מספר',numErr:'צריך לכתוב מספר.',demo:'תצוגת דוגמה',demoOn:'תצוגת דוגמה: נתונים לדוגמה, שום דבר לא נשמר',demoExit:'יציאה מהדוגמה',
  opTitle:'מפעילה',opHint:'אפשר לבחור אחת או יותר.',addName:'הוספת שם',add:'הוספה',talk:'שיחת עיבוד חוויה',opsLabel:'מפעילות',change:'שינוי',needOp:'צריך לבחור לפחות מפעילה אחת.',cont2:'המשך',
  later:'לא עכשיו',goTalk:'מעבר לשיחה',tdlgQ:'הביקור נשמר. לעבור לשיחת עיבוד חוויה?',contTalk:'המשך שיחה',
  people:'משתתפים',peopleHint:'כל לחיצה מחליפה: בת, בן, אחר, ואז ניקוי.',gb:(g,b,o)=>`${g} בנות · ${b} בנים`+(o?` · ${o} אחר`:''),other:'אחר',
@@ -565,7 +575,7 @@ ar:{app:'المستشفى الميداني',newVisit:'زيارة جديدة',con
  linked:'الجدول متصل',nolink:'لا يوجد جدول بعد',
  past:'الزيارات السابقة',noPast:'لا توجد زيارات سابقة بعد.',sent:'أُرسلت إلى الجدول',notSent:'لم تُرسل بعد',del:'حذف',sure:'اضغط مرة أخرى للحذف',
  stop:'إيقاف الزيارة',resume:'استئناف الزيارة',cancelVisit:'إلغاء الزيارة',cancelQ:'إلغاء هذه الزيارة؟ لن يُحفظ شيء، وتعود أرقام الدور.',keep:'الإبقاء على الزيارة',canceled:'تم إلغاء الزيارة',
- testLink:'فحص رابط الجدول (يضيف سطر فحص)',demo:'عرض تجريبي',demoOn:'عرض تجريبي: بيانات نموذجية، لا يُحفظ شيء',demoExit:'الخروج من العرض التجريبي',
+ testLink:'فحص رابط الجدول (يضيف سطر فحص)',changeNum:'تغيير الرقم',numErr:'اكتب رقمًا.',demo:'عرض تجريبي',demoOn:'عرض تجريبي: بيانات نموذجية، لا يُحفظ شيء',demoExit:'الخروج من العرض التجريبي',
  opTitle:'المشغّلة',opHint:'يمكن اختيار واحدة أو أكثر.',addName:'إضافة اسم',add:'إضافة',talk:'محادثة معالجة التجربة',opsLabel:'المشغّلات',change:'تغيير',needOp:'اختر مشغّلة واحدة على الأقل.',cont2:'متابعة',
  later:'ليس الآن',goTalk:'الانتقال إلى المحادثة',tdlgQ:'تم حفظ الزيارة. الانتقال إلى محادثة معالجة التجربة؟',contTalk:'متابعة المحادثة',
  people:'المشاركون',peopleHint:'كل ضغطة تغيّر: فتاة، شاب، آخر، ثم مسح.',gb:(g,b,o)=>`${g} فتيات · ${b} شبان`+(o?` · ${o} آخر`:''),other:'آخر',
@@ -641,6 +651,15 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)
   if(it.called)it.called=null;else{it.called=Date.now();S.lastCall=it.called}
   save();render()});
 $('editBtn').onclick=()=>{editing=!editing;render()};
+/* change the next queue number from inside the visit (tap the machine's display or "Change number") */
+const openNum=()=>{$('numIn').value=G.next;$('numErr').hidden=true;$('numDlg').classList.add('on');setTimeout(()=>{$('numIn').focus();$('numIn').select()},50)};
+$('numDisp').onclick=openNum;$('numBtn').onclick=openNum;
+$('numNo').onclick=()=>$('numDlg').classList.remove('on');
+const saveNum=()=>{const n=parseInt(String($('numIn').value).replace(/\D/g,''),10);
+  if(!(n>=0)){$('numErr').hidden=false;return}
+  G.next=n;save();$('numDlg').classList.remove('on');render();toast(t('next')+': '+n)};
+$('numYes').onclick=saveNum;
+$('numIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveNum()}});
 $('startBtn').onclick=()=>{if(!S.nums.length)return;S.start=Date.now();S.lastCall=S.start;save();render()};
 
 /* lamps */
