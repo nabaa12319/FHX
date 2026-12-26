@@ -356,7 +356,7 @@ const F=id=>CFG.find(f=>f.id===id);
 let fedit=null,fsnap=null,wasDue=false,lastK=null;const openF={before:null,during:null},fsel={before:null,during:null};
 const HINTS={act:'מה שנאמר או נעשה בחדר, מה שכל אחד היה רואה או שומע',inf:'איך אני מבינה את מה שקורה, מה נראה לי שעומד מאחורי זה'};
 const hint=c=>(S.hints&&typeof S.hints[c]==='string')?S.hints[c]:HINTS[c];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(S.start&&S.end&&typeof queueSoon==='function')queueSoon()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const hm=t=>new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
 const dur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):p(m))+':'+p(x)};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1700)};
@@ -432,7 +432,17 @@ function renderSum(){
     +`<div class="scard pl"><h3><span>רישומים</span><span>${S.log.length}</span></h3><div class="in">${$('log').innerHTML}</div></div>`
     +`<div class="sactions"><span class="sync" id="sync2"></span></div>`;
 }
-function queueObs(){if(!S.start)return;const p=pend();p[String(S.start)]=payload();setPend(p);flushObs()}
+function asTalk(o){
+  /* works with the script that is already deployed (it files a row in "שיחות עיבוד"),
+     and the updated script reads o (obsData) and fills "סיכום שיחות עיבוד חוויה" with the table and the designed summary */
+  return {type:'talk',obsData:o,id:o.id,visitId:o.visitId,date:o.date,group:o.group,contact:o.contact,visitors:o.visitors,
+    start:o.start,end:o.end,duration:o.duration,participants:'',girls:'',boys:'',lang:'he',
+    feelings:'מה רואים בפועל: '+(o.wordsSaid||'—')+' | פרשנות: '+(o.wordsMine||'—'),
+    timeline:o.log.map(x=>x.tin+'  '+x.w+(x.type?' ('+x.type+')':'')).join('\n'),
+    questions:o.quotes,terms:o.fields,notes:(o.observer?'צופה: '+o.observer+'\n':'')+(o.notes||'')}}
+function queueObs(){if(!S.start)return;const o=payload(),h=JSON.stringify(o);if(S.sentH===h&&!Object.keys(pend()).length)return;
+  S.sentH=h;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  const p=pend();p[String(S.start)]=asTalk(o);setPend(p);flushObs()}
 function queueSoon(){clearTimeout(qT);qT=setTimeout(queueObs,3000)}
 async function flushObs(){
   const p=pend(),ids=Object.keys(p);if(!ids.length||flushing){showSync();return}
@@ -608,9 +618,9 @@ document.addEventListener('click',e=>{
   if(d.fcancel!==undefined){CFG=JSON.parse(fsnap);fedit=null;renderAllFields();toast('השינויים בוטלו');return}
   if(d.fsave!==undefined){fedit=null;saveCfg();renderAllFields();pushFields();return}
   if(t.id==='startB'){S.start=Date.now();S.end=null;save();render();return}
-  if(t.id==='viewB'){S.view=S.view==='edit'?'sum':'edit';save();render();scrollTo(0,0);return}
-  if(t.id==='endB'){S.end=Date.now();S.view='sum';save();render();queueObs();tickVisit();toast('התצפית הסתיימה · '+dur(S.end-S.start));return}
-  if(t.id==='newB'){if(!S.armed){S.armed=true;renderTime();return}clearTimeout(qT);queueObs();Object.assign(S,{start:null,end:null,log:[],notes:'',f:{},armed:false,visit:null,view:null});openF.before=openF.during=null;save();render();return}
+  if(t.id==='viewB'){S.view=S.view==='edit'?'sum':'edit';save();render();scrollTo(0,0);if(S.view==='sum')queueObs();return}
+  if(t.id==='endB'){S.end=Date.now();S.view='sum';save();render();queueObs();toast('התצפית הסתיימה · '+dur(S.end-S.start));return}
+  if(t.id==='newB'){if(!S.armed){S.armed=true;renderTime();return}clearTimeout(qT);queueObs();Object.assign(S,{start:null,end:null,log:[],notes:'',f:{},armed:false,visit:null,view:null,sentH:null});openF.before=openF.during=null;save();render();return}
   if(t.dataset.all){S.closed=TONES.every(([k])=>S.closed.includes(k))?[]:TONES.map(([k])=>k);save();renderWords();return}
   if(t.dataset.tone){const k=t.dataset.tone;S.closed=S.closed.includes(k)?S.closed.filter(x=>x!==k):[...S.closed,k];save();renderWords();return}
   if(t.id==='editBtn'){snap=JSON.stringify({h:S.hidden,x:S.extra,n:S.hints,o:S.ov});editing=true;renderWords();return}
@@ -707,6 +717,7 @@ async function pushWords(){
 render();
 flushObs();
 window.addEventListener('online',flushObs);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S.start&&S.end)queueObs()});
 }
 </script>
 </body>

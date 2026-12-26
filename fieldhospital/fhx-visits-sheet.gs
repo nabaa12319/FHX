@@ -124,6 +124,8 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    // the observation page sends type 'talk' with the full observation in obsData → the file "סיכום שיחות עיבוד חוויה"
+    if (d.type === 'talk' && d.obsData) { writeObs_(ss, d.obsData); return ContentService.createTextOutput('ok'); }
     if (d.type === 'talk') { writeTalk_(ss, d); return ContentService.createTextOutput('ok'); }
     // the observation page: a conversation happened for this visit → tick it, so the price adds the conversation
     if (d.type === 'tick') { tickVisit_(ss, d.visitId); return ContentService.createTextOutput('ok'); }
