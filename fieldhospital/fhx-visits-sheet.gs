@@ -408,6 +408,6 @@ function txt(x) { x = String(x || ''); return x ? "'" + x : ''; }
 // Hebrew stays as is; Arabic or English is translated to Hebrew (the original is kept in its own column)
 function toHebrew(text) {
   text = String(text || '').trim();
-  if (!text || /[֐-׿]/.test(text)) return text;
+  if (!text || /[\u0590-\u05FF]/.test(text)) return text;
   try { return LanguageApp.translate(text, '', 'he'); } catch (err) { return text; }
 }
