@@ -231,6 +231,36 @@ textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:
 #toast.on{opacity:1}
 @media(max-width:760px){.groups{grid-template-columns:minmax(0,1fr)}.groups>.act{order:1}.groups>.inf{order:2}.groups>.gh.inf{margin-top:18px}}
 @media(max-width:700px){.strip{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.times{justify-content:center}.log .tm{display:none}}
+/* summary page: shown after End (same blue / pink language) */
+.sumon #f-during,.sumon #groups,.sumon #hint,.sumon .logsec,.sumon #log,.sumon .editsec,.sumon #fedit,.sumon #tray{display:none}
+.sumv{margin-top:26px;animation:vin .2s ease}
+.sumhead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sumhead h2{margin:0;font-size:28px;font-weight:300;color:var(--blue)}
+.sumhead span{font-size:18px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 18px}
+.sgrid div{background:color-mix(in srgb,var(--blue) 7%,#fff);border-radius:6px;padding:10px 12px}
+.sgrid small{display:block;font-size:13px;color:var(--mute)}
+.sgrid b{font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}
+.scols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.scard{border:.5px solid var(--card);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.scols .scard{margin-bottom:0}
+.scard h3{margin:0;padding:10px 14px;font-size:18px;font-weight:300;display:flex;justify-content:space-between;gap:10px}
+.scard.act h3{background:var(--blue);color:#fff}.scard.inf h3{background:var(--pink);color:var(--ink)}
+.scard.pl h3{background:color-mix(in srgb,var(--blue) 9%,#fff);color:var(--blue)}
+.scard .in{padding:8px 14px 12px}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) 110px 30px;gap:10px;align-items:center;padding:4px 0;font-size:16px}
+.wr .bw{height:8px;border-radius:4px;background:#f1f3f7;overflow:hidden}
+.wr .bw i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.inf .wr .bw i{background:var(--pink)}
+.wr b{font:400 14px Barlow,sans-serif;text-align:end;color:var(--blue)}
+.inf .wr b{color:#c2337d}
+.fl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+.fl:first-child{border-top:0}
+.fl span{color:var(--mute);font-size:15px}
+.snote{white-space:pre-wrap;font-size:17px;margin:0}
+.scard .empty{padding:2px 0}
+.sactions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+@media(max-width:700px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.scols{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -247,12 +277,14 @@ textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:
     <div id="act"></div>
   </div>
 
+  <section class="sumv" id="sumv" hidden></section>
+
   <div id="f-during" class="fdur"></div>
 
   <div class="groups" id="groups"></div>
   <p class="hint" id="hint"></p>
 
-  <div class="sec"><h2 id="logT">רישומים</h2><span class="sync" id="sync"></span><span class="sp"></span><button class="lnk" id="undo">ביטול אחרון</button><button class="lnk" id="copy">העתקה</button></div>
+  <div class="sec logsec"><h2 id="logT">רישומים</h2><span class="sync" id="sync"></span><span class="sp"></span><button class="lnk" id="undo">ביטול אחרון</button><button class="lnk" id="copy">העתקה</button></div>
   <div id="log"></div>
 
   <div class="editsec"><button class="btn sm" id="editBtn">עריכת הרשימה</button> <button class="btn sm" data-fedit="during">עריכת הסעיפים</button></div>
@@ -345,7 +377,7 @@ const running=()=>S.start&&!S.end;
    The visits page opens this page with the visit's details in the address (?v=id&g=group&c=contact&n=visitors&d=date).
    When the observation ends, everything goes to its own Google Sheet (a separate file in Drive).
    Fields filled after End (exit mood, summary) are sent again a few seconds after each change; the sheet replaces the old rows. */
-const OBS_URL='';   // the /exec link of the observations sheet (Apps Script web app)
+const OBS_URL='https://script.google.com/macros/s/AKfycbyTPjPdu1t8vuNdmLlmAZeZ1xRKAx1zlfwylLK8v3uni4EcPC5eFXb4tRhY-UpMK4-0/exec';   // same Apps Script as the visits: it writes to the file "סיכום שיחות עיבוד חוויה"
 const VISITS_URL='https://script.google.com/macros/s/AKfycbyTPjPdu1t8vuNdmLlmAZeZ1xRKAx1zlfwylLK8v3uni4EcPC5eFXb4tRhY-UpMK4-0/exec';
 const PKEY='fhx-observation-pending';
 let flushing=false,qT=null;
@@ -373,8 +405,32 @@ function payload(){
     wordsSaid:words('said'),wordsMine:words('mine'),
     fields:CFG.filter(f=>!f.off&&f.k!=='quote'&&f.k!=='notes').map(f=>[STN[f.st]+' · '+f.n,fsum(f)]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n'),
     quotes:S.log.filter(e=>e.l==='q').map(e=>tin(e)+'  ״'+e.w+'״').join('\n'),
+    wordsSaidList:wordList('said'),wordsMineList:wordList('mine'),
+    fieldsList:fieldList(),quotesList:S.log.filter(e=>e.l==='q').map(e=>[tin(e),e.w]),
     notes:S.notes||'',
     log:S.log.map((e,i)=>({n:i+1,tin:tin(e),tm:hm(e.t),ph:e.ph||'',w:e.w,type:isWord(e)?LN[lay(e.l)]:(e.fn||LN[e.l]||''),pre:e.pre?Object.values(e.pre).join(' · '):''}))};
+}
+function wordList(l){const c={};S.log.filter(e=>lay(e.l)===l).forEach(e=>c[e.w]=(c[e.w]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+function fieldList(){return CFG.filter(f=>!f.off&&f.k!=='quote'&&f.k!=='notes').map(f=>[STN[f.st]+' · '+f.n,fsum(f)]).filter(x=>x[1])}
+/* the summary page, shown after End; "עריכה" goes back to the full page (to fill "אחרי") */
+function renderSum(){
+  const on=!!(S.start&&S.end&&S.view!=='edit');
+  document.querySelector('main.page').classList.toggle('sumon',on);
+  const el=$('sumv');el.hidden=!on;if(!on)return;
+  const v=S.visit||{},said=wordList('said'),mine=wordList('mine'),fields=fieldList(),qs=S.log.filter(e=>e.l==='q');
+  const tin=e=>S.start?dur(e.t-S.start):hm(e.t);
+  const meta=[['תאריך',v.date||new Date(S.start).toLocaleDateString('he-IL')],['קבוצה',v.group||'—'],['איש קשר',v.contact||'—'],['מבקרים',v.visitors||'—'],
+    ['צופה',S.obs||'—'],['התחלה',hm(S.start)],['סיום',hm(S.end)],['משך',dur(S.end-S.start)]];
+  const bars=(list,cls,title)=>{const mx=Math.max(1,...list.map(x=>x[1]));const n=list.reduce((a,x)=>a+x[1],0);
+    return `<div class="scard ${cls}"><h3><span>${title}</span><span>${n}</span></h3><div class="in">${list.length?list.map(([w,c])=>`<div class="wr"><span>${esc(w)}</span><span class="bw"><i style="width:${Math.round(c/mx*100)}%"></i></span><b>${c}</b></div>`).join(''):'<p class="empty">לא נרשם</p>'}</div></div>`};
+  el.innerHTML=`<div class="sumhead"><h2>סיכום שיחת עיבוד חוויה</h2><span>${esc(v.group||'')}</span></div>`
+    +`<div class="sgrid">${meta.map(([k,x])=>`<div><small>${k}</small><b>${esc(x)}</b></div>`).join('')}</div>`
+    +`<div class="scols">${bars(said,'act','מה רואים בפועל')}${bars(mine,'inf','פרשנות')}</div>`
+    +`<div class="scard pl"><h3><span>סעיפים</span></h3><div class="in">${fields.length?fields.map(([k,x])=>`<div class="fl"><span>${esc(k)}</span><div>${esc(x)}</div></div>`).join(''):'<p class="empty">לא מולאו סעיפים</p>'}</div></div>`
+    +(qs.length?`<div class="scard pl"><h3><span>ציטוטים</span><span>${qs.length}</span></h3><div class="in"><div class="qtl">${qs.map(e=>`<div class="it"><span>${tin(e)}</span><i></i><p>״${esc(e.w)}״</p></div>`).join('')}</div></div></div>`:'')
+    +`<div class="scard pl"><h3><span>סיכום והתרשמות</span></h3><div class="in">${S.notes.trim()?`<p class="snote">${esc(S.notes)}</p>`:'<p class="empty">עוד לא נכתב. לחצי "עריכה" ואז "אחרי".</p>'}</div></div>`
+    +`<div class="scard pl"><h3><span>רישומים</span><span>${S.log.length}</span></h3><div class="in">${$('log').innerHTML}</div></div>`
+    +`<div class="sactions"><span class="sync" id="sync2"></span></div>`;
 }
 function queueObs(){if(!S.start)return;const p=pend();p[String(S.start)]=payload();setPend(p);flushObs()}
 function queueSoon(){clearTimeout(qT);qT=setTimeout(queueObs,3000)}
@@ -391,7 +447,8 @@ async function flushObs(){
 }
 function showSync(){const n=Object.keys(pend()).length,el=$('sync');
   el.classList.toggle('err',n>0);
-  el.textContent=n?(OBS_URL?'ממתין לשליחה לגיליון':'אין עדיין קישור לגיליון התצפיות'):(S.end?'נשמר בגיליון':'');}
+  el.textContent=n?(OBS_URL?'ממתין לשליחה לגיליון':'אין עדיין קישור לגיליון התצפיות'):(S.end?'נשמר בגיליון "סיכום שיחות עיבוד חוויה"':'');
+  const e2=$('sync2');if(e2){e2.textContent=el.textContent;e2.className=el.className}}
 // the conversation happened: tick it on the visit, so its price includes the conversation
 function tickVisit(){const v=S.visit;if(!v||!v.id)return;
   try{fetch(VISITS_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'tick',visitId:v.id})})}catch(e){}}
@@ -483,7 +540,7 @@ function renderTime(){
   $('times').innerHTML=t;
   $('act').innerHTML=!S.start?'<button class="btn main" id="startB">התחלת תצפית</button>'
     :running()?'<button class="btn danger" id="endB">End · סיום</button>'
-    :`<button class="btn" id="newB">${S.armed?'לחצי שוב לתצפית חדשה':'תצפית חדשה'}</button>`;
+    :`<button class="btn main" id="viewB">${S.view==='edit'?'לסיכום':'עריכה'}</button> <button class="btn" id="newB">${S.armed?'לחצי שוב לתצפית חדשה':'תצפית חדשה'}</button>`;
   tick();
 }
 function renderWords(){
@@ -517,7 +574,7 @@ function renderLog(){
   const what=e=>(e.l==='q'?'״'+esc(e.w)+'״':esc(e.w))+(e.pre?`<span class="mt"> · ${Object.values(e.pre).map(esc).join(' · ')}</span>`:'');
   $('log').innerHTML=(S.log.length?`<table class="log"><thead><tr><th>#</th><th>זמן בשיחה</th><th class="tm">שעה</th>${hasPh?'<th>שלב</th>':''}<th>מה נרשם</th><th>סוג</th><th></th></tr></thead><tbody>${S.log.map((e,i)=>`<tr><td class="n">${i+1}</td><td class="n">${S.start?dur(e.t-S.start):''}</td><td class="tm">${hm(e.t)}</td>${hasPh?`<td class="n">${esc(e.ph||'')}</td>`:''}<td>${what(e)}</td><td>${tag(e)}</td><td><button data-del="${e.id}" aria-label="מחיקת הרישום">×</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">עוד אין רישומים. כל מילה שתלחצי עליה תיכנס לכאן כשורה, כמו בגיליון.</p>');
 }
-const render=()=>{renderTime();renderAllFields();renderWords();renderLog();showVisit();showSync()};
+const render=()=>{renderTime();renderAllFields();renderWords();renderLog();showVisit();renderSum();showSync()};
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
@@ -551,8 +608,9 @@ document.addEventListener('click',e=>{
   if(d.fcancel!==undefined){CFG=JSON.parse(fsnap);fedit=null;renderAllFields();toast('השינויים בוטלו');return}
   if(d.fsave!==undefined){fedit=null;saveCfg();renderAllFields();pushFields();return}
   if(t.id==='startB'){S.start=Date.now();S.end=null;save();render();return}
-  if(t.id==='endB'){S.end=Date.now();save();render();queueObs();tickVisit();toast('התצפית הסתיימה · '+dur(S.end-S.start));return}
-  if(t.id==='newB'){if(!S.armed){S.armed=true;renderTime();return}clearTimeout(qT);queueObs();Object.assign(S,{start:null,end:null,log:[],notes:'',f:{},armed:false,visit:null});openF.before=openF.during=null;save();render();return}
+  if(t.id==='viewB'){S.view=S.view==='edit'?'sum':'edit';save();render();scrollTo(0,0);return}
+  if(t.id==='endB'){S.end=Date.now();S.view='sum';save();render();queueObs();tickVisit();toast('התצפית הסתיימה · '+dur(S.end-S.start));return}
+  if(t.id==='newB'){if(!S.armed){S.armed=true;renderTime();return}clearTimeout(qT);queueObs();Object.assign(S,{start:null,end:null,log:[],notes:'',f:{},armed:false,visit:null,view:null});openF.before=openF.during=null;save();render();return}
   if(t.dataset.all){S.closed=TONES.every(([k])=>S.closed.includes(k))?[]:TONES.map(([k])=>k);save();renderWords();return}
   if(t.dataset.tone){const k=t.dataset.tone;S.closed=S.closed.includes(k)?S.closed.filter(x=>x!==k):[...S.closed,k];save();renderWords();return}
   if(t.id==='editBtn'){snap=JSON.stringify({h:S.hidden,x:S.extra,n:S.hints,o:S.ov});editing=true;renderWords();return}

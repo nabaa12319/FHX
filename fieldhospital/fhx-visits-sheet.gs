@@ -105,6 +105,13 @@ function setup() {
 
   setupTalks_(ss);
 
+  // the conversations file: made once, its link is written in הגדרות
+  const f = sumFile_();
+  st.getRange('F1').setValue('קובץ סיכום שיחות').setFontWeight('bold').setFontColor('#ffffff').setBackground(BLUE);
+  st.getRange('F2').setFormula(`=HYPERLINK("${f.getUrl()}","${SUM_FILE}")`);
+  st.setColumnWidth(6, 220);
+  console.log('סיכום שיחות עיבוד חוויה: ' + f.getUrl());
+
   // remove the empty default sheet
   ss.getSheets().forEach(s => {
     if (s.getName() !== VISITS && s.getName() !== SETTINGS && s.getLastRow() === 0 && ss.getSheets().length > 2) ss.deleteSheet(s);
@@ -120,6 +127,8 @@ function doPost(e) {
     if (d.type === 'talk') { writeTalk_(ss, d); return ContentService.createTextOutput('ok'); }
     // the observation page: a conversation happened for this visit → tick it, so the price adds the conversation
     if (d.type === 'tick') { tickVisit_(ss, d.visitId); return ContentService.createTextOutput('ok'); }
+    // the conversation page: everything goes to its own file "סיכום שיחות עיבוד חוויה"
+    if (d.type === 'obs') { writeObs_(ss, d); return ContentService.createTextOutput('ok'); }
     if (!ss.getSheetByName(VISITS) || !ss.getSheetByName(SETTINGS)) setup();
     const v = ss.getSheetByName(VISITS);
     const st = ss.getSheetByName(SETTINGS);
@@ -176,7 +185,9 @@ function doGet(e) {
       }) } });
     }
     const v = ss.getSheetByName(VISITS);
-    return out('✅ Connected to "' + ss.getName() + '" · sheet "' + VISITS + '" · visits: ' + (v ? Math.max(0, v.getLastRow() - 1) : 0) +
+    let sumUrl = '';
+    try { const id = PropertiesService.getScriptProperties().getProperty('SUM_ID'); if (id) sumUrl = ' · ' + SUM_FILE + ': ' + SpreadsheetApp.openById(id).getUrl(); } catch (err) {}
+    return out('✅ Connected to "' + ss.getName() + '" · sheet "' + VISITS + '" · visits: ' + (v ? Math.max(0, v.getLastRow() - 1) : 0) + sumUrl +
       (e && e.parameter && e.parameter.test ? ' · test row added' : ''));
   } catch (err) {
     return out('❌ Error: ' + err.message);
@@ -225,6 +236,135 @@ function tickVisit_(ss, visitId) {
   const ids = v.getRange(2, 16, n, 1).getDisplayValues();
   const i = ids.findIndex(x => x[0] === String(visitId));
   if (i >= 0) v.getRange(i + 2, COL_TALK).setValue('כן');
+}
+
+/* ===== conversations (observation page) → the file "סיכום שיחות עיבוד חוויה" =====
+   "שיחות": one row per conversation · "רישומים": one row per tap ·
+   one designed summary tab per conversation, ready to read or print.
+   The page sends a conversation again when something is filled after End: its rows and tab are replaced. */
+const SUM_FILE = 'סיכום שיחות עיבוד חוויה';
+const SUM_CONV = 'שיחות';
+const SUM_LOG = 'רישומים';
+const CONV_HEAD = ['מזהה שיחה', 'מזהה ביקור', 'תאריך', 'שם הקבוצה', 'איש קשר', 'מספר מבקרים', 'צופה', 'שעת התחלה', 'שעת סיום', 'משך',
+  'מה רואים בפועל (מספר)', 'פרשנות (מספר)', 'מילים – מה רואים בפועל', 'מילים – פרשנות', 'סעיפים', 'ציטוטים', 'סיכום והתרשמות',
+  'שם הקבוצה (מקור)', 'איש קשר (מקור)'];
+const LOG_HEAD = ['מזהה שיחה', 'תאריך', 'שם הקבוצה', 'צופה', '#', 'זמן בשיחה', 'שעה', 'שלב', 'מה נרשם', 'סוג', 'פרטים'];
+
+function sumFile_() {
+  const p = PropertiesService.getScriptProperties();
+  let f = null;
+  const id = p.getProperty('SUM_ID');
+  if (id) { try { f = SpreadsheetApp.openById(id); } catch (err) { f = null; } }
+  if (!f) { f = SpreadsheetApp.create(SUM_FILE); p.setProperty('SUM_ID', f.getId()); }
+  tab_(f, SUM_CONV, CONV_HEAD, 0, [4, 13, 14, 15, 16, 17], 18);
+  tab_(f, SUM_LOG, LOG_HEAD, 1, [3, 9], 0);
+  f.getSheets().forEach(s => { if (s.getName() !== SUM_CONV && s.getName() !== SUM_LOG && s.getLastRow() === 0 && f.getSheets().length > 2) f.deleteSheet(s); });
+  return f;
+}
+
+function tab_(f, name, head, index, wide, pinkFrom) {
+  let s = f.getSheetByName(name);
+  if (!s) s = f.insertSheet(name, index);
+  s.setRightToLeft(true);
+  s.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setFontColor('#ffffff').setBackground(BLUE).setWrap(true);
+  if (pinkFrom) s.getRange(1, pinkFrom, 1, head.length - pinkFrom + 1).setBackground('#ff99cc').setFontColor('#161616');
+  s.setFrozenRows(1);
+  s.setColumnWidths(1, head.length, 120);
+  wide.forEach(c => s.setColumnWidth(c, 240));
+  s.getRange(2, 1, Math.max(1, s.getMaxRows() - 1), head.length).setWrap(true).setVerticalAlignment('top');
+  return s;
+}
+
+function removeRows_(s, id) {
+  const n = s.getLastRow() - 1;
+  if (n < 1) return;
+  const a = s.getRange(2, 1, n, 1).getDisplayValues();
+  for (let i = a.length - 1; i >= 0; i--) if (a[i][0] === String(id)) s.deleteRow(i + 2);
+}
+
+function writeObs_(ss, d) {
+  if (!d.id) return;
+  const f = sumFile_();
+  const c = f.getSheetByName(SUM_CONV), l = f.getSheetByName(SUM_LOG);
+  removeRows_(c, d.id);
+  removeRows_(l, d.id);
+  const groupHe = toHebrew(d.group), contactHe = toHebrew(d.contact), notesHe = toHebrew(d.notes), id = txt(d.id);
+  const row = [id, txt(d.visitId), txt(d.date), groupHe, contactHe, Number(d.visitors) || '', d.observer || '',
+    txt(d.start), txt(d.end), txt(d.duration), Number(d.nSaid) || 0, Number(d.nMine) || 0,
+    d.wordsSaid || '', d.wordsMine || '', d.fields || '', d.quotes || '', notesHe, d.group || '', d.contact || ''];
+  c.getRange(nextRow_(c), 1, 1, row.length).setValues([row]);
+  const rows = (d.log || []).map(x => [id, txt(d.date), groupHe, d.observer || '', x.n, txt(x.tin), txt(x.tm), x.ph || '', x.w || '', x.type || '', x.pre || '']);
+  if (rows.length) l.getRange(nextRow_(l), 1, rows.length, LOG_HEAD.length).setValues(rows);
+  summaryTab_(f, d, groupHe, contactHe, notesHe);
+  tickVisit_(ss, d.visitId); // the conversation happened → the visit's price adds it
+}
+
+// a designed page for one conversation
+function summaryTab_(f, d, groupHe, contactHe, notesHe) {
+  const tag = '#' + String(d.id).slice(-5);
+  f.getSheets().filter(s => s.getName().endsWith(tag)).forEach(s => f.deleteSheet(s));
+  const name = (String(d.date || '').replace(/\//g, '.') + ' ' + (groupHe || 'שיחה')).replace(/[\[\]\*\?\/\\:]/g, ' ').slice(0, 80).trim() + ' ' + tag;
+  const s = f.insertSheet(name, 2);
+  s.setRightToLeft(true);
+  s.setHiddenGridlines(true);
+  [170, 230, 70, 140, 220, 120].forEach((w, i) => s.setColumnWidth(i + 1, w));
+  const W = 6;
+  let r = 1;
+  const band = (text, bg, fg, size) => {
+    s.getRange(r, 1, 1, W).merge().setValue(text).setBackground(bg).setFontColor(fg).setFontSize(size || 12).setFontWeight('bold').setVerticalAlignment('middle');
+    s.setRowHeight(r, size > 14 ? 46 : 30); r++;
+  };
+  const empty = t => { s.getRange(r, 1, 1, W).merge().setValue(t).setFontColor('#8b8b8b'); r++; };
+
+  band('סיכום שיחת עיבוד חוויה', BLUE, '#ffffff', 18);
+  s.getRange(r, 1, 1, W).merge().setValue((groupHe || '') + ' · ' + (d.date || '')).setFontColor('#e0679f').setFontSize(13); r += 2;
+
+  [['תאריך', d.date], ['שם הקבוצה', groupHe], ['איש קשר', contactHe], ['מספר מבקרים', d.visitors], ['צופה', d.observer],
+   ['שעות', [d.start, d.end].filter(String).join(' – ')], ['משך', d.duration]].forEach(([k, v]) => {
+    s.getRange(r, 1).setValue(k).setFontColor('#8b8b8b');
+    s.getRange(r, 2, 1, 3).merge().setValue(v === '' || v == null ? '—' : "'" + v).setFontWeight('bold');
+    r++;
+  });
+
+  const words = (title, list, color) => {
+    r++; band(title + ' · ' + list.reduce((a, x) => a + (Number(x[1]) || 0), 0), color, color === BLUE ? '#ffffff' : '#161616');
+    if (!list.length) return empty('לא נרשם');
+    const mx = Math.max(1, ...list.map(x => Number(x[1]) || 0));
+    list.forEach(([w, n]) => {
+      s.getRange(r, 1, 1, 2).merge().setValue(w);
+      s.getRange(r, 3).setValue(Number(n) || 0).setHorizontalAlignment('center').setFontWeight('bold').setFontColor(color === BLUE ? BLUE : '#c2337d');
+      s.getRange(r, 4, 1, 3).merge().setFormula(`=SPARKLINE(C${r},{"charttype","bar";"max",${mx};"color1","${color}"})`);
+      r++;
+    });
+  };
+  words('מה רואים בפועל', d.wordsSaidList || [], BLUE);
+  words('פרשנות', d.wordsMineList || [], '#ff99cc');
+
+  r++; band('סעיפים', '#e8eefa', BLUE);
+  const fl = d.fieldsList || [];
+  if (!fl.length) empty('לא מולאו סעיפים');
+  fl.forEach(([k, v]) => { s.getRange(r, 1).setValue(k).setFontColor('#8b8b8b').setWrap(true); s.getRange(r, 2, 1, W - 1).merge().setValue(v).setWrap(true); r++; });
+
+  const ql = d.quotesList || [];
+  if (ql.length) {
+    r++; band('ציטוטים · ' + ql.length, '#e8eefa', BLUE);
+    ql.forEach(([t, q]) => { s.getRange(r, 1).setValue("'" + t).setFontColor(BLUE); s.getRange(r, 2, 1, W - 1).merge().setValue('״' + q + '״').setWrap(true); r++; });
+  }
+
+  r++; band('סיכום והתרשמות', '#e8eefa', BLUE);
+  if (notesHe) {
+    s.getRange(r, 1, 1, W).merge().setValue(notesHe).setWrap(true).setVerticalAlignment('top');
+    s.setRowHeight(r, Math.min(300, 24 + 18 * Math.ceil(notesHe.length / 90))); r++;
+    if (d.notes && d.notes !== notesHe) { s.getRange(r, 1, 1, W).merge().setValue('מקור: ' + d.notes).setWrap(true).setFontColor('#8b8b8b'); r++; }
+  } else empty('עוד לא נכתב');
+
+  const log = d.log || [];
+  r++; band('רישומים · ' + log.length, '#e8eefa', BLUE);
+  if (log.length) {
+    s.getRange(r, 1, 1, W).setValues([['זמן בשיחה', 'מה נרשם', '#', 'שעה', 'סוג', 'שלב']]).setFontWeight('bold').setBackground('#f6f7f9'); r++;
+    s.getRange(r, 1, log.length, W).setValues(log.map(x => ["'" + (x.tin || ''), x.w || '', x.n, "'" + (x.tm || ''), x.type || '', x.ph || ''])).setWrap(true);
+    r += log.length;
+  } else empty('אין רישומים');
 }
 
 // price = visitors × ticket + conversation (only the total shows)
