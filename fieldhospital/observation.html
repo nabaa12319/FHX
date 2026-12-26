@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>FHX Observation</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Noto+Sans+Hebrew:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Noto+Sans+Hebrew:wght@300;400&family=Noto+Kufi+Arabic:wght@300;400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the FHX Visits app, one page on. Same rules: Barlow + Noto Sans Hebrew 300, blue #0045bd, black text, Witness transitions.
    IDEA: an observation sheet clipped behind the visit page: who watches, when it started and ended, and the words.
@@ -15,7 +15,7 @@
 :root{--blue:#0045bd;--pink:#ff99cc;--red:#E3242B;--ink:#161616;--line:#ececec;--card:#cfcfcf;--mute:#8b8b8b;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:#fff;color:var(--ink);font:300 17px/1.45 Barlow,'Noto Sans Hebrew',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:#fff;color:var(--ink);font:300 17px/1.45 Barlow,'Noto Sans Hebrew','Noto Kufi Arabic',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-user-select:none;user-select:none}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--blue);outline-offset:2px}
 button:active{opacity:.8}
@@ -27,6 +27,9 @@ button:active{opacity:.8}
 .bk{display:inline-flex;align-items:center;gap:10px;height:40px;font-size:17px;color:#fff;text-decoration:none;justify-self:start}
 .bk svg{width:14px;height:16px;fill:#fff;transform:scaleX(-1)}
 .top .dt{font-size:16px;text-align:center}
+.lang{justify-self:end;display:flex;gap:16px}
+.lang button{color:#fff;opacity:.55;font-size:16px;padding:6px 2px;border-bottom:1.5px solid transparent;transition:opacity .2s}
+.lang button.on{opacity:1;border-bottom-color:#fff}
 /* observer panel, as the visit fields */
 .fpanel{background:color-mix(in srgb,var(--blue) 9%,#fff);margin:0 -22px;padding:10px 22px;min-height:64px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .fld{display:flex;align-items:center;gap:12px;flex:1 1 320px;max-width:520px}
@@ -266,7 +269,7 @@ textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:
 </head>
 <body>
 <main class="page">
-  <div class="top"><a class="bk" href="./"><svg viewBox="0 0 14 16" aria-hidden="true"><polygon points="14,0 14,16 0,8"/></svg>חזרה</a><span class="dt" id="date"></span></div>
+  <div class="top"><a class="bk" href="./"><svg viewBox="0 0 14 16" aria-hidden="true"><polygon points="14,0 14,16 0,8"/></svg>חזרה</a><span class="dt" id="date"></span><div class="lang" id="langT" data-notr><button data-lang="he">עב</button><button data-lang="ar">عر</button></div></div>
 
   <div class="fpanel"><div class="fld"><label for="obs">צופה</label><div class="obsq" id="obsq"></div><input type="text" id="obs" placeholder="שם הצופה" autocomplete="off" hidden></div><div class="times" id="times"></div><div class="vinfo" id="vinfo" hidden></div></div>
 
@@ -322,6 +325,66 @@ const lay=l=>LN[l]?l:'said';
 const isWord=e=>{const l=lay(e.l);return l==='said'||l==='mine'};
 const KEY='fhx-observation-v1';
 const $=id=>document.getElementById(id);
+/* ===== Arabic: the page can be shown in Hebrew or Arabic (button in the blue bar).
+   Only what is shown changes; everything saved and sent to the sheet stays in Hebrew. */
+const AR={"סקרנות": "فضول", "פתיחות": "انفتاح", "הקשבה": "إصغاء", "קשב": "انتباه", "התעניינות": "اهتمام", "נכונות": "استعداد", "קבלה": "تقبُّل", "הכלה": "احتواء", "אמפתיה": "تعاطف", "הזדהות": "تماهٍ", "אמון": "ثقة", "גמישות": "مرونة", "שאלנות": "كثرة التساؤل", "השתאות": "دهشة", "התפעלות": "إعجاب", "רצון ללמוד": "رغبة في التعلّم", "ענווה": "تواضع", "צניעות": "حياء", "השתתפות": "مشاركة", "יוזמה": "مبادرة", "שיתוף פעולה": "تعاون", "הירתמות": "تجنُّد للمهمة", "התלהבות": "حماس", "מחויבות": "التزام", "עזרה": "مساعدة", "תמיכה": "دعم", "עידוד": "تشجيع", "נדיבות": "كرم", "הכרת תודה": "امتنان", "הדדיות": "تبادُل", "אכפתיות": "اكتراث", "הסכמה שקטה": "موافقة صامتة", "אטימות": "انغلاق تام", "הסתגרות": "انطواء", "התנתקות": "انفصال", "אדישות": "لامبالاة", "ניכור": "اغتراب", "קרירות": "برود", "ריחוק": "تباعُد", "הימנעות": "تجنُّب", "נסיגה": "انسحاب", "שתיקה": "صمت", "חוסר עניין": "قلّة اهتمام", "בריחה": "هروب", "הסטת מבט": "إشاحة النظر", "אי־היענות": "عدم استجابة", "זלזול": "ازدراء", "התעלמות": "تجاهُل", "התנשאות": "تعالٍ", "פטרנות": "وصاية", "ציניות": "تهكُّم", "לעג": "استهزاء", "גיחוך": "ضحك ساخر", "בוז": "احتقار", "הקטנה": "تحقير", "ספקנות": "تشكُّك", "חשדנות": "ارتياب", "שיפוטיות": "إطلاق أحكام", "התנגדות": "معارضة", "סירוב": "رفض", "וכחנות": "جدال", "התנגחות": "مناطحة", "עקשנות": "عناد", "מרדנות": "تمرُّد", "התרסה": "تحدٍّ", "ערעור": "تشكيك", "מחאה": "احتجاج", "עוינות": "عدائية", "תוקפנות": "عدوانية", "פרובוקציה": "استفزاز", "התגוננות": "دفاعية", "הצטדקות": "تبرير", "הסברת יתר": "إفراط في الشرح", "הכחשה": "إنكار", "האשמה": "اتّهام", "הסטה": "تهرُّب", "השלכה": "إسقاط", "רציונליזציה": "عقلنة", "היעלבות": "شعور بالإهانة", "הומור מתגונן": "فكاهة دفاعية", "קורבנות": "دور الضحية", "חוסר סבלנות": "قلّة صبر", "קוצר רוח": "نفاد الصبر", "עצבנות": "عصبية", "רוגז": "انزعاج", "תסכול": "إحباط", "מתח": "توتُّر", "דריכות": "ترقُّب", "להיטות": "لهفة", "דחיפות": "استعجال", "קטיעה": "مقاطعة", "הפרעה": "إزعاج", "חרדה": "قلق", "הצפה": "غمر عاطفي", "השתלטות": "سيطرة", "הכתבה": "إملاء", "ביקורתיות": "انتقادية", "תיקון מתמיד": "تصحيح دائم", "הטפה": "وعظ", "חוסר גמישות": "قلّة مرونة", "תחרותיות": "تنافسية", "ניהול השיחה": "إدارة الحديث", "דומיננטיות": "هيمنة", "ריצוי": "إرضاء", "כניעה": "خضوع", "צייתנות": "طاعة", "ויתור": "تنازُل", "פסיביות": "سلبية", "השלמה": "تسليم", "תלות": "اعتمادية", "חיקוי": "تقليد", "הנהון אוטומטי": "إيماء تلقائي", "בלבול": "ارتباك", "היסוס": "تردُّد", "ספק": "شكّ", "אמביוולנטיות": "تناقض وجداني", "חוסר החלטיות": "عدم حسم", "אי־ודאות": "عدم يقين", "קיפאון": "جمود", "הלם": "صدمة", "מבוכה": "حرج", "ביישנות": "خجل", "חוסר ריכוז": "قلّة تركيز", "כנות": "صدق", "אותנטיות": "أصالة", "חשיפה": "انكشاف", "פגיעות": "هشاشة", "ישירות": "صراحة", "אומץ": "شجاعة", "הודאה": "اعتراف", "התנצלות": "اعتذار", "לקיחת אחריות": "تحمُّل المسؤولية", "רפלקציה": "تأمُّل ذاتي", "שאל/ה שאלה": "سأل/ت سؤالًا", "ענה/תה לשאלה": "أجاب/ت عن سؤال", "הנהן/ה": "أومأ/ت بالرأس", "חייך/ה": "ابتسم/ت", "צחק/ה עם אחרים": "ضحك/ت مع الآخرين", "שמר/ה על קשר עין": "حافظ/ت على التواصل البصري", "הוסיף/ה רעיון": "أضاف/ت فكرة", "סיפר/ה סיפור אישי": "روى/ت قصة شخصية", "שיתף/ה רגש": "شارك/ت شعورًا", "אמר/ה תודה": "قال/ت شكرًا", "התנצל/ה": "اعتذر/ت", "הודה/תה בטעות": "اعترف/ت بخطأ", "הסכים/ה בקול": "وافق/ت بصوت مسموع", "אמר/ה \"נכון\" או \"בדיוק\"": "قال/ت «صحيح» أو «بالضبط»", "הצטרף/ה לשיחה מיוזמתו/ה": "انضمّ/ت إلى الحديث بمبادرته/ا", "ביקש/ה הסבר נוסף": "طلب/ت توضيحًا إضافيًا", "עזר/ה למישהו": "ساعد/ت أحدًا", "רשם/ה או צילם/ה": "دوّن/ت أو صوّر/ت", "היסס/ה לפני שענה/תה": "تردّد/ت قبل الإجابة", "שתק/ה רגע ארוך": "صمت/ت لحظة طويلة", "ענה/תה בקצרה": "أجاب/ت باختصار", "חזר/ה על שאלה": "كرّر/ت سؤالًا", "החליף/ה מבטים": "تبادل/ت النظرات", "דיבר/ה בשקט עם מישהו": "تحدّث/ت بهدوء مع أحد", "צחק/ה במבוכה": "ضحك/ت بحرج", "שינה/תה נושא": "غيّر/ت الموضوع", "זז/ה במקום": "تململ/ت في المكان", "שתק/ה": "صمت/ت", "הסיט/ה מבט": "أشاح/ت بنظره/ا", "הסתכל/ה בטלפון": "نظر/ت إلى الهاتف", "הסתכל/ה בשעון": "نظر/ت إلى الساعة", "פיהק/ה": "تثاءب/ت", "שילב/ה ידיים": "كتّف/ت يديه/ا", "נשען/ה אחורה": "اتّكأ/ت إلى الوراء", "גלגל/ה עיניים": "قلب/ت عينيه/ا", "לחש/ה בצד": "همس/ت جانبًا", "צחק/ה על מישהו": "ضحك/ت على أحد", "קטע/ה": "قاطع/ت", "דיבר/ה במקביל": "تحدّث/ت في الوقت نفسه", "הרים/ה קול": "رفع/ت صوته/ا", "התווכח/ה": "جادل/ت", "נאנח/ה בקול": "تنهّد/ت بصوت مسموع", "צחק/ה בזמן שמישהו דיבר": "ضحك/ت بينما كان أحد يتكلّم", "דיבר/ה בשם כולם": "تحدّث/ت باسم الجميع", "חזר/ה שוב ושוב על אותה טענה": "كرّر/ت الادّعاء نفسه مرارًا", "חלק/ה על מה שנאמר": "اعترض/ت على ما قيل", "הצדיק/ה את עצמו/ה": "برّر/ت لنفسه/ا", "האשים/ה מישהו": "اتّهم/ت أحدًا", "לא ענה/תה לשאלה": "لم يُجب/تُجب عن السؤال", "הנהן/ה בלי להקשיב": "أومأ/ت دون إصغاء", "יצא/ה מהחדר": "خرج/ت من الغرفة", "מצב הרוח הקבוצתי בכניסה": "مزاج المجموعة عند الدخول", "מדחום קבוצתי": "مقياس حرارة المجموعة", "כמה דיברו": "كم تحدّثوا", "ציטוטים": "اقتباسات", "מצב הרוח הקבוצתי ביציאה": "مزاج المجموعة عند الخروج", "סיכום והתרשמות": "خلاصة وانطباع", "אנרגיה": "طاقة", "עייפות": "تعب", "סגירות": "انغلاق", "רוגע": "هدوء", "מתח רב": "توتُّر شديد", "ניתוק": "انفصال", "מעורבות": "انخراط", "נכונות לשיחה": "الاستعداد للحديث", "חוסר נכונות לדבר": "عدم استعداد للكلام", "נכונות לדבר": "استعداد للكلام", "דיברו": "تحدّثوا", "שתקו": "صمتوا", "לפני": "قبل", "בזמן": "أثناء", "אחרי": "بعد", "כל 5 דקות": "كل 5 دقائق", "בתחילת השיחה": "في بداية المحادثة", "לחיצה מוסיפה אחד": "كل ضغطة تضيف واحدًا", "נשמר עם הזמן בשיחה": "يُحفظ مع الوقت في المحادثة", "בסוף התצפית": "في نهاية المراقبة", "התרשמות בסוף השיחה": "انطباع في نهاية المحادثة", "התרשמות בתחילת השיחה": "انطباع في بداية المحادثة", "בחירה אחת": "اختيار واحد", "טקסט": "نص", "מספר": "رقم", "דירוג 1–5, פעם אחת": "تقييم 1–5، مرة واحدة", "בחירה שנרשמת עם המילה": "اختيار يُسجَّل مع الكلمة", "כפתורים שנרשמים בזמן": "أزرار تُسجَّل مع الوقت", "מונים": "عدّادات", "שלבים": "مراحل", "מדחום 1–5": "مقياس حرارة 1–5", "כתיבה חופשית": "كتابة حرّة", "נרשם יחד עם המילה הבאה שתלחצי.": "يُسجَّل مع الكلمة التالية التي تضغطين عليها.", "כל לחיצה נרשמת בטבלה עם הזמן בשיחה.": "كل ضغطة تُسجَّل في الجدول مع الوقت في المحادثة.", "לחצי כשעוברים שלב. כל מילה נרשמת עם השלב שלה.": "اضغطي عند الانتقال إلى مرحلة. كل كلمة تُسجَّل مع مرحلتها.", "הציטוט נרשם בטבלה עם הזמן בשיחה.": "يُسجَّل الاقتباس في الجدول مع الوقت في المحادثة.", "אין אפשרויות. הוסיפי בעריכה.": "لا توجد خيارات. أضيفيها في التعديل.", "פחות": "أقل", "יותר": "أكثر", "הפס מראה במבט אחד אם רוב הקבוצה דיברה או שתקה.": "يُظهر الشريط بنظرة واحدة إن كانت أغلب المجموعة تكلّمت أم صمتت.", "מה ראית בקבוצה, איך הייתה השיחה, מה בלט, מה חשוב לזכור": "ماذا رأيتِ في المجموعة، كيف كانت المحادثة، ما الذي برز، ما المهمّ تذكّره", "מה נאמר": "ماذا قيل", "חזרה": "رجوع", "צופה": "المراقِبة", "מישהי": "أخرى", "שם הצופה": "اسم المراقِبة", "נבאא": "نبأ", "ערין": "عرين", "איה": "آية", "התחלה": "البداية", "סיום": "النهاية", "משך": "المدّة", "התצפית עוד לא התחילה": "المراقبة لم تبدأ بعد", "התחלת תצפית": "بدء المراقبة", "End · סיום": "End · إنهاء", "לחצי שוב לתצפית חדשה": "اضغطي مرة أخرى لمراقبة جديدة", "תצפית חדשה": "مراقبة جديدة", "עריכה": "تعديل", "לסיכום": "إلى الملخّص", "מה רואים בפועל": "ما نراه فعلًا", "פרשנות": "تفسير", "מה שנאמר או נעשה בחדר, מה שכל אחד היה רואה או שומע": "ما قيل أو فُعل في الغرفة، ما كان سيراه أو يسمعه أيّ شخص", "איך אני מבינה את מה שקורה, מה נראה לי שעומד מאחורי זה": "كيف أفهم ما يحدث، وما يبدو لي أنه يقف وراءه", "חיובי": "إيجابي", "ביניים": "وسط", "שלילי": "سلبي", "אין מילים כאן": "لا توجد كلمات هنا", "רישומים": "التسجيلات", "ביטול אחרון": "إلغاء الأخير", "העתקה": "نسخ", "עריכת הרשימה": "تعديل القائمة", "עריכת הסעיפים": "تعديل البنود", "לחצי על \"התחלת תצפית\" כדי להתחיל לרשום.": "اضغطي على «بدء المراقبة» لتبدئي التسجيل.", "התצפית הסתיימה. הרישומים נשמרו למטה.": "انتهت المراقبة. التسجيلات محفوظة في الأسفل.", "זמן בשיחה": "الوقت في المحادثة", "שעה": "الساعة", "שלב": "مرحلة", "מה נרשם": "ما سُجِّل", "סוג": "النوع", "מחיקת הרישום": "حذف التسجيل", "עוד אין רישומים. כל מילה שתלחצי עליה תיכנס לכאן כשורה, כמו בגיליון.": "لا توجد تسجيلات بعد. كل كلمة تضغطين عليها تدخل هنا كسطر، مثل الجدول.", "רגע": "لحظة", "אווירה": "أجواء", "ציטוט": "اقتباس", "ביטול": "إلغاء", "שמירה": "حفظ", "הוספה": "إضافة", "+ סעיף חדש": "+ بند جديد", "שם הסעיף": "اسم البند", "מתי": "متى", "לחיצה על אפשרות מורידה אותה.": "الضغط على خيار يحذفه.", "לחיצה על אפשרות מורידה אותה. שורה חדשה כותבים כך: שם: מה זה 1 / מה זה 5": "الضغط على خيار يحذفه. السطر الجديد يُكتب هكذا: الاسم: ما معنى 1 / ما معنى 5", "אפשרות חדשה": "خيار جديد", "החזרה לדף": "إرجاع إلى الصفحة", "הסתרה מהדף": "إخفاء من الصفحة", "מחיקת הסעיף": "حذف البند", "לחיצה על סעיף פותחת אותו לעריכה. סעיף מוסתר מופיע בקו מקווקו.": "الضغط على بند يفتحه للتعديل. البند المخفي يظهر بخطّ متقطّع.", "חזרה לסעיפים המקוריים": "العودة إلى البنود الأصلية", "הסבר קטן ליד כל כותרת:": "شرح صغير بجانب كل عنوان:", "גררי מילה לצד השני או לשורה אחרת כדי להעביר אותה. לחיצה על מילה מורידה אותה. המילים שהורדו נמצאות כאן, ולחיצה מחזירה אותן.": "اسحبي كلمة إلى الجهة الأخرى أو إلى سطر آخر لنقلها. الضغط على كلمة يحذفها. الكلمات المحذوفة موجودة هنا، والضغط عليها يعيدها.", "לא הורדו מילים.": "لم تُحذف كلمات.", "מילה חדשה": "كلمة جديدة", "עמודה": "العمود", "שורה": "السطر", "הדבקת רשימה מדף המילים": "لصق قائمة من صفحة الكلمات", "מילים מופרדות בפסיקים": "كلمات مفصولة بفواصل", "החלה": "تطبيق", "חזרה לרשימה המלאה": "العودة إلى القائمة الكاملة", "החזרת הסידור המקורי": "إعادة الترتيب الأصلي", "ביטול השינויים": "إلغاء التغييرات", "סיכום שיחת עיבוד חוויה": "ملخّص محادثة معالجة التجربة", "תאריך": "التاريخ", "קבוצה": "المجموعة", "איש קשר": "شخص الاتصال", "מבקרים": "الزوار", "לא נרשם": "لم يُسجَّل", "סעיפים": "البنود", "לא מולאו סעיפים": "لم تُملأ بنود", "עוד לא נכתב. לחצי \"עריכה\" ואז \"אחרי\".": "لم يُكتب بعد. اضغطي «تعديل» ثم «بعد».", "ממתין לשליחה לגיליון": "بانتظار الإرسال إلى الجدول", "אין עדיין קישור לגיליון התצפיות": "لا يوجد رابط لجدول المراقبات بعد", "נשמר בגיליון \"סיכום שיחות עיבוד חוויה\"": "حُفظ في الجدول «סיכום שיחות עיבוד חוויה»", "הועתק": "تمّ النسخ", "ההעתקה לא הצליחה": "لم ينجح النسخ", "הסידור חזר למקור. לחצי \"שמירה\".": "عاد الترتيب الأصلي. اضغطي «حفظ».", "הסעיפים נשמרו במכשיר הזה בלבד": "حُفظت البنود على هذا الجهاز فقط", "הסעיפים נשמרו": "حُفظت البنود", "השמירה לא הצליחה. נסי שוב.": "لم ينجح الحفظ. حاولي مرة أخرى.", "הציטוט נשמר": "حُفظ الاقتباس", "הרישום האחרון בוטל": "أُلغي التسجيل الأخير", "הרשימה נשמרה במכשיר הזה בלבד": "حُفظت القائمة على هذا الجهاز فقط", "הרשימה נשמרה": "حُفظت القائمة", "השינויים בוטלו": "أُلغيت التغييرات", "התצפית הסתיימה": "انتهت المراقبة", "קודם לוחצים על \"התחלת תצפית\"": "أولًا اضغطي على «بدء المراقبة»"};
+const AR_W={"ביטול": "استخفاف"};   // same Hebrew word, other meaning on the word board
+const HEB=/[\u0590-\u05FF]/;
+const RULES=[
+  [/^התצפית הסתיימה · (.+)$/,m=>'انتهت المراقبة · '+m[1]],
+  [/^נרשם: (.+)$/,m=>'سُجِّل: '+(AR[m[1]]||m[1])],
+  [/^שלב: (.+)$/,m=>'مرحلة: '+(AR[m[1]]||m[1])],
+  [/^"(.+)" עברה\. לחצי "שמירה"\.$/,m=>'«'+(AR_W[m[1]]||AR[m[1]]||m[1])+'» نُقلت. اضغطي «حفظ».'],
+  [/^נוספה "(.+)"$/,m=>'أُضيفت «'+m[1]+'»'],
+  [/^(\d+) מילים\. לחצי "שמירה"\.$/,m=>m[1]+' كلمات. اضغطي «حفظ».'],
+  [/^הזמן למדחום\. לחצי על "(.+)"$/,m=>'حان وقت مقياس الحرارة. اضغطي على «'+(AR[m[1]]||m[1])+'»'],
+  [/^(\d+) מבקרים$/,m=>m[1]+' زوار'],
+];
+let LANG='he';try{LANG=localStorage.getItem('fhx-observation-lang')||'he'}catch(e){}
+{const l=new URLSearchParams(location.search).get('l');if(l==='ar'||l==='he')LANG=l}
+function trText(k,word){
+  let r=(word&&AR_W[k])||AR[k];if(r)return r;
+  for(const [re,f] of RULES){const m=k.match(re);if(m)return f(m)}
+  // composite text, e.g. "לפני · מצב הרוח" or "אנרגיה 4 · פתיחות 3"
+  const parts=k.split(/( · |: | \/ |, |\n)/);let hit=false;
+  const out=parts.map((p,i)=>{if(i%2)return p;const t=(word&&AR_W[p])||AR[p];if(t){hit=true;return t}
+    const m=p.match(/^(.*?)\s([\d:]+)$/);if(m&&AR[m[1]]){hit=true;return AR[m[1]]+' '+m[2]}
+    for(const [re,f] of RULES){const x=p.match(re);if(x){hit=true;return f(x)}}return p});
+  return hit?out.join(''):null}
+const ORIG=new WeakMap(),DONE=new WeakMap();
+const isWordCtx=el=>!!el.closest('.w,.wr,table.log td,.gone,.cell');
+function trNode(n){
+  if(n.nodeType===3){
+    const p=n.parentElement;if(!p||p.closest('textarea,script,style,[data-notr],.qtl p'))return;
+    if(DONE.get(n)===n.nodeValue)return;                 // our own translation
+    const src=n.nodeValue;ORIG.set(n,src);
+    if(LANG!=='ar'||!HEB.test(src))return;
+    const k=src.trim();const r=trText(k,isWordCtx(p));if(!r)return;
+    const v=src.replace(k,r);DONE.set(n,v);n.nodeValue=v;return}
+  if(n.nodeType!==1||n.closest&&n.closest('[data-notr]'))return;
+  for(const a of ['placeholder','aria-label','title']){
+    if(!n.hasAttribute||!n.hasAttribute(a))continue;
+    const o=n.getAttribute('data-o-'+a)??n.getAttribute(a);
+    if(!n.hasAttribute('data-o-'+a))n.setAttribute('data-o-'+a,o);
+    const r=LANG==='ar'&&HEB.test(o)?trText(o.trim(),false):null;n.setAttribute(a,r||o)}
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let x;
+  while((x=w.nextNode())){if(x.nodeType===3)trNode(x);else if(x.attributes&&(x.hasAttribute('placeholder')||x.hasAttribute('aria-label')||x.hasAttribute('title')))trNode1(x)}}
+function trNode1(el){if(el.closest('[data-notr]'))return;for(const a of ['placeholder','aria-label','title']){if(!el.hasAttribute(a))continue;
+  const o=el.getAttribute('data-o-'+a)??el.getAttribute(a);if(!el.hasAttribute('data-o-'+a))el.setAttribute('data-o-'+a,o);
+  const r=LANG==='ar'&&HEB.test(o)?trText(o.trim(),false):null;el.setAttribute(a,r||o)}}
+function restoreAll(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let x;
+  while((x=w.nextNode())){const o=ORIG.get(x);if(o!=null&&DONE.get(x)===x.nodeValue){DONE.delete(x);x.nodeValue=o}}
+  document.querySelectorAll('[data-o-placeholder],[data-o-aria-label],[data-o-title]').forEach(el=>{for(const a of ['placeholder','aria-label','title']){const o=el.getAttribute('data-o-'+a);if(o!=null)el.setAttribute(a,o)}})}
+new MutationObserver(ms=>{for(const m of ms){
+  if(m.type==='characterData'){trNode(m.target);continue}
+  m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){LANG=l==='ar'?'ar':'he';try{localStorage.setItem('fhx-observation-lang',LANG)}catch(e){}
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('#langT button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  $('date').textContent=new Date().toLocaleDateString(LANG==='ar'?'ar-u-nu-latn':'he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  restoreAll();if(LANG==='ar')trNode(document.body)}
+$('langT').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign({obs:'',start:null,end:null,log:[],notes:'',f:{},hints:null,layer:'said',extra:[],hidden:[],ov:{},closed:[],armed:false},S||{});
@@ -423,7 +486,7 @@ function renderSum(){
     ['צופה',S.obs||'—'],['התחלה',hm(S.start)],['סיום',hm(S.end)],['משך',dur(S.end-S.start)]];
   const bars=(list,cls,title)=>{const mx=Math.max(1,...list.map(x=>x[1]));const n=list.reduce((a,x)=>a+x[1],0);
     return `<div class="scard ${cls}"><h3><span>${title}</span><span>${n}</span></h3><div class="in">${list.length?list.map(([w,c])=>`<div class="wr"><span>${esc(w)}</span><span class="bw"><i style="width:${Math.round(c/mx*100)}%"></i></span><b>${c}</b></div>`).join(''):'<p class="empty">לא נרשם</p>'}</div></div>`};
-  el.innerHTML=`<div class="sumhead"><h2>סיכום שיחת עיבוד חוויה</h2><span>${esc(v.group||'')}</span></div>`
+  el.innerHTML=`<div class="sumhead"><h2>סיכום שיחת עיבוד חוויה</h2><span data-notr>${esc(v.group||'')}</span></div>`
     +`<div class="sgrid">${meta.map(([k,x])=>`<div><small>${k}</small><b>${esc(x)}</b></div>`).join('')}</div>`
     +`<div class="scols">${bars(said,'act','מה רואים בפועל')}${bars(mine,'inf','פרשנות')}</div>`
     +`<div class="scard pl"><h3><span>סעיפים</span></h3><div class="in">${fields.length?fields.map(([k,x])=>`<div class="fl"><span>${esc(k)}</span><div>${esc(x)}</div></div>`).join(''):'<p class="empty">לא מולאו סעיפים</p>'}</div></div>`
@@ -715,6 +778,7 @@ async function pushWords(){
   }catch(e){}
 })();
 render();
+setLang(LANG);
 flushObs();
 window.addEventListener('online',flushObs);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S.start&&S.end)queueObs()});

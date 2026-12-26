@@ -782,7 +782,7 @@ const tName=(k,l)=>((T[l||G.lang]||T.en).fe||T.en.fe)[k];
 $('tNo').onclick=()=>{$('tdlg').classList.remove('on');talkInfo=null;toast(t('saved'))};
 $('tYes').onclick=()=>{$('tdlg').classList.remove('on');if(!talkInfo)return;const i=talkInfo;talkInfo=null;
   /* the conversation is documented on the observation page; it gets the visit's details in the address */
-  const q=new URLSearchParams({v:i.visitId,g:i.group||'',c:i.contact||'',n:String(i.visitors||0),d:new Date(i.created).toLocaleDateString('en-GB')});
+  const q=new URLSearchParams({v:i.visitId,g:i.group||'',c:i.contact||'',n:String(i.visitors||0),d:new Date(i.created).toLocaleDateString('en-GB'),l:G.lang==='ar'?'ar':'he'});
   const go=()=>{location.href='observation.html?'+q};
   let n=0;const wait=()=>{if(G.url&&G.pending.length&&n++<40){if(!flushing)flush();setTimeout(wait,100)}else go()};wait()};
 $('tback').onclick=()=>show('home');
